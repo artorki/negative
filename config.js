@@ -1,7 +1,3 @@
-/**
- * NEGATIVE («نگاتیو») — Frontend Deployment Configuration
- * نشانی Web App خروجی‌گرفته‌شده از Google Apps Script را در فیلد API_URL قرار دهید.
- */
 window.NEGATIVE_CONFIG = {
-  API_URL: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+  API_URL: "https://script.google.com/macros/s/AKfycbym9y1d2v7YtgSBX4Fe3PR3uQhtFYwm2c1PSXUUOPHuadE_MpQFAbRfo6yM9iBPZRI/exec"
 };
