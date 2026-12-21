@@ -1,0 +1,3589 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نگاتیو | NEGATIVE — اکران و گفتگو درباره فیلم‌های روز جهان</title>
+  <meta name="description" content="گروه فرهنگی و سینمایی نگاتیو (NEGATIVE): اکران و گفتگو درباره فیلم‌های روز جهان با حضور متخصصان روان‌پزشکی و جامعه‌شناسی." />
+  <meta property="og:title" content="نگاتیو | NEGATIVE — اکران و گفتگو درباره فیلم‌های روز جهان" />
+  <meta property="og:description" content="دورهمی‌های صمیمی اکران فیلم‌های روز جهان و گفتگوی پس از نمایش با حضور متخصصان روان‌پزشکی و جامعه‌شناسی." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_IR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "NEGATIVE — نگاتیو",
+    "description": "اکران و گفتگو درباره فیلم‌های روز جهان با حضور متخصصان روان‌پزشکی و جامعه‌شناسی"
+  }
+  </script>
+  <style>
+    /* ==========================================================================
+       01. DESIGN TOKENS — ATMOSPHERIC CINEMATIC + DISCIPLINED SPATIAL SYSTEM
+       ========================================================================== */
+    :root {
+      /* Brand Palette */
+      --color-black: #171717;
+      --color-red: #FF4035;
+      --color-acid: #D5FA38;
+      --color-warm-white: #F6F3E9;
+      --color-silver: #B9B9B9;
+
+      /* Matte Layered Dark Surfaces */
+      --bg-canvas: #121213;
+      --bg-surface-1: #18181A;
+      --bg-surface-2: #202023;
+      --bg-surface-3: #28282C;
+
+      /* Functional Subtle Edges */
+      --edge-subtle: rgba(246, 243, 233, 0.08);
+      --edge-medium: rgba(246, 243, 233, 0.16);
+      --edge-strong: rgba(246, 243, 233, 0.28);
+
+      /* Accessible Text Hierarchy (WCAG 2.2 AA) */
+      --text-primary: #F6F3E9;
+      --text-secondary: #C5C2B8;
+      --text-muted: #A6A39B;
+
+      /* Typography */
+      --font-fa: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      --font-en: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Proportional Type Scale */
+      --text-display: clamp(2.125rem, 3.8vw, 3.25rem);
+      --text-h1: clamp(1.625rem, 2.5vw, 2.25rem);
+      --text-h2: clamp(1.25rem, 1.7vw, 1.5625rem);
+      --text-h3: clamp(1.0625rem, 1.25vw, 1.1875rem);
+      --text-body: 1rem;
+      --text-caption: 0.875rem;
+      --text-label: 0.8125rem;
+
+      /* Strict Spacing Scale (4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96) */
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-6: 24px;
+      --sp-8: 32px;
+      --sp-12: 48px;
+      --sp-16: 64px;
+      --sp-24: 96px;
+
+      /* Soft Contemporary Geometry */
+      --radius-control: 10px;
+      --radius-surface: 14px;
+      --radius-stage: 18px;
+
+      /* Ambient Elevation */
+      --shadow-ambient: 0 18px 48px rgba(0, 0, 0, 0.40);
+      --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.28);
+
+      /* Motion */
+      --dur-micro: 180ms;
+      --dur-reveal: 360ms;
+      --dur-page: 280ms;
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Global Layout Grid System */
+      --container-max: 1280px;
+      --gutter: clamp(16px, 3.2vw, 32px);
+      --grid-gap: 24px;
+      --header-h: 68px;
+    }
+
+    /* ==========================================================================
+       02. RESET, BASE & ATMOSPHERIC BACKGROUND LAYERS
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-fa);
+      font-size: var(--text-body);
+      line-height: 1.75;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Lighting Field (Deep Background — Never Blurs Content Boundaries) */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, opacity;
+    }
+
+    .ambient-orb-red {
+      width: 64vmax;
+      height: 64vmax;
+      top: -24vmax;
+      left: -14vmax;
+      background: radial-gradient(circle, rgba(255, 64, 53, 0.13) 0%, rgba(255, 64, 53, 0.035) 42%, transparent 72%);
+      animation: ambientDriftA 26s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-warm {
+      width: 58vmax;
+      height: 58vmax;
+      bottom: -24vmax;
+      right: -14vmax;
+      background: radial-gradient(circle, rgba(246, 243, 233, 0.07) 0%, rgba(246, 243, 233, 0.02) 45%, transparent 72%);
+      animation: ambientDriftB 32s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.82; }
+      100% { transform: translate3d(3vw, 2vh, 0) scale(1.05); opacity: 1; }
+    }
+
+    @keyframes ambientDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+      100% { transform: translate3d(-3vw, -3vh, 0) scale(1.04); opacity: 0.94; }
+    }
+
+    /* Ultra-Fine Analog Film Grain */
+    .film-grain-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--color-acid);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      right: var(--sp-4);
+      z-index: 9999;
+      background: var(--color-acid);
+      color: var(--color-black);
+      padding: var(--sp-3) var(--sp-6);
+      font-weight: 700;
+      border-radius: var(--radius-control);
+    }
+    .skip-link:focus { top: var(--sp-4); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-en);
+      display: inline-block;
+    }
+
+    .view-reveal {
+      animation: cinemaDissolve var(--dur-page) var(--ease-cinema) both;
+    }
+
+    @keyframes cinemaDissolve {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       03. SIGNATURE PROJECTOR ENTRY ANIMATION (ONCE PER SESSION, ~1000ms)
+       ========================================================================== */
+    .projector-intro-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    body.is-projector-entering .projector-intro-layer {
+      visibility: visible;
+      animation: projectorOverlayFade 1050ms var(--ease-cinema) forwards;
+    }
+
+    .projector-beam {
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(ellipse 64% 48% at 24% 18%, rgba(246, 243, 233, 0.24) 0%, rgba(255, 64, 53, 0.11) 36%, rgba(18, 18, 19, 0.86) 76%),
+        linear-gradient(125deg, rgba(246, 243, 233, 0.18) 0%, rgba(23, 23, 23, 0.92) 62%);
+      opacity: 0;
+    }
+
+    body.is-projector-entering .projector-beam {
+      animation: projectorIgnite 1050ms var(--ease-cinema) forwards;
+    }
+
+    body.is-projector-entering .hero-bg-media img {
+      animation: heroExposureReveal 1100ms var(--ease-cinema) forwards;
+    }
+
+    body.is-projector-entering .hero-core {
+      animation: heroFocusSettle 1000ms var(--ease-cinema) forwards;
+    }
+
+    @keyframes projectorOverlayFade {
+      0%   { opacity: 1; background-color: rgba(10, 10, 11, 0.92); }
+      35%  { opacity: 0.7; background-color: rgba(10, 10, 11, 0.42); }
+      100% { opacity: 0; background-color: transparent; visibility: hidden; }
+    }
+
+    @keyframes projectorIgnite {
+      0%   { opacity: 0; transform: scale(0.94); }
+      24%  { opacity: 0.82; transform: scale(1); }
+      38%  { opacity: 0.62; transform: scale(1.01); }
+      55%  { opacity: 0.88; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.05); }
+    }
+
+    @keyframes heroExposureReveal {
+      0%   { opacity: 0.2; filter: brightness(0.55) contrast(1.16); transform: scale(1.03); }
+      100% { opacity: 0.72; filter: brightness(1) contrast(1); transform: scale(1); }
+    }
+
+    @keyframes heroFocusSettle {
+      0%   { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ambient-orb { animation: none !important; }
+      .projector-intro-layer { display: none !important; }
+    }
+
+    /* ==========================================================================
+       04. GLOBAL LAYOUT SYSTEM (INVISIBLE 12 / 8 / 4 ALIGNMENT GRID)
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--sp-6);
+    }
+
+    @media (min-width: 768px) {
+      .grid-layout {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: var(--sp-6);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-layout {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--sp-8);
+      }
+    }
+
+    .page-section {
+      padding-block: var(--sp-12);
+    }
+
+    @media (min-width: 1024px) {
+      .page-section {
+        padding-block: var(--sp-16);
+      }
+    }
+
+    .section-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      margin-bottom: var(--sp-8);
+    }
+
+    .section-heading {
+      font-size: var(--text-h2);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    /* Demo Notice Bar */
+    .demo-strip {
+      background-color: rgba(14, 14, 15, 0.94);
+      border-bottom: 1px solid var(--edge-subtle);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding-block: 6px;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+
+    .demo-strip-msg { display: inline-flex; align-items: center; gap: var(--sp-2); }
+    .demo-pip {
+      width: 7px; height: 7px; border-radius: 50%;
+      background-color: var(--color-red);
+      box-shadow: 0 0 8px rgba(255, 64, 53, 0.6);
+      flex-shrink: 0;
+    }
+
+    .text-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 4px 0;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .text-link-btn:hover { color: var(--color-acid); }
+
+    /* ==========================================================================
+       05. A. GLOBAL NAVIGATION (FIXED POSITIONING, ORDERLY 3-ZONE ALIGNMENT)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      background-color: rgba(18, 18, 19, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--edge-subtle);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--sp-6);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+    }
+
+    .brand-mark { width: 28px; height: 28px; flex-shrink: 0; }
+    .brand-wordmark { display: flex; align-items: baseline; gap: 8px; line-height: 1; }
+    .brand-fa { font-weight: 900; font-size: 1.125rem; color: var(--text-primary); }
+    .brand-en { font-family: var(--font-en); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.16em; color: var(--text-muted); }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-8);
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop { display: flex; }
+    }
+
+    .nav-link {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: var(--sp-2) 0;
+      position: relative;
+      transition: color var(--dur-micro) var(--ease-cinema);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover { color: var(--text-primary); }
+    .nav-link[aria-current="page"] { color: var(--text-primary); font-weight: 700; }
+    .nav-link[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      right: 0;
+      left: 0;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--color-red);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--sp-3);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--edge-medium);
+      border-radius: var(--radius-control);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) { .menu-toggle { display: none; } }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--bg-surface-1);
+      border-bottom: 1px solid var(--edge-subtle);
+      padding: var(--sp-4) var(--gutter) var(--sp-6);
+    }
+    .mobile-drawer.is-open { display: block; }
+
+    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: var(--sp-1); }
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--sp-3) var(--sp-3);
+      min-height: 48px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-control);
+    }
+    .mobile-nav-link[aria-current="page"] {
+      color: var(--color-acid);
+      background-color: var(--bg-surface-2);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       06. BUTTONS & STATUS INDICATORS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-control);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-cinema),
+                  color var(--dur-micro) var(--ease-cinema),
+                  border-color var(--dur-micro) var(--ease-cinema),
+                  box-shadow var(--dur-micro) var(--ease-cinema),
+                  transform var(--dur-micro) var(--ease-cinema);
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--color-acid);
+      color: var(--color-black);
+      box-shadow: 0 6px 22px rgba(213, 250, 56, 0.14);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #C7EE26;
+      box-shadow: 0 8px 26px rgba(213, 250, 56, 0.24);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
+      border-color: var(--edge-medium);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-surface-3);
+      border-color: var(--edge-strong);
+    }
+
+    .btn-tertiary {
+      background-color: transparent;
+      color: var(--text-secondary);
+      padding-inline: var(--sp-2);
+      min-height: 44px;
+    }
+    .btn-tertiary:hover:not(:disabled) { color: var(--text-primary); }
+
+    .btn-danger {
+      background-color: rgba(255, 64, 53, 0.1);
+      color: #FF7971;
+      border-color: rgba(255, 64, 53, 0.45);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--color-red);
+      color: var(--color-black);
+    }
+
+    .btn-sm { min-height: 44px; padding: 0 14px; font-size: var(--text-caption); }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-label);
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .status-glyph { font-size: 0.68rem; line-height: 1; }
+    .status-reservation_open { color: var(--color-black); background-color: var(--color-acid); }
+    .status-upcoming { color: var(--text-primary); background-color: var(--bg-surface-3); border: 1px solid var(--edge-medium); }
+    .status-sold_out { color: var(--color-black); background-color: var(--color-red); }
+    .status-reservation_closed { color: var(--text-secondary); background-color: var(--bg-surface-2); border: 1px solid var(--edge-subtle); }
+    .status-cancelled { color: #FF8A83; background-color: rgba(255, 64, 53, 0.14); border: 1px solid rgba(255, 64, 53, 0.35); }
+    .status-completed { color: var(--text-secondary); background-color: rgba(246, 243, 233, 0.08); }
+
+    /* ==========================================================================
+       07. LANDING PAGE — B. FOCUSED BRAND HERO (NOT FULL-HEIGHT, ZERO CLUTTER)
+       ========================================================================== */
+    .hero-brand-stage {
+      position: relative;
+      min-height: clamp(360px, 50svh, 480px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-block: var(--sp-12);
+    }
+
+    .hero-bg-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 34%;
+      opacity: 0.72;
+    }
+
+    .hero-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 52% 58% at 22% 24%, rgba(255, 64, 53, 0.14) 0%, transparent 66%),
+        linear-gradient(270deg, rgba(18, 18, 19, 0.90) 0%, rgba(18, 18, 19, 0.56) 52%, rgba(18, 18, 19, 0.35) 100%),
+        linear-gradient(180deg, rgba(18, 18, 19, 0.20) 0%, rgba(18, 18, 19, 0.50) 68%, var(--bg-canvas) 100%);
+    }
+
+    .hero-core {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-4);
+    }
+
+    .hero-logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-4);
+    }
+
+    .hero-mark-lg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .hero-title-group {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+    }
+
+    .hero-title-fa {
+      font-size: var(--text-display);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .hero-title-en {
+      font-family: var(--font-en);
+      font-size: clamp(0.95rem, 1.4vw, 1.1875rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--color-red);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.1875rem, 1.8vw, 1.5rem);
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      line-height: 1.8;
+    }
+
+    .hero-cta-row {
+      margin-top: var(--sp-2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+    }
+
+    /* ==========================================================================
+       08. LANDING PAGE — C. FEATURED UPCOMING PROGRAM (UNIFIED FOCAL REGION)
+       ========================================================================== */
+    .featured-section {
+      padding-top: var(--sp-6);
+      padding-bottom: var(--sp-16);
+    }
+
+    .featured-unified-stage {
+      position: relative;
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-stage);
+      padding: var(--sp-6);
+      box-shadow: var(--shadow-ambient);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .featured-unified-stage {
+        grid-template-columns: 260px 1fr;
+        gap: var(--sp-8);
+        padding: var(--sp-8);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .featured-unified-stage {
+        grid-template-columns: 310px 1fr;
+        gap: var(--sp-12);
+        padding: var(--sp-8);
+      }
+    }
+
+    .featured-unified-stage::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(255, 64, 53, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .featured-poster-wrap {
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-surface);
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      box-shadow: var(--shadow-soft);
+      width: 100%;
+      max-width: 310px;
+    }
+
+    .featured-poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-reveal) var(--ease-cinema), filter var(--dur-reveal) var(--ease-cinema);
+    }
+
+    .featured-unified-stage:hover .featured-poster-wrap img {
+      transform: scale(1.03);
+      filter: contrast(1.06) brightness(1.04);
+    }
+
+    .featured-info-col {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-4);
+    }
+
+    .featured-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-3);
+      font-size: var(--text-label);
+      color: var(--text-muted);
+    }
+
+    .featured-title {
+      font-size: var(--text-h1);
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .featured-en {
+      font-family: var(--font-en);
+      font-size: var(--text-caption);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .featured-theme {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--text-primary);
+      border-right: 3px solid var(--color-red);
+      padding-right: var(--sp-4);
+      max-width: 52ch;
+    }
+
+    .featured-logistics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3) var(--sp-6);
+      font-size: var(--text-caption);
+      color: var(--text-secondary);
+      padding-top: var(--sp-2);
+    }
+
+    .featured-actions {
+      margin-top: var(--sp-2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+    }
+
+    /* ==========================================================================
+       09. UNIFORM PROGRAM GRID (LANDING PREVIEW + PROGRAMS PAGE)
+       ========================================================================== */
+    .programs-uniform-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-8) var(--sp-6);
+    }
+
+    @media (min-width: 640px) {
+      .programs-uniform-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .programs-uniform-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--sp-8);
+      }
+    }
+
+    .program-unit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      cursor: pointer;
+    }
+
+    .program-unit-poster {
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-surface);
+      overflow: hidden;
+      background-color: var(--bg-surface-1);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .program-unit-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-reveal) var(--ease-cinema), filter var(--dur-reveal) var(--ease-cinema);
+    }
+
+    .program-unit.is-past .program-unit-poster img {
+      filter: grayscale(100%) contrast(1.05);
+      opacity: 0.84;
+    }
+
+    .program-unit:hover .program-unit-poster img,
+    .program-unit:focus-within .program-unit-poster img {
+      transform: scale(1.03);
+      filter: contrast(1.07) brightness(1.05);
+      opacity: 1;
+    }
+
+    .program-unit-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      margin-top: var(--sp-1);
+    }
+
+    .program-unit-date {
+      font-size: var(--text-label);
+      color: var(--text-muted);
+    }
+
+    .program-unit-title {
+      font-size: var(--text-h3);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .program-unit-en {
+      font-family: var(--font-en);
+      font-size: var(--text-label);
+      color: var(--text-muted);
+    }
+
+    .program-unit-theme {
+      font-size: var(--text-caption);
+      color: var(--text-secondary);
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .program-unit-cta {
+      margin-top: auto;
+      padding-top: var(--sp-2);
+    }
+
+    .program-link-overlay {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--text-caption);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .program-unit:hover .program-link-overlay {
+      color: var(--color-acid);
+    }
+
+    .program-link-overlay::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Programs Page Filter Toolbar */
+    .programs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      padding-bottom: var(--sp-6);
+      margin-bottom: var(--sp-8);
+      border-bottom: 1px solid var(--edge-subtle);
+    }
+
+    .tabs-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+    }
+
+    .filter-tab {
+      min-height: 44px;
+      padding: 0 16px;
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-control);
+      font-size: var(--text-caption);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: background-color var(--dur-micro) var(--ease-cinema), color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .filter-tab:hover { color: var(--text-primary); border-color: var(--edge-medium); }
+    .filter-tab[aria-pressed="true"] {
+      background-color: var(--color-warm-white);
+      color: var(--color-black);
+      border-color: var(--color-warm-white);
+    }
+
+    .filter-select {
+      min-height: 44px;
+      padding: 0 14px;
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-control);
+      font-size: var(--text-caption);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .programs-divider-gap {
+      margin-top: var(--sp-16);
+      padding-top: var(--sp-12);
+      border-top: 1px solid var(--edge-subtle);
+    }
+
+    .empty-state {
+      padding: var(--sp-8);
+      border-radius: var(--radius-stage);
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+      display: grid;
+      gap: var(--sp-3);
+      max-width: 520px;
+    }
+
+    .empty-state-title { font-size: var(--text-h2); font-weight: 800; }
+    .empty-state-desc { color: var(--text-secondary); font-size: var(--text-caption); }
+
+    /* ==========================================================================
+       10. PROGRAM DETAILS — 3 CLEAR SEMANTIC GROUPS (§07)
+       ========================================================================== */
+    /* GROUP 1: FILM */
+    .detail-group-film {
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--sp-8);
+      padding-bottom: var(--sp-16);
+    }
+
+    .detail-ambient-bg {
+      position: absolute;
+      inset: -32px;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .detail-ambient-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.20;
+      filter: blur(36px) saturate(1.1);
+      transform: scale(1.1);
+    }
+
+    .detail-ambient-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 72% 25%, rgba(255, 64, 53, 0.10) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(18, 18, 19, 0.45) 0%, rgba(18, 18, 19, 0.88) 78%, var(--bg-canvas) 100%);
+    }
+
+    .detail-film-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .film-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-8);
+      align-items: start;
+      margin-top: var(--sp-6);
+    }
+
+    @media (min-width: 768px) {
+      .film-two-col {
+        grid-template-columns: 280px 1fr;
+        gap: var(--sp-8);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .film-two-col {
+        grid-template-columns: 320px 1fr;
+        gap: var(--sp-12);
+      }
+    }
+
+    .detail-poster-box {
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-stage);
+      overflow: hidden;
+      background-color: var(--bg-surface-1);
+      box-shadow: var(--shadow-ambient);
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .detail-poster-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .detail-film-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-4);
+    }
+
+    .detail-film-title {
+      font-size: var(--text-display);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .detail-film-en {
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .detail-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--sp-4);
+      width: 100%;
+      padding-block: var(--sp-4);
+      border-top: 1px solid var(--edge-subtle);
+      border-bottom: 1px solid var(--edge-subtle);
+    }
+
+    .detail-fact-k { font-size: var(--text-label); color: var(--text-muted); display: block; margin-bottom: 2px; }
+    .detail-fact-v { font-size: var(--text-caption); font-weight: 600; color: var(--text-primary); }
+
+    .synopsis-text {
+      max-width: 60ch;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+
+    /* GROUP 2: DISCUSSION (UNIFIED SEMANTIC REGION WITH WARM AMBIENT SHIFT) */
+    .detail-group-discussion {
+      padding-block: var(--sp-16);
+      background:
+        radial-gradient(ellipse 64% 72% at 78% 50%, rgba(246, 243, 233, 0.075) 0%, transparent 66%),
+        radial-gradient(ellipse 42% 52% at 15% 55%, rgba(255, 64, 53, 0.08) 0%, transparent 65%),
+        var(--bg-surface-1);
+      border-top: 1px solid var(--edge-subtle);
+      border-bottom: 1px solid var(--edge-subtle);
+    }
+
+    .discussion-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-8);
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .discussion-two-col {
+        grid-template-columns: 5fr 7fr;
+        gap: var(--sp-12);
+      }
+    }
+
+    .discussion-kicker {
+      font-size: var(--text-label);
+      font-weight: 700;
+      color: var(--color-red);
+      margin-bottom: var(--sp-3);
+    }
+
+    .discussion-quote {
+      font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--text-primary);
+      border-right: 3px solid var(--color-red);
+      padding-right: var(--sp-4);
+    }
+
+    .guests-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+
+    .guest-entry {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-4);
+      padding: var(--sp-4);
+      border-radius: var(--radius-surface);
+      background-color: rgba(246, 243, 233, 0.03);
+      border: 1px solid var(--edge-subtle);
+    }
+
+    .guest-monogram {
+      width: 48px;
+      height: 48px;
+      background-color: var(--bg-surface-3);
+      color: var(--color-warm-white);
+      border: 1px solid var(--edge-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+      border-radius: var(--radius-control);
+    }
+
+    .guest-name { font-size: 1rem; font-weight: 800; color: var(--text-primary); }
+    .guest-role { font-size: var(--text-label); color: #FF7971; font-weight: 600; margin-top: 2px; }
+    .guest-bio { font-size: var(--text-caption); color: var(--text-secondary); margin-top: var(--sp-1); }
+
+    /* GROUP 3: EVENT & RESERVATION (RESPONSIVE GRID AREAS FOR EXACT MOBILE & DESKTOP ORDER) */
+    .detail-group-reservation {
+      padding-block: var(--sp-16);
+    }
+
+    /* Mobile Order: 1. Event Info -> 2. Seat Map + 3. Legend -> 4. Summary + 5. Finalize CTA */
+    .reservation-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "event"
+        "map"
+        "summary";
+      gap: var(--sp-6);
+      align-items: start;
+    }
+
+    /* Desktop 2-Column Operational Workspace: Map (8fr) beside Event + Summary (4fr) */
+    @media (min-width: 1024px) {
+      .reservation-workspace {
+        grid-template-columns: 8fr 4fr;
+        grid-template-areas:
+          "map event"
+          "map summary";
+        gap: var(--sp-6) var(--sp-8);
+      }
+    }
+
+    .area-event   { grid-area: event; }
+    .area-map     { grid-area: map; min-width: 0; }
+    .area-summary { grid-area: summary; }
+
+    .event-info-panel {
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-surface);
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .event-kv-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-3);
+      font-size: var(--text-caption);
+    }
+
+    .event-kv-item { display: flex; flex-direction: column; gap: 2px; }
+    .event-kv-label { font-size: var(--text-label); color: var(--text-muted); }
+    .event-kv-value { font-weight: 700; color: var(--text-primary); }
+    .event-kv-sub { font-size: var(--text-label); color: var(--text-secondary); }
+
+    .seat-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-4);
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      background-color: rgba(32, 32, 35, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--edge-medium);
+      border-radius: var(--radius-control);
+      overflow: hidden;
+    }
+
+    .zoom-btn {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .zoom-btn:hover { background: rgba(246, 243, 233, 0.08); }
+
+    .zoom-readout {
+      min-width: 50px;
+      text-align: center;
+      font-family: var(--font-en);
+      font-size: var(--text-label);
+      color: var(--text-secondary);
+      border-inline: 1px solid var(--edge-subtle);
+      padding-inline: var(--sp-2);
+    }
+
+    .seat-viewport {
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-stage);
+      background:
+        radial-gradient(ellipse 68% 36% at 50% 6%, rgba(246, 243, 233, 0.14) 0%, rgba(246, 243, 233, 0.03) 48%, transparent 78%),
+        var(--bg-surface-1);
+      padding: var(--sp-8) var(--sp-4);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .seat-stage {
+      min-width: 500px;
+      margin-inline: auto;
+      transform-origin: top center;
+      transition: transform var(--dur-micro) var(--ease-cinema);
+    }
+
+    .cinema-screen-wrap { width: 80%; margin: 0 auto var(--sp-8); text-align: center; }
+    .cinema-screen-arc { width: 100%; height: 22px; display: block; filter: drop-shadow(0 6px 18px rgba(246, 243, 233, 0.42)); }
+    .cinema-screen-label { font-size: var(--text-label); color: var(--text-muted); margin-top: 2px; }
+
+    .seat-rows { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .seat-row { display: flex; align-items: center; gap: 8px; direction: ltr; }
+    .row-label { width: 24px; text-align: center; font-family: var(--font-en); font-weight: 700; font-size: var(--text-label); color: var(--text-muted); flex-shrink: 0; }
+    .seat-aisle { width: 24px; flex-shrink: 0; }
+
+    .seat-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px 10px 6px 6px;
+      border: 1px solid var(--edge-medium);
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-family: var(--font-en);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-cinema), border-color var(--dur-micro) var(--ease-cinema), transform var(--dur-micro) var(--ease-cinema);
+    }
+
+    .seat-btn::after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: 8px;
+      right: 8px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: currentColor;
+      opacity: 0.22;
+    }
+
+    .seat-btn:hover:not(:disabled) {
+      border-color: var(--color-acid);
+      background-color: rgba(213, 250, 56, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .seat-btn.is-selected {
+      background-color: var(--color-acid);
+      border-color: var(--color-acid);
+      color: var(--color-black);
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(213, 250, 56, 0.22);
+    }
+
+    .seat-btn.is-reserved {
+      background-color: #1C1C1F;
+      border-color: #2A2A2E;
+      color: #6E6E74;
+      cursor: not-allowed;
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(246, 243, 233, 0.04) 5px, rgba(246, 243, 233, 0.04) 10px);
+    }
+
+    .seat-btn.is-unavailable { background-color: transparent; border: 1px dashed #3F3F44; color: #5C5C62; cursor: not-allowed; }
+    .seat-btn.is-held { background-color: rgba(255, 64, 53, 0.14); border: 1px solid rgba(255, 64, 53, 0.55); color: #FFB2AD; cursor: not-allowed; }
+    .seat-state-mark { font-size: 0.62rem; line-height: 1; }
+
+    .seat-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3) var(--sp-6);
+      margin-top: var(--sp-4);
+      font-size: var(--text-label);
+      color: var(--text-secondary);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: var(--sp-2); }
+    .legend-swatch {
+      width: 20px; height: 20px; border-radius: 6px 6px 4px 4px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-family: var(--font-en); font-weight: 700;
+    }
+    .swatch-available { background: var(--bg-surface-2); border: 1px solid var(--edge-medium); }
+    .swatch-selected { background: var(--color-acid); color: var(--color-black); }
+    .swatch-reserved { background: #1C1C1F; border: 1px solid #2A2A2E; color: #8A8A90; }
+    .swatch-unavailable { border: 1px dashed #55555B; color: #7C7C82; }
+    .swatch-held { background: rgba(255, 64, 53, 0.16); border: 1px solid rgba(255, 64, 53, 0.55); color: #FFB2AD; }
+
+    .seat-summary-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      padding: var(--sp-6);
+      border-radius: var(--radius-surface);
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .summary-list { display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--text-caption); }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+    .selected-seats-tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+    .seat-chip {
+      display: inline-flex; align-items: center; gap: var(--sp-2);
+      padding: 4px 10px;
+      background-color: var(--bg-surface-2);
+      border: 1px solid rgba(213, 250, 56, 0.55);
+      border-radius: 8px;
+      font-family: var(--font-en);
+      font-size: var(--text-label);
+      font-weight: 700;
+    }
+
+    .seat-chip-remove { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; line-height: 1; }
+    .seat-chip-remove:hover { color: var(--color-acid); }
+
+    .policy-note { font-size: var(--text-label); color: var(--text-muted); line-height: 1.68; }
+
+    .feedback-box {
+      padding: var(--sp-4);
+      border-radius: var(--radius-surface);
+      border: 1px solid var(--edge-medium);
+      font-size: var(--text-caption);
+      line-height: 1.7;
+    }
+    .feedback-error { border-color: rgba(255, 64, 53, 0.55); background-color: rgba(255, 64, 53, 0.11); }
+    .feedback-success { border-color: rgba(213, 250, 56, 0.45); background-color: rgba(213, 250, 56, 0.08); }
+    .feedback-info { border-color: var(--edge-subtle); background-color: var(--bg-surface-2); }
+
+    /* ==========================================================================
+       11. AUTHENTICATION (§08: FOCUSED SINGLE-COLUMN, 360-440px DESKTOP)
+       ========================================================================== */
+    .auth-shell {
+      padding-block: var(--sp-16);
+      min-height: calc(100vh - var(--header-h) - 160px);
+      display: flex;
+      align-items: center;
+    }
+
+    .auth-single-col {
+      width: 100%;
+      max-width: 400px;
+      margin-inline: auto;
+      position: relative;
+    }
+
+    .auth-ambient-halo {
+      position: absolute;
+      inset: -44px;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 64, 53, 0.13) 0%, rgba(246, 243, 233, 0.035) 48%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .auth-matte-box {
+      position: relative;
+      z-index: 1;
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-stage);
+      padding: var(--sp-6);
+      box-shadow: var(--shadow-ambient);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-6);
+    }
+
+    @media (min-width: 480px) {
+      .auth-matte-box { padding: var(--sp-8); }
+    }
+
+    .auth-header-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-3);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: var(--sp-4);
+      border-bottom: 1px solid var(--edge-subtle);
+    }
+
+    .auth-tab {
+      min-height: 44px;
+      padding: var(--sp-2) 0;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: var(--text-caption);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .auth-tab[aria-selected="true"] {
+      color: var(--text-primary);
+      border-bottom-color: var(--color-acid);
+      font-weight: 700;
+    }
+
+    .form-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: var(--text-caption); font-weight: 700; color: var(--text-primary); }
+
+    .field-input {
+      min-height: 46px;
+      padding: 0 14px;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--edge-medium);
+      border-radius: var(--radius-control);
+      color: var(--text-primary);
+      width: 100%;
+    }
+    .field-input:focus { border-color: var(--color-acid); background-color: var(--bg-surface-3); outline: none; }
+    .field-input[aria-invalid="true"] { border-color: var(--color-red); }
+    .field-error { font-size: var(--text-label); color: #FF7971; min-height: 18px; }
+
+    .auth-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--sp-2);
+      padding-top: var(--sp-3);
+      border-top: 1px solid var(--edge-subtle);
+    }
+
+    /* ==========================================================================
+       12. SOCIAL PAGE, ACCOUNT, MODAL, TOAST, COMPACT FOOTER (§05E)
+       ========================================================================== */
+    .social-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      max-width: 720px;
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--sp-4);
+      padding: var(--sp-4);
+      border-radius: var(--radius-surface);
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+    }
+
+    .social-icon-wrap {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-control);
+      background-color: var(--bg-surface-2);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-surface);
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+    }
+
+    .editorial-table { width: 100%; border-collapse: collapse; font-size: var(--text-caption); text-align: right; }
+    .editorial-table th, .editorial-table td { padding: 14px 16px; border-bottom: 1px solid var(--edge-subtle); vertical-align: middle; }
+    .editorial-table tr:last-child td { border-bottom: none; }
+    .editorial-table th { color: var(--text-muted); font-weight: 700; font-size: var(--text-label); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background-color: rgba(10, 10, 11, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 300;
+      display: none; align-items: center; justify-content: center;
+      padding: var(--sp-4);
+    }
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-panel {
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-medium);
+      border-radius: var(--radius-stage);
+      max-width: 640px; width: 100%; max-height: 85vh; overflow-y: auto;
+      padding: var(--sp-6);
+      box-shadow: var(--shadow-ambient);
+    }
+
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--sp-4); margin-bottom: var(--sp-4); }
+
+    .code-block {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-control);
+      padding: var(--sp-4);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      color: var(--text-primary);
+      margin-block: var(--sp-3);
+    }
+
+    .toast-region { position: fixed; bottom: var(--sp-6); left: var(--sp-6); z-index: 400; display: flex; flex-direction: column; gap: var(--sp-2); max-width: 360px; }
+    .toast-item {
+      background-color: var(--color-warm-white); color: var(--color-black);
+      border-right: 4px solid var(--color-red);
+      padding: var(--sp-3) var(--sp-4);
+      font-size: var(--text-caption); font-weight: 700;
+      border-radius: var(--radius-control);
+      box-shadow: var(--shadow-ambient);
+    }
+
+    /* Compact Orderly Footer Integrating Brand, Routes & Official Social Channels */
+    .site-footer {
+      margin-top: auto;
+      padding-block: var(--sp-12);
+      border-top: 1px solid var(--edge-subtle);
+      background-color: var(--bg-surface-1);
+      color: var(--text-muted);
+      font-size: var(--text-caption);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-8);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1.2fr;
+        align-items: start;
+      }
+    }
+
+    .footer-col-title {
+      font-size: var(--text-label);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--sp-3);
+    }
+
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: var(--sp-2); }
+    .footer-list a:hover { color: var(--text-primary); }
+
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      color: var(--text-secondary);
+    }
+    .footer-social-link:hover { color: var(--text-primary); }
+
+    /* ==========================================================================
+       RULE-BASED DISCOUNT & AUDIENCE SEGMENTATION UI (ATMOSPHERIC CINEMATIC)
+       ========================================================================== */
+    .pricing-divider {
+      height: 1px;
+      background: var(--edge-subtle);
+      margin-block: var(--sp-3);
+    }
+
+    .coupon-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      padding-top: var(--sp-2);
+    }
+
+    .coupon-input-row {
+      display: flex;
+      gap: var(--sp-2);
+      align-items: stretch;
+    }
+
+    .coupon-input-row .field-input {
+      flex: 1;
+      min-height: 42px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .discount-applied-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    .discount-chip-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(213, 250, 56, 0.07);
+      border: 1px solid rgba(213, 250, 56, 0.28);
+      font-size: var(--text-caption);
+    }
+
+    .discount-chip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+
+    .discount-chip-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--color-acid);
+    }
+
+    .discount-chip-reason {
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .coupon-status-msg {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .coupon-status-ok {
+      background: rgba(213, 250, 56, 0.08);
+      border: 1px solid rgba(213, 250, 56, 0.32);
+      color: var(--text-primary);
+    }
+
+    .coupon-status-err {
+      background: rgba(255, 64, 53, 0.1);
+      border: 1px solid rgba(255, 64, 53, 0.35);
+      color: var(--text-primary);
+    }
+
+    .coupon-status-info {
+      background: rgba(246, 243, 233, 0.05);
+      border: 1px solid var(--edge-subtle);
+      color: var(--text-secondary);
+    }
+
+    .final-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--sp-2);
+      padding-top: var(--sp-2);
+    }
+
+    .final-price-val {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .free-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(213, 250, 56, 0.16);
+      border: 1px solid rgba(213, 250, 56, 0.45);
+      color: var(--color-acid);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Admin Workspace Tabs & Forms */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      margin-bottom: var(--sp-6);
+      border-bottom: 1px solid var(--edge-subtle);
+      padding-bottom: var(--sp-3);
+    }
+
+    .admin-tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .admin-tab-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+    .admin-tab-btn[aria-selected="true"] {
+      background: rgba(246, 243, 233, 0.09);
+      border-color: rgba(246, 243, 233, 0.22);
+      color: var(--text-primary);
+    }
+
+    .admin-panel-card {
+      background: var(--bg-surface-2, #18181A);
+      border: 1px solid var(--edge-subtle);
+      border-radius: 14px;
+      padding: var(--sp-6);
+      margin-bottom: var(--sp-6);
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-4);
+    }
+
+    @media (min-width: 768px) {
+      .admin-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .progressive-section {
+      border: 1px solid var(--edge-subtle);
+      border-radius: 12px;
+      padding: var(--sp-4);
+      background: rgba(255, 255, 255, 0.015);
+      margin-top: var(--sp-4);
+    }
+
+    .progressive-section summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .progressive-section summary::-webkit-details-marker { display: none; }
+    .progressive-section[open] summary { margin-bottom: var(--sp-4); }
+
+    .rule-preview-box {
+      margin-top: var(--sp-4);
+      padding: var(--sp-4);
+      border-radius: 12px;
+      background: rgba(213, 250, 56, 0.05);
+      border: 1px solid rgba(213, 250, 56, 0.22);
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+
+    .group-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(246, 243, 233, 0.08);
+      border: 1px solid rgba(246, 243, 233, 0.16);
+      color: var(--text-primary);
+    }
+
+    .checkbox-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      margin-top: var(--sp-2);
+    }
+
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--edge-subtle);
+      background: rgba(255,255,255,0.02);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .admin-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-6);
+    }
+
+    .admin-stat-tile {
+      padding: var(--sp-4);
+      border-radius: 12px;
+      background: var(--bg-surface-2, #18181A);
+      border: 1px solid var(--edge-subtle);
+    }
+
+    .admin-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .admin-stat-val { font-size: 1.15rem; font-weight: 900; color: var(--text-primary); }
+  </style>
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-red"></div>
+    <div class="ambient-orb ambient-orb-warm"></div>
+  </div>
+  <div class="film-grain-layer" aria-hidden="true"></div>
+  <div class="projector-intro-layer" id="projector-intro-layer" aria-hidden="true">
+    <div class="projector-beam"></div>
+  </div>
+
+  <div class="app-shell">
+    <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+
+    <!-- Transparent Demo Data Strip -->
+    <div class="demo-strip" role="region" aria-label="وضعیت نسخه پیش‌نمایش">
+      <div class="container demo-strip-inner">
+        <div class="demo-strip-msg">
+          <span class="demo-pip" aria-hidden="true"></span>
+          <span>پیش‌نمایش تعاملی با داده‌های نمونه (Demo Data) — احراز هویت و رزرو واقعی در بسته Backend پیاده‌سازی شده است.</span>
+        </div>
+        <button type="button" class="text-link-btn" id="open-contract-btn">قرارداد API</button>
+      </div>
+    </div>
+
+    <!-- A. Global Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#/" class="brand-link" aria-label="نگاتیو — صفحه اصلی">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="6" stroke="#F6F3E9" stroke-width="1.8" />
+            <rect x="5" y="5" width="10" height="22" rx="3" fill="#FF4035" />
+            <rect x="19" y="9" width="5" height="14" rx="2" fill="#F6F3E9" />
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-fa">نگاتیو</span>
+            <span class="brand-en ltr">NEGATIVE</span>
+          </span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="ناوبری اصلی">
+          <a href="#/" class="nav-link" data-route="home">خانه</a>
+          <a href="#/programs" class="nav-link" data-route="programs">برنامه‌ها</a>
+          <a href="#/social" class="nav-link" data-route="social">شبکه‌های اجتماعی</a>
+          <a href="#/account" class="nav-link" data-route="account" id="nav-account-link" style="display:none;">حساب کاربری</a>
+        </nav>
+
+        <div class="header-actions">
+          <div id="header-auth-slot"></div>
+          <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="باز کردن منوی ناوبری">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="منوی موبایل">
+      <ul class="mobile-nav-list">
+        <li><a href="#/" class="mobile-nav-link" data-route="home">خانه</a></li>
+        <li><a href="#/programs" class="mobile-nav-link" data-route="programs">برنامه‌ها</a></li>
+        <li><a href="#/social" class="mobile-nav-link" data-route="social">شبکه‌های اجتماعی</a></li>
+        <li><a href="#/auth" class="mobile-nav-link" data-route="auth" id="mobile-auth-link">ورود / ثبت‌نام</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" tabindex="-1"></main>
+
+    <!-- E. Compact Social Media & Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand-wordmark" style="margin-bottom: var(--sp-2);">
+            <span class="brand-fa">نگاتیو</span>
+            <span class="brand-en ltr">NEGATIVE</span>
+          </div>
+          <p style="max-width: 36ch; color: var(--text-secondary);">اکران و گفتگو درباره فیلم‌های روز جهان با حضور متخصصان روان‌پزشکی و جامعه‌شناسی.</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">دسترسی سریع</div>
+          <ul class="footer-list">
+            <li><a href="#/programs">برنامه‌های پیش‌رو و گذشته</a></li>
+            <li><a href="#/social">شبکه‌های اجتماعی</a></li>
+            <li><a href="#/auth">ورود مخاطبان و مدیران</a></li>
+            <li><button type="button" class="text-link-btn" id="replay-intro-btn">بازپخش نور پروژکتور</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">شبکه‌های رسمی (نمونه)</div>
+          <ul class="footer-list" id="footer-social-list"></ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- API Contract Modal -->
+  <div class="modal-backdrop" id="contract-modal" role="dialog" aria-modal="true" aria-labelledby="contract-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="contract-modal-title" style="font-size: 1.1875rem; font-weight: 800;">قرارداد اتصال Backend و مدل داده</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-contract-btn" aria-label="بستن پنجره">بستن</button>
+      </div>
+      <p style="font-size: var(--text-caption); color: var(--text-secondary); margin-bottom: var(--sp-4);">
+        این پیش‌نمایش روی داده‌های نمونه اجرا می‌شود. در بسته کامل پروژه (SQLite + HTTP API)، احراز هویت، کنترل نقش سمت سرور (RBAC) و رزرو اتمیک صندلی روی سرور انجام می‌شود:
+      </p>
+      <pre class="code-block">GET  /api/health
+GET  /api/programs?phase=upcoming|past&amp;status=...
+GET  /api/programs/:id              -&gt; Film, Discussion, Venue, Live Seat Map
+POST /api/auth/register             -&gt; { name, email, password } (scrypt + HttpOnly cookie)
+POST /api/auth/login                -&gt; Server-side RBAC role resolution
+POST /api/auth/logout
+GET  /api/auth/me
+POST /api/programs/:id/reservations -&gt; Atomic BEGIN IMMEDIATE seat lock
+DELETE /api/reservations/:id        -&gt; Ownership check + seat release
+PATCH /api/admin/programs/:id/status -&gt; Server-verified ADMIN role required</pre>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    /* ==========================================================================
+       NEGATIVE — PRODUCTION FRONTEND (GITHUB PAGES + GOOGLE APPS SCRIPT)
+       All auth, RBAC, pricing, discount rules & atomic seat locks run on GAS.
+       ========================================================================== */
+    const API_URL = (window.NEGATIVE_CONFIG && window.NEGATIVE_CONFIG.API_URL) || "";
+    const IS_CONFIGURED = Boolean(API_URL) && !API_URL.includes("YOUR_DEPLOYMENT_ID");
+    const TOKEN_KEY = "negative_prod_session_token_v1";
+
+    const STATUS_META = {
+      reservation_open:   { label: "رزرو باز",          glyph: "●", canReserve: true },
+      upcoming:           { label: "به‌زودی",           glyph: "□", canReserve: false },
+      sold_out:           { label: "تکمیل ظرفیت",       glyph: "◪", canReserve: false },
+      reservation_closed: { label: "پایان مهلت رزرو",   glyph: "—", canReserve: false },
+      cancelled:          { label: "لغو شده",           glyph: "✕", canReserve: false },
+      completed:          { label: "برگزار شده",        glyph: "✓", canReserve: false }
+    };
+
+    const DISCOUNT_STATUS_LABELS = { active: "فعال", inactive: "غیرفعال", archived: "بایگانی" };
+
+    const SOCIAL_ICONS = {
+      instagram: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+      telegram: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 5L2 12.5l7 1.5M21 5l-3.5 15-6.5-5.5M21 5L9 14m0 0v5l3-3"/></svg>',
+      letterboxd: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7.5" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.5" cy="12" r="3.5"/></svg>'
+    };
+
+    const state = {
+      route: { name: "home", param: null },
+      previousRoute: "#/",
+      loading: true,
+      busy: false,
+      apiError: null,
+      token: "",
+      user: null,
+      programs: [],
+      reservations: [],
+      socials: [],
+      // Admin live data
+      adminLoaded: false,
+      adminGroups: [],
+      adminUsers: [],
+      adminDiscounts: [],
+      adminRedemptions: [],
+      // UI state
+      selectedSeatsByProgram: {},
+      couponByProgram: {},
+      couponRemovedNoticeByProgram: {},
+      pricingByProgram: {},
+      pricingLoading: false,
+      pendingReservation: null,
+      filters: { phase: "upcoming", status: "all" },
+      seatZoom: 1,
+      seatError: null,
+      authTab: "audience",
+      authLoading: false,
+      authFeedback: null,
+      adminTab: "programs",
+      adminShowProgramForm: false,
+      adminDiscountFilter: { status: "all", method: "all" },
+      adminEditingDiscountId: null,
+      adminShowDiscountForm: false,
+      adminExpandedHistoryId: null,
+      adminBulkSelectedUsers: []
+    };
+
+    let projectorTimeout = null;
+
+    function getSavedToken() {
+      try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (_) { return ""; }
+    }
+    function setSavedToken(tok) {
+      state.token = tok || "";
+      try {
+        if (tok) localStorage.setItem(TOKEN_KEY, tok);
+        else localStorage.removeItem(TOKEN_KEY);
+      } catch (_) {}
+    }
+
+    async function gasPost(action, payload = {}) {
+      if (!IS_CONFIGURED) throw new Error("نشانی Google Apps Script در فایل config.js تنظیم نشده است.");
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, token: state.token, ...payload })
+      });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch (_) { throw new Error("پاسخ سرور معتبر نیست."); }
+      return data;
+    }
+
+    async function loadBootstrap() {
+      if (!IS_CONFIGURED) { state.loading = false; render(); return; }
+      state.loading = true;
+      state.apiError = null;
+      render();
+      try {
+        const res = await gasPost("bootstrap");
+        if (!res.ok) throw new Error(res.error || "خطا در دریافت اطلاعات از سرور.");
+        state.user = res.user || null;
+        if (!state.user && state.token) setSavedToken("");
+        state.programs = Array.isArray(res.programs) ? res.programs : [];
+        state.reservations = Array.isArray(res.reservations) ? res.reservations : [];
+        state.socials = Array.isArray(res.socials) ? res.socials : [];
+        renderFooterSocial();
+        if (state.user && state.user.role === "admin") {
+          await loadAdminOverview();
+        }
+      } catch (err) {
+        state.apiError = err.message || "خطا در ارتباط با سرور.";
+      } finally {
+        state.loading = false;
+        render();
+      }
+    }
+
+    async function loadAdminOverview() {
+      if (!state.user || state.user.role !== "admin") return;
+      try {
+        const res = await gasPost("adminGetOverview");
+        if (res.ok) {
+          state.adminGroups = res.groups || [];
+          state.adminUsers = res.users || [];
+          state.adminDiscounts = res.discounts || [];
+          state.adminRedemptions = res.redemptions || [];
+          state.adminLoaded = true;
+        }
+      } catch (_) {}
+    }
+
+    async function refreshPricingFromServer(progId) {
+      const selected = state.selectedSeatsByProgram[progId] || [];
+      if (selected.length === 0) {
+        delete state.pricingByProgram[progId];
+        render();
+        return;
+      }
+      state.pricingLoading = true;
+      render();
+      try {
+        const res = await gasPost("pricingPreview", {
+          programId: progId,
+          seatCodes: selected,
+          couponCode: state.couponByProgram[progId] || ""
+        });
+        if (res.ok) state.pricingByProgram[progId] = res;
+      } catch (err) {
+        showToast(err.message || "خطا در استعلام قیمت از سرور.");
+      } finally {
+        state.pricingLoading = false;
+        render();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function toPersianDigits(val) {
+      const map = "۰۱۲۳۴۵۶۷۸۹";
+      return String(val).replace(/\d/g, d => map[Number(d)]);
+    }
+
+    function formatToman(amount) {
+      const n = Math.max(0, Math.round(Number(amount) || 0));
+      return `${toPersianDigits(n.toLocaleString("en-US"))} تومان`;
+    }
+
+    function showToast(message) {
+      const region = document.getElementById("toast-region");
+      const item = document.createElement("div");
+      item.className = "toast-item";
+      item.textContent = message;
+      region.appendChild(item);
+      setTimeout(() => item.remove(), 3800);
+    }
+
+    function renderStatusBadge(statusKey) {
+      const meta = STATUS_META[statusKey] || STATUS_META.upcoming;
+      return `<span class="status-indicator status-${statusKey}"><span class="status-glyph" aria-hidden="true">${meta.glyph}</span><span>${meta.label}</span></span>`;
+    }
+
+    function getAdminGroupName(gid) {
+      const g = state.adminGroups.find(x => x.id === gid);
+      return g ? g.name : gid;
+    }
+
+    function triggerProjectorEntry(force = false) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let played = false;
+      try { played = sessionStorage.getItem("negative_projector_intro_v1") === "1"; } catch (_) {}
+      if (played && !force) return;
+      try { sessionStorage.setItem("negative_projector_intro_v1", "1"); } catch (_) {}
+      if (projectorTimeout) clearTimeout(projectorTimeout);
+      document.body.classList.remove("is-projector-entering");
+      void document.body.offsetWidth;
+      document.body.classList.add("is-projector-entering");
+      projectorTimeout = setTimeout(() => document.body.classList.remove("is-projector-entering"), 1150);
+    }
+
+    function summarizeDiscountRulesHuman(draft) {
+      const parts = [];
+      const valText = draft.discountType === "percentage"
+        ? `${toPersianDigits(draft.discountValue || 0)}٪ تخفیف` + (draft.maxDiscountAmount ? ` (سقف ${formatToman(draft.maxDiscountAmount)})` : "")
+        : `${formatToman(draft.discountValue || 0)} تخفیف ثابت`;
+      parts.push(draft.applicationMethod === "automatic" ? `اعمال خودکار: ${valText}` : `با کد «${(draft.code || "—").toUpperCase()}»: ${valText}`);
+      parts.push(draft.programScopeType === "specific"
+        ? `محدوده: ${toPersianDigits((draft.programIds || []).length)} برنامه منتخب`
+        : "محدوده: تمام برنامه‌ها");
+      const conds = [];
+      (draft.rules || []).forEach(r => {
+        if (r.ruleType === "audience_groups" && r.value?.length) conds.push(`اعضای گروه ${r.value.map(getAdminGroupName).join(" / ")}`);
+        if (r.ruleType === "specific_users" && r.value?.length) conds.push(`${toPersianDigits(r.value.length)} کاربر مشخص`);
+        if (r.ruleType === "first_reservation" && r.value) conds.push("فقط اولین رزرو");
+        if (r.ruleType === "min_prior_reservations" && Number(r.value) > 0) conds.push(`حداقل ${toPersianDigits(r.value)} رزرو قبلی`);
+        if (r.ruleType === "min_seats" && Number(r.value) > 0) conds.push(`حداقل ${toPersianDigits(r.value)} صندلی`);
+        if (r.ruleType === "min_subtotal" && Number(r.value) > 0) conds.push(`حداقل مبلغ ${formatToman(r.value)}`);
+      });
+      if (conds.length) parts.push(`شرایط (${draft.conditionLogic || "AND"}): ${conds.join((draft.conditionLogic || "AND") === "AND" ? " و " : " یا ")}`);
+      else parts.push("واجدین شرایط: تمام مخاطبان");
+      if (draft.maxTotalUses) parts.push(`سقف کل: ${toPersianDigits(draft.maxTotalUses)} بار`);
+      if (draft.maxUsesPerUser) parts.push(`سقف هر کاربر: ${toPersianDigits(draft.maxUsesPerUser)} بار`);
+      if (draft.expiresAt) parts.push(`انقضا: ${draft.expiresAt}`);
+      parts.push(draft.stackingPolicy === "stackable" ? "سیاست ترکیب: قابل ترکیب" : "سیاست ترکیب: بهترین تخفیف");
+      return parts.join(" • ");
+    }
+
+    /* ==========================================================================
+       ROUTING & CHROME
+       ========================================================================== */
+    function parseHash() {
+      const hash = window.location.hash || "#/";
+      if (hash.startsWith("#/program/")) return { name: "program", param: decodeURIComponent(hash.slice("#/program/".length)) };
+      if (hash === "#/programs") return { name: "programs", param: null };
+      if (hash === "#/social") return { name: "social", param: null };
+      if (hash === "#/auth") return { name: "auth", param: null };
+      if (hash === "#/account") return { name: "account", param: null };
+      return { name: "home", param: null };
+    }
+
+    function navigate(hash) {
+      const current = window.location.hash || "#/";
+      if (current !== "#/auth" && hash === "#/auth") state.previousRoute = current;
+      if (window.location.hash === hash) onRouteChange();
+      else window.location.hash = hash;
+    }
+
+    function onRouteChange() {
+      state.route = parseHash();
+      state.seatError = null;
+      closeMobileMenu();
+      render();
+      if (state.route.name === "home") triggerProjectorEntry(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const main = document.getElementById("main-content");
+      if (main) main.focus({ preventScroll: true });
+    }
+
+    function updateHeader() {
+      const routeName = state.route.name;
+      document.querySelectorAll("[data-route]").forEach(link => {
+        const target = link.getAttribute("data-route");
+        const isCurrent = target === routeName || (routeName === "program" && target === "programs");
+        if (isCurrent) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      const navAccount = document.getElementById("nav-account-link");
+      const mobileAuth = document.getElementById("mobile-auth-link");
+      const slot = document.getElementById("header-auth-slot");
+      if (state.user) {
+        navAccount.style.display = "inline-flex";
+        navAccount.textContent = state.user.role === "admin" ? "پنل مدیر" : "رزروهای من";
+        mobileAuth.setAttribute("href", "#/account");
+        mobileAuth.textContent = state.user.role === "admin" ? `پنل مدیر (${state.user.name})` : `حساب کاربری (${state.user.name})`;
+        slot.innerHTML = `<a href="#/account" class="btn btn-secondary btn-sm">${escapeHtml(state.user.name)}</a>`;
+      } else {
+        navAccount.style.display = "none";
+        mobileAuth.setAttribute("href", "#/auth");
+        mobileAuth.textContent = "ورود / ثبت‌نام";
+        slot.innerHTML = `<a href="#/auth" class="btn btn-secondary btn-sm">ورود</a>`;
+      }
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById("mobile-drawer");
+      const btn = document.getElementById("mobile-menu-btn");
+      drawer.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    function renderFooterSocial() {
+      const list = document.getElementById("footer-social-list");
+      if (!list) return;
+      list.innerHTML = (state.socials || []).map(item => `
+        <li>
+          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+            ${SOCIAL_ICONS[item.id] || ""}
+            <span>${escapeHtml(item.name)}</span>
+            <span class="ltr" style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(item.handle)} ↗</span>
+          </a>
+        </li>
+      `).join("");
+    }
+
+    /* ==========================================================================
+       VIEW RENDERERS
+       ========================================================================== */
+    function renderSetupNotice() {
+      return `
+        <section class="page-section">
+          <div class="container" style="max-width: 680px;">
+            <div class="admin-panel-card">
+              <h1 style="font-size: var(--text-h2); font-weight: 900; margin-bottom: var(--sp-3);">اتصال به Google Apps Script انجام نشده است</h1>
+              <p style="color: var(--text-secondary); line-height: 1.8;">
+                برای فعال‌سازی کامل سایت، فایل <code>gas/Code.gs</code> را در Google Sheets مستقر کنید و نشانی Web App خروجی را در فایل <code>config.js</code> قرار دهید. راهنمای گام‌به‌گام در فایل <code>DEPLOY.md</code> موجود است.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderHomeView() {
+      const upcomingAll = state.programs.filter(p => p.phase === "upcoming");
+      const featured = upcomingAll.find(p => p.status === "reservation_open") || upcomingAll[0];
+      const previewList = [
+        ...upcomingAll.filter(p => !featured || p.id !== featured.id),
+        ...state.programs.filter(p => p.phase === "past")
+      ].slice(0, 3);
+
+      return `
+        <div class="view-reveal">
+          <section class="hero-brand-stage" aria-labelledby="hero-heading">
+            <div class="hero-bg-media" aria-hidden="true">
+              <img src="./assets/hero.webp" alt="" width="1280" height="720" fetchpriority="high" />
+              <div class="hero-bg-scrim"></div>
+            </div>
+            <div class="container">
+              <div class="hero-core">
+                <div class="hero-logo-lockup">
+                  <svg class="hero-mark-lg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="28" height="28" rx="6" stroke="#F6F3E9" stroke-width="1.8" />
+                    <rect x="5" y="5" width="10" height="22" rx="3" fill="#FF4035" />
+                    <rect x="19" y="9" width="5" height="14" rx="2" fill="#F6F3E9" />
+                  </svg>
+                  <div class="hero-title-group">
+                    <h1 id="hero-heading" class="hero-title-fa">نگاتیو</h1>
+                    <span class="hero-title-en ltr">NEGATIVE</span>
+                  </div>
+                </div>
+                <p class="hero-tagline">اکران و گفتگو درباره فیلم‌های روز جهان</p>
+                <p class="hero-desc">دورهمی‌های صمیمی برای تماشای جمعی سینمای معاصر و گفتگوی پس از اکران با همراهی متخصصان روان‌پزشکی و جامعه‌شناسی.</p>
+                <div class="hero-cta-row">
+                  <a href="#/programs" class="btn btn-secondary">مشاهده برنامه‌ها</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          ${featured ? `
+            <section class="featured-section" aria-labelledby="featured-heading">
+              <div class="container">
+                <div class="section-top-bar" style="margin-bottom: var(--sp-6);">
+                  <h2 id="featured-heading" class="section-heading">اکران پیش‌رو</h2>
+                </div>
+                <div class="featured-unified-stage">
+                  <div class="featured-poster-wrap">
+                    <img src="${escapeHtml(featured.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(featured.film.titleFa)}" width="720" height="960" />
+                  </div>
+                  <div class="featured-info-col">
+                    <div class="featured-meta-top">
+                      ${renderStatusBadge(featured.status)}
+                      <span>${escapeHtml(featured.film.director || "")}</span>
+                    </div>
+                    <div>
+                      <h3 class="featured-title">${escapeHtml(featured.film.titleFa)}</h3>
+                      <div class="featured-en ltr">${escapeHtml(featured.film.titleEn || "")} · ${featured.film.year || ""}</div>
+                    </div>
+                    <p class="featured-theme">«${escapeHtml(featured.discussion.theme || "")}»</p>
+                    <div class="featured-logistics">
+                      <span><strong>زمان:</strong> ${escapeHtml(featured.event.dateFa || "")} · ${escapeHtml(featured.event.timeFa || "")}</span>
+                      <span><strong>مکان:</strong> ${escapeHtml(featured.event.venueName || "")}</span>
+                    </div>
+                    <div class="featured-actions">
+                      <a href="#/program/${featured.id}" class="btn btn-primary">
+                        ${featured.status === "reservation_open" ? "جزئیات و رزرو صندلی" : "مشاهده جزئیات برنامه"}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ` : ""}
+
+          ${previewList.length ? `
+            <section class="page-section" aria-labelledby="other-programs-heading">
+              <div class="container">
+                <div class="section-top-bar">
+                  <h2 id="other-programs-heading" class="section-heading">دیگر برنامه‌ها و آرشیو</h2>
+                  <a href="#/programs" class="btn btn-tertiary">همه برنامه‌ها ←</a>
+                </div>
+                <div class="programs-uniform-grid">
+                  ${previewList.map(renderProgramUnit).join("")}
+                </div>
+              </div>
+            </section>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderProgramUnit(prog) {
+      const isPast = prog.phase === "past";
+      return `
+        <article class="program-unit ${isPast ? "is-past" : ""}">
+          <div class="program-unit-poster">
+            <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" loading="lazy" width="720" height="960" />
+          </div>
+          <div class="program-unit-meta">
+            ${renderStatusBadge(prog.status)}
+            <span class="program-unit-date">${escapeHtml(prog.event.dateFa || "")}</span>
+          </div>
+          <div>
+            <h3 class="program-unit-title">${escapeHtml(prog.film.titleFa)}</h3>
+            <div class="program-unit-en ltr">${escapeHtml(prog.film.titleEn || "")} · ${prog.film.year || ""}</div>
+          </div>
+          <p class="program-unit-theme">${escapeHtml(prog.discussion.theme || "")}</p>
+          <div class="program-unit-cta">
+            <button type="button" class="program-link-overlay" data-open-program="${prog.id}">
+              <span>${prog.status === "reservation_open" ? "جزئیات و رزرو" : "مشاهده جزئیات"}</span>
+              <span aria-hidden="true">←</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProgramsView() {
+      const { phase, status } = state.filters;
+      const filterFn = (p) => (status === "all" || p.status === status);
+      const upcoming = state.programs.filter(p => p.phase === "upcoming" && filterFn(p));
+      const past = state.programs.filter(p => p.phase === "past" && filterFn(p));
+      const showUpcoming = phase === "all" || phase === "upcoming";
+      const showPast = phase === "all" || phase === "past";
+
+      return `
+        <div class="view-reveal">
+          <section class="page-section" aria-labelledby="programs-page-heading">
+            <div class="container">
+              <h1 id="programs-page-heading" style="font-size: var(--text-h1); font-weight: 900; margin-bottom: var(--sp-6);">برنامه‌ها</h1>
+              <div class="programs-toolbar" role="region" aria-label="فیلتر برنامه‌ها">
+                <div class="tabs-group" role="group">
+                  <button type="button" class="filter-tab" data-filter-phase="upcoming" aria-pressed="${phase === "upcoming"}">برنامه‌های پیش‌رو</button>
+                  <button type="button" class="filter-tab" data-filter-phase="past" aria-pressed="${phase === "past"}">برنامه‌های گذشته</button>
+                  <button type="button" class="filter-tab" data-filter-phase="all" aria-pressed="${phase === "all"}">همه</button>
+                </div>
+                <div class="tabs-group">
+                  <select id="status-filter-select" class="filter-select" aria-label="فیلتر وضعیت">
+                    <option value="all" ${status === "all" ? "selected" : ""}>همه وضعیت‌ها</option>
+                    ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${status === k ? "selected" : ""}>${v.label}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+
+              ${showUpcoming ? `
+                <div>
+                  ${phase === "all" ? `<h2 class="section-heading" style="margin-bottom: var(--sp-6);">برنامه‌های پیش‌رو</h2>` : ""}
+                  ${upcoming.length ? `<div class="programs-uniform-grid">${upcoming.map(renderProgramUnit).join("")}</div>` : `
+                    <div class="empty-state">
+                      <h3 class="empty-state-title">برنامه پیش‌رویی یافت نشد</h3>
+                      <p class="empty-state-desc">فیلترها را بازنشانی کنید یا زمان اکران بعدی را از شبکه‌های اجتماعی دنبال کنید.</p>
+                      <button type="button" class="btn btn-primary btn-sm" id="reset-filters-btn" style="margin-top: var(--sp-2);">بازنشانی فیلترها</button>
+                    </div>
+                  `}
+                </div>
+              ` : ""}
+
+              ${showPast ? `
+                <div class="${phase === "all" ? "programs-divider-gap" : ""}">
+                  ${phase === "all" ? `<h2 class="section-heading" style="margin-bottom: var(--sp-6); color: var(--text-secondary);">برنامه‌های گذشته</h2>` : ""}
+                  ${past.length ? `<div class="programs-uniform-grid">${past.map(renderProgramUnit).join("")}</div>` : `
+                    <div class="empty-state">
+                      <h3 class="empty-state-title">سابقه‌ای در این بخش یافت نشد</h3>
+                      <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-past-btn" style="margin-top: var(--sp-2);">نمایش همه برنامه‌ها</button>
+                    </div>
+                  `}
+                </div>
+              ` : ""}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderProgramDetailView(programId) {
+      const prog = state.programs.find(p => p.id === programId);
+      if (!prog) {
+        return `<section class="page-section"><div class="container"><h1 style="font-size: var(--text-h1); font-weight: 900;">برنامه یافت نشد</h1><a href="#/programs" class="btn btn-primary" style="margin-top:var(--sp-4);">بازگشت به برنامه‌ها</a></div></section>`;
+      }
+      const selected = state.selectedSeatsByProgram[prog.id] || [];
+      const userExistingReservation = state.user ? state.reservations.find(r => r.programId === prog.id) : null;
+      const canReserve = STATUS_META[prog.status]?.canReserve;
+
+      return `
+        <div class="view-reveal">
+          <section class="detail-group-film" aria-labelledby="film-info-heading">
+            <div class="detail-ambient-bg" aria-hidden="true">
+              <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="" />
+              <div class="detail-ambient-scrim"></div>
+            </div>
+            <div class="container detail-film-inner">
+              <a href="#/programs" class="btn btn-tertiary" style="padding-right:0;">→ بازگشت به برنامه‌ها</a>
+              <div class="film-two-col">
+                <div class="detail-poster-box">
+                  <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" width="720" height="960" />
+                </div>
+                <div class="detail-film-info">
+                  ${renderStatusBadge(prog.status)}
+                  <div>
+                    <h1 id="film-info-heading" class="detail-film-title">${escapeHtml(prog.film.titleFa)}</h1>
+                    <div class="detail-film-en ltr">${escapeHtml(prog.film.titleEn || "")} · ${prog.film.year || ""}</div>
+                  </div>
+                  <div class="detail-facts-grid">
+                    <div><span class="detail-fact-k">کارگردان</span><span class="detail-fact-v">${escapeHtml(prog.film.director || "—")}</span></div>
+                    <div><span class="detail-fact-k">بازیگران اصلی</span><span class="detail-fact-v">${escapeHtml((prog.film.cast || []).join("، ") || "—")}</span></div>
+                    <div><span class="detail-fact-k">امتیاز و منبع</span><span class="detail-fact-v"><span class="ltr">${escapeHtml(prog.film.ratingValue || "—")}</span> — ${escapeHtml(prog.film.ratingSource || "")}</span></div>
+                  </div>
+                  <p class="synopsis-text">${escapeHtml(prog.film.synopsis || "")}</p>
+                  ${canReserve ? `<a href="#seat-reservation-section" class="btn btn-primary" id="jump-to-seats-btn" style="margin-top: var(--sp-2);">انتخاب صندلی و رزرو</a>` : ""}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="detail-group-discussion" aria-labelledby="discussion-heading">
+            <div class="container discussion-two-col">
+              <div>
+                <div class="discussion-kicker">محور گفتگوی پس از اکران</div>
+                <h2 id="discussion-heading" class="sr-only">محور گفتگو و مهمانان</h2>
+                <blockquote class="discussion-quote">«${escapeHtml(prog.discussion.theme || "")}»</blockquote>
+              </div>
+              <div class="guests-stack">
+                ${(prog.discussion.guests || []).length ? prog.discussion.guests.map(g => `
+                  <div class="guest-entry">
+                    <div class="guest-monogram" aria-hidden="true">${escapeHtml(g.monogram || "م")}</div>
+                    <div>
+                      <div class="guest-name">${escapeHtml(g.name)}</div>
+                      <div class="guest-role">${escapeHtml(g.specialty || "")}</div>
+                      <p class="guest-bio">${escapeHtml(g.bio || "")}</p>
+                    </div>
+                  </div>
+                `).join("") : `<p style="color: var(--text-secondary);">اطلاعات مهمانان این برنامه ثبت نشده است.</p>`}
+              </div>
+            </div>
+          </section>
+
+          <section class="detail-group-reservation" id="seat-reservation-section" aria-labelledby="seat-reservation-heading">
+            <div class="container">
+              <h2 id="seat-reservation-heading" class="section-heading" style="margin-bottom: var(--sp-6);">اطلاعات برگزاری و رزرو صندلی</h2>
+              ${userExistingReservation ? renderConfirmedReservationBox(userExistingReservation, prog) : ""}
+              <div class="reservation-workspace">
+                <div class="area-event event-info-panel" aria-label="زمان و مکان برگزاری">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--sp-2);">
+                    <strong style="font-size: var(--text-h3);">جزئیات برگزاری</strong>
+                    ${renderStatusBadge(prog.status)}
+                  </div>
+                  <div class="event-kv-list">
+                    <div class="event-kv-item"><span class="event-kv-label">تاریخ و ساعت</span><span class="event-kv-value">${escapeHtml(prog.event.dateFa || "")} · ${escapeHtml(prog.event.timeFa || "")}</span></div>
+                    <div class="event-kv-item"><span class="event-kv-label">مکان</span><span class="event-kv-value">${escapeHtml(prog.event.venueName || "")}</span><span class="event-kv-sub">${escapeHtml(prog.event.address || "")}</span></div>
+                  </div>
+                </div>
+                <div class="area-map">
+                  ${!canReserve ? `
+                    <div class="feedback-box feedback-info" role="status">
+                      <strong>امکان رزرو برای این برنامه فعال نیست.</strong>
+                      <p style="margin-top: var(--sp-2); color: var(--text-secondary);">وضعیت فعلی: <strong>${STATUS_META[prog.status]?.label || prog.status}</strong></p>
+                    </div>
+                  ` : renderSeatMapArea(prog, selected, userExistingReservation)}
+                </div>
+                ${canReserve ? renderSummaryArea(prog, selected, userExistingReservation) : ""}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderConfirmedReservationBox(res) {
+      const priceSummary = res.finalAmount === 0
+        ? `<span class="free-badge">✓ رزرو رایگان (۰ تومان)</span>`
+        : `مبلغ نهایی: <strong>${formatToman(res.finalAmount)}</strong>` +
+          (res.discountAmount > 0 ? ` <span style="color: var(--color-acid);">(تخفیف: ${formatToman(res.discountAmount)})</span>` : "");
+      return `
+        <div class="feedback-box feedback-success" role="status" style="margin-bottom: var(--sp-6);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--sp-4);">
+            <div>
+              <strong>✓ ${res.paymentStatus === "free_reservation" ? "رزرو رایگان شما ثبت شد" : "رزرو شما با موفقیت ثبت شد"}</strong>
+              <p style="margin-top: 4px; color: var(--text-primary);">
+                کد پیگیری: <span class="ltr" style="font-weight:700;">${escapeHtml(res.code)}</span>
+                &nbsp;|&nbsp;
+                صندلی‌ها: <span class="ltr" style="font-weight:700;">${escapeHtml((res.seatCodes || []).join(", "))}</span>
+                &nbsp;|&nbsp;
+                ${priceSummary}
+              </p>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(res.code)}">لغو رزرو و آزادسازی صندلی</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSeatMapArea(prog, selected, userExistingReservation) {
+      const rows = ["A", "B", "C", "D", "E"];
+      const availableCount = (prog.seats || []).filter(s => s.state === "available").length;
+      return `
+        <div class="seat-controls-bar">
+          <div style="font-size: var(--text-caption); color: var(--text-secondary);">
+            صندلی‌های آزاد: <strong style="color: var(--text-primary);">${toPersianDigits(availableCount)}</strong>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2);">
+            <button type="button" class="btn btn-secondary btn-sm" id="refresh-seats-btn">بروزرسانی زنده صندلی‌ها</button>
+            <div class="zoom-controls" role="group" aria-label="بزرگ‌نمایی نقشه صندلی">
+              <button type="button" class="zoom-btn" id="zoom-out-btn" aria-label="کوچک‌نمایی">−</button>
+              <span class="zoom-readout">${Math.round(state.seatZoom * 100)}%</span>
+              <button type="button" class="zoom-btn" id="zoom-in-btn" aria-label="بزرگ‌نمایی">+</button>
+            </div>
+          </div>
+        </div>
+        ${state.seatError ? `<div class="feedback-box feedback-error" role="alert" style="margin-bottom: var(--sp-4);"><strong>خطا:</strong> ${escapeHtml(state.seatError)}</div>` : ""}
+        <div class="seat-viewport" tabindex="0" aria-label="نقشه تعاملی صندلی‌های سالن">
+          <div class="seat-stage" style="transform: scale(${state.seatZoom});">
+            <div class="cinema-screen-wrap" aria-hidden="true">
+              <svg class="cinema-screen-arc" viewBox="0 0 420 22" fill="none" preserveAspectRatio="none"><path d="M12 18 Q210 2 408 18" stroke="#F6F3E9" stroke-width="3.5" stroke-linecap="round" /></svg>
+              <div class="cinema-screen-label">پرده نمایش — جهت سالن</div>
+            </div>
+            <div class="seat-rows" role="group">
+              ${rows.map(row => {
+                const rowSeats = (prog.seats || []).filter(s => s.row === row);
+                const renderBtn = (seat) => {
+                  const isSel = selected.includes(seat.code);
+                  const disabled = seat.state !== "available" || Boolean(userExistingReservation);
+                  let cls = "seat-btn", mark = "";
+                  if (isSel) { cls += " is-selected"; mark = "✓"; }
+                  else if (seat.state === "reserved") { cls += " is-reserved"; mark = "■"; }
+                  else if (seat.state === "unavailable") { cls += " is-unavailable"; mark = "✕"; }
+                  else if (seat.state === "held") { cls += " is-held"; mark = "◷"; }
+                  return `<button type="button" class="${cls}" data-seat-code="${seat.code}" data-program-id="${prog.id}" aria-pressed="${isSel}" ${disabled ? "disabled" : ""}><span>${seat.code}</span>${mark ? `<span class="seat-state-mark" aria-hidden="true">${mark}</span>` : ""}</button>`;
+                };
+                return `<div class="seat-row"><span class="row-label">${row}</span>${rowSeats.slice(0,4).map(renderBtn).join("")}<span class="seat-aisle"></span>${rowSeats.slice(4,8).map(renderBtn).join("")}<span class="row-label">${row}</span></div>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="seat-legend">
+          <span class="legend-item"><span class="legend-swatch swatch-available"></span>آزاد</span>
+          <span class="legend-item"><span class="legend-swatch swatch-selected">✓</span>انتخاب شما</span>
+          <span class="legend-item"><span class="legend-swatch swatch-reserved">■</span>رزرو شده</span>
+          <span class="legend-item"><span class="legend-swatch swatch-unavailable">✕</span>غیرقابل رزرو</span>
+        </div>
+      `;
+    }
+
+    function renderSummaryArea(prog, selected, userExistingReservation) {
+      const serverPricing = state.pricingByProgram[prog.id];
+      const seatPrice = serverPricing ? serverPricing.seatPrice : (prog.seatPrice || 250000);
+      const subtotal = serverPricing ? serverPricing.subtotal : seatPrice * selected.length;
+      const discountAmount = serverPricing ? serverPricing.discountAmount : 0;
+      const finalAmount = serverPricing ? serverPricing.finalAmount : subtotal;
+      const isFree = serverPricing ? serverPricing.isFree : false;
+      const appliedDiscounts = serverPricing ? (serverPricing.appliedDiscounts || []) : [];
+      const couponCode = state.couponByProgram[prog.id] || "";
+      const couponStatus = state.couponRemovedNoticeByProgram[prog.id] ? "discount_removed" : (serverPricing?.couponStatus || null);
+      const couponMessage = state.couponRemovedNoticeByProgram[prog.id] ? "کد تخفیف حذف شد." : (serverPricing?.couponMessage || null);
+      const requiresAuth = Boolean(serverPricing?.requiresAuth);
+
+      const isOkStatus = couponStatus === "valid_code" || couponStatus === "discount_applied";
+      const isInfoStatus = couponStatus === "discount_removed" || couponStatus === "auth_required";
+      const statusCls = isOkStatus ? "coupon-status-ok" : isInfoStatus ? "coupon-status-info" : "coupon-status-err";
+
+      return `
+        <aside class="area-summary seat-summary-panel" aria-label="خلاصه انتخاب، تخفیف و ثبت رزرو">
+          <h3 style="font-size: var(--text-h3); font-weight: 800;">خلاصه انتخاب</h3>
+          <div class="summary-list">
+            <div class="summary-row"><span style="color: var(--text-muted);">تعداد صندلی</span><strong>${toPersianDigits(selected.length)} از ${toPersianDigits(prog.policy?.maxSeatsPerUser || 2)}</strong></div>
+            <div class="summary-row"><span style="color: var(--text-muted);">بهای هر صندلی</span><strong>${formatToman(seatPrice)}</strong></div>
+          </div>
+
+          <div>
+            ${selected.length ? `
+              <div class="selected-seats-tags">
+                ${selected.map(code => `<span class="seat-chip"><span>${code}</span><button type="button" class="seat-chip-remove" data-remove-seat="${code}" data-program-id="${prog.id}">×</button></span>`).join("")}
+              </div>
+            ` : `<p style="font-size: var(--text-caption); color: var(--text-secondary);">صندلی موردنظر خود را روی نقشه انتخاب کنید.</p>`}
+          </div>
+
+          ${selected.length ? `
+            <div class="pricing-divider"></div>
+            <div class="summary-list">
+              <div class="summary-row"><span style="color: var(--text-muted);">مبلغ اولیه</span><strong>${formatToman(subtotal)}</strong></div>
+            </div>
+
+            <div class="coupon-box">
+              <label for="coupon-code-input" class="field-label" style="font-size: 0.8rem;">کد تخفیف (اختیاری)</label>
+              <div class="coupon-input-row">
+                <input type="text" id="coupon-code-input" class="field-input ltr" value="${escapeHtml(couponCode)}" placeholder="کد تخفیف..." ${Boolean(userExistingReservation) ? "disabled" : ""} />
+                <button type="button" class="btn btn-secondary btn-sm" id="apply-coupon-btn" data-program-id="${prog.id}" ${state.pricingLoading || Boolean(userExistingReservation) ? "disabled" : ""}>
+                  ${state.pricingLoading ? "..." : "اعمال"}
+                </button>
+              </div>
+              ${couponCode ? `
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.75rem; color: var(--text-muted);">کد فعلی: <strong class="ltr">${escapeHtml(couponCode)}</strong></span>
+                  <button type="button" class="text-link-btn" id="remove-coupon-btn" data-program-id="${prog.id}" style="font-size:0.76rem;">حذف کد</button>
+                </div>
+              ` : ""}
+
+              ${couponStatus ? `
+                <div class="coupon-status-msg ${statusCls}" role="status" aria-live="polite">
+                  <span>${isOkStatus ? "✓ " : isInfoStatus ? "ⓘ " : "✕ "}${escapeHtml(couponMessage || "")}</span>
+                  ${requiresAuth ? `<button type="button" class="text-link-btn" id="coupon-login-btn" data-program-id="${prog.id}" style="white-space:nowrap; color: var(--color-acid); font-weight:700;">ورود ←</button>` : ""}
+                </div>
+              ` : ""}
+
+              ${appliedDiscounts.length ? `
+                <div class="discount-applied-list">
+                  ${appliedDiscounts.map(d => `
+                    <div class="discount-chip-card">
+                      <div class="discount-chip-top">
+                        <span class="discount-chip-title"><span>${d.method === "automatic" ? "✦" : "✓"}</span><span>${escapeHtml(d.title)}</span></span>
+                        <strong style="color: var(--color-acid);">−${formatToman(d.amount)}</strong>
+                      </div>
+                      <div class="discount-chip-reason">${d.method === "automatic" ? "تخفیف خودکار — " : `کد ${escapeHtml(d.code)} — `}${escapeHtml(d.reason || "")}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="pricing-divider"></div>
+            <div class="final-price-row">
+              <span style="color: var(--text-secondary); font-weight:700;">مبلغ نهایی</span>
+              ${state.pricingLoading ? `<span style="color:var(--text-muted); font-size:0.86rem;">در حال استعلام...</span>`
+                : isFree ? `<span class="free-badge">✓ رایگان (۰ تومان)</span>`
+                : `<span class="final-price-val">${formatToman(finalAmount)}</span>`}
+            </div>
+          ` : ""}
+
+          <div style="display:flex; flex-direction:column; gap:var(--sp-2); margin-top: var(--sp-2);">
+            <button type="button" class="btn btn-primary" id="confirm-reservation-btn" data-program-id="${prog.id}" ${selected.length === 0 || state.busy || state.pricingLoading || Boolean(userExistingReservation) ? "disabled" : ""}>
+              ${state.busy ? "در حال ثبت در سرور..." : !state.user ? "ادامه و ورود برای ثبت رزرو" : isFree ? "ثبت نهایی رزرو رایگان" : "ثبت نهایی رزرو"}
+            </button>
+            ${selected.length ? `<button type="button" class="btn btn-secondary btn-sm" id="clear-selection-btn" data-program-id="${prog.id}">لغو انتخاب‌ها</button>` : ""}
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderSocialView() {
+      return `
+        <div class="view-reveal">
+          <section class="page-section">
+            <div class="container">
+              <h1 style="font-size: var(--text-h1); font-weight: 900; margin-bottom: var(--sp-3);">شبکه‌های اجتماعی نگاتیو</h1>
+              <p style="color: var(--text-secondary); max-width: 50ch; margin-bottom: var(--sp-8);">اطلاع‌رسانی اکران‌های جدید و یادداشت‌های گفتگو از طریق کانال‌های رسمی زیر انجام می‌شود.</p>
+              <ul class="social-list">
+                ${(state.socials || []).map(item => `
+                  <li class="social-row">
+                    <div class="social-icon-wrap">${SOCIAL_ICONS[item.id] || ""}</div>
+                    <div>
+                      <div style="font-weight:800; font-size:1rem;">${escapeHtml(item.name)}</div>
+                      <div class="ltr" style="font-size: var(--text-caption); color: var(--text-muted);">${escapeHtml(item.handle)}</div>
+                      <div style="font-size: var(--text-label); color: var(--text-secondary); margin-top: 2px;">${escapeHtml(item.note || "")}</div>
+                    </div>
+                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">مشاهده ↗</a>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAuthView() {
+      const tab = state.authTab;
+      const pending = state.pendingReservation;
+      return `
+        <div class="view-reveal">
+          <section class="auth-shell">
+            <div class="container">
+              <div class="auth-single-col">
+                <div class="auth-ambient-halo" aria-hidden="true"></div>
+                <div class="auth-matte-box">
+                  <div class="auth-header-block">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <rect x="2" y="2" width="28" height="28" rx="6" stroke="#F6F3E9" stroke-width="1.8" />
+                      <rect x="5" y="5" width="10" height="22" rx="3" fill="#FF4035" />
+                      <rect x="19" y="9" width="5" height="14" rx="2" fill="#F6F3E9" />
+                    </svg>
+                    <h1 style="font-size: var(--text-h2); font-weight: 900;">
+                      ${tab === "register" ? "ساخت حساب کاربری" : tab === "admin" ? "ورود مدیر برنامه" : tab === "recover" ? "بازیابی دسترسی" : "ورود به نگاتیو"}
+                    </h1>
+                  </div>
+                  ${pending ? `<div class="feedback-box feedback-info" role="status" style="border-color: rgba(213, 250, 56, 0.45);">صندلی‌های <span class="ltr" style="font-weight:700;">${escapeHtml(pending.seatCodes.join(", "))}</span>${pending.couponCode ? ` و کد <strong class="ltr">${escapeHtml(pending.couponCode)}</strong>` : ""} حفظ شده‌اند.</div>` : ""}
+                  <div class="auth-tabs" role="tablist">
+                    <button type="button" role="tab" class="auth-tab" data-auth-tab="audience" aria-selected="${tab === "audience"}">مخاطب</button>
+                    <button type="button" role="tab" class="auth-tab" data-auth-tab="register" aria-selected="${tab === "register"}">ثبت‌نام</button>
+                    <button type="button" role="tab" class="auth-tab" data-auth-tab="admin" aria-selected="${tab === "admin"}">مدیر</button>
+                  </div>
+                  ${state.authFeedback ? `<div class="feedback-box ${state.authFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="alert">${escapeHtml(state.authFeedback.message)}</div>` : ""}
+                  <form id="auth-form" class="form-stack" novalidate>
+                    ${tab === "register" ? `<div class="field-group"><label for="auth-name" class="field-label">نام و نام خانوادگی</label><input type="text" id="auth-name" class="field-input" required placeholder="نام و نام خانوادگی" /></div>` : ""}
+                    <div class="field-group"><label for="auth-email" class="field-label">ایمیل</label><input type="email" id="auth-email" class="field-input ltr" required placeholder="name@example.com" /></div>
+                    ${tab !== "recover" ? `<div class="field-group"><label for="auth-password" class="field-label">رمز عبور</label><input type="password" id="auth-password" class="field-input ltr" required minlength="8" placeholder="حداقل ۸ کاراکتر" /></div>` : ""}
+                    <button type="submit" class="btn btn-primary" ${state.authLoading ? "disabled" : ""}>
+                      ${state.authLoading ? "در حال ارتباط با سرور..." : tab === "recover" ? "ارسال کد بازیابی" : tab === "register" ? "ثبت‌نام" : "ورود"}
+                    </button>
+                  </form>
+                  <div class="auth-footer-links">
+                    ${tab !== "recover" ? `<button type="button" class="text-link-btn" data-auth-tab="recover">فراموشی رمز عبور</button>` : `<button type="button" class="text-link-btn" data-auth-tab="audience">بازگشت به ورود</button>`}
+                    <button type="button" class="text-link-btn" id="auth-back-btn">→ بازگشت</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAccountView() {
+      if (!state.user) { navigate("#/auth"); return ""; }
+      return `
+        <div class="view-reveal">
+          <section class="page-section">
+            <div class="container">
+              <div class="section-top-bar" style="align-items:center;">
+                <div>
+                  <div style="font-size: var(--text-label); color: var(--text-muted); margin-bottom: 4px;">${state.user.role === "admin" ? "مدیر برنامه (ADMIN)" : "مخاطب (AUDIENCE)"}</div>
+                  <h1 style="font-size: var(--text-h1); font-weight: 900;">${escapeHtml(state.user.name)}</h1>
+                  <div class="ltr" style="color: var(--text-secondary); font-size: var(--text-caption);">${escapeHtml(state.user.email)}</div>
+                  ${(state.user.groups || []).length ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: var(--sp-2);">${state.user.groups.map(g => `<span class="group-pill">${escapeHtml(g.name)}</span>`).join("")}</div>` : ""}
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">خروج از حساب</button>
+              </div>
+
+              <div style="margin-bottom: var(--sp-12);">
+                <h2 class="section-heading" style="margin-bottom: var(--sp-4);">رزروهای شما</h2>
+                ${state.reservations.length ? `
+                  <div class="data-table-wrap">
+                    <table class="editorial-table">
+                      <thead><tr><th>کد پیگیری</th><th>برنامه</th><th>صندلی‌ها</th><th>مبلغ اولیه</th><th>تخفیف</th><th>مبلغ نهایی</th><th>عملیات</th></tr></thead>
+                      <tbody>
+                        ${state.reservations.map(r => `
+                          <tr>
+                            <td class="ltr" style="font-weight:700;">${escapeHtml(r.code)}</td>
+                            <td><a href="#/program/${r.programId}" style="text-decoration:underline;">${escapeHtml(r.programTitle)}</a></td>
+                            <td class="ltr" style="font-weight:700; color: var(--color-acid);">${escapeHtml((r.seatCodes || []).join(", "))}</td>
+                            <td>${formatToman(r.subtotal)}</td>
+                            <td>${r.discountAmount > 0 ? `<strong style="color:var(--color-acid);">−${formatToman(r.discountAmount)}</strong>` : "—"}</td>
+                            <td>${r.finalAmount === 0 ? `<span class="free-badge">رایگان</span>` : `<strong>${formatToman(r.finalAmount)}</strong>`}</td>
+                            <td><button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button></td>
+                          </tr>
+                        `).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                ` : `<div class="feedback-box feedback-info" style="max-width: 520px;">هنوز رزروی ثبت نکرده‌اید. <div style="margin-top:var(--sp-3);"><a href="#/programs" class="btn btn-primary btn-sm">مشاهده برنامه‌ها</a></div></div>`}
+              </div>
+
+              ${state.user.role === "admin" ? renderAdminWorkspace() : ""}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAdminWorkspace() {
+      const tab = state.adminTab || "programs";
+      return `
+        <div style="padding-top: var(--sp-8); border-top: 1px solid var(--edge-subtle);">
+          <div class="admin-tabs" role="tablist">
+            <button type="button" role="tab" class="admin-tab-btn" data-admin-tab="programs" aria-selected="${tab === "programs"}">برنامه‌ها</button>
+            <button type="button" role="tab" class="admin-tab-btn" data-admin-tab="discounts" aria-selected="${tab === "discounts"}">مدیریت تخفیف‌ها</button>
+            <button type="button" role="tab" class="admin-tab-btn" data-admin-tab="groups" aria-selected="${tab === "groups"}">گروه‌های مخاطبان</button>
+          </div>
+          ${tab === "programs" ? renderAdminProgramsTab() : ""}
+          ${tab === "discounts" ? renderAdminDiscountsTab() : ""}
+          ${tab === "groups" ? renderAdminGroupsTab() : ""}
+        </div>
+      `;
+    }
+
+    function renderAdminProgramsTab() {
+      return `
+        <div class="section-top-bar" style="align-items:center; margin-bottom: var(--sp-4);">
+          <h2 class="section-heading">مدیریت برنامه‌های اکران</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="toggle-program-form-btn">${state.adminShowProgramForm ? "بستن فرم" : "+ افزودن برنامه جدید"}</button>
+        </div>
+        ${state.adminShowProgramForm ? `
+          <form id="create-program-form" class="admin-panel-card">
+            <div class="admin-form-grid">
+              <div class="field-group"><label class="field-label">عنوان فارسی فیلم *</label><input id="pf-titleFa" class="field-input" required /></div>
+              <div class="field-group"><label class="field-label">عنوان انگلیسی</label><input id="pf-titleEn" class="field-input ltr" /></div>
+              <div class="field-group"><label class="field-label">کارگردان</label><input id="pf-director" class="field-input" /></div>
+              <div class="field-group"><label class="field-label">شماره برنامه</label><input id="pf-issue" class="field-input" value="۰۱۶" /></div>
+              <div class="field-group"><label class="field-label">تاریخ برگزاری</label><input id="pf-dateFa" class="field-input" placeholder="پنج‌شنبه ۲۵ دی ۱۴۰۵" /></div>
+              <div class="field-group"><label class="field-label">ساعت برگزاری</label><input id="pf-timeFa" class="field-input" placeholder="۱۸:۳۰ تا ۲۱:۳۰" /></div>
+              <div class="field-group"><label class="field-label">بهای هر صندلی (تومان)</label><input id="pf-price" type="number" class="field-input ltr" value="250000" /></div>
+              <div class="field-group"><label class="field-label">محور گفتگو</label><input id="pf-theme" class="field-input" /></div>
+            </div>
+            <div style="margin-top: var(--sp-4);"><button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>ثبت برنامه و ساخت ۴۰ صندلی</button></div>
+          </form>
+        ` : ""}
+        <div class="data-table-wrap">
+          <table class="editorial-table">
+            <thead><tr><th>نام فیلم</th><th>تاریخ</th><th>بهای صندلی</th><th>وضعیت فعلی</th><th>تغییر وضعیت</th></tr></thead>
+            <tbody>
+              ${state.programs.map(p => `
+                <tr>
+                  <td><strong>${escapeHtml(p.film.titleFa)}</strong></td>
+                  <td>${escapeHtml(p.event.dateFa || "")}</td>
+                  <td>${formatToman(p.seatPrice)}</td>
+                  <td>${renderStatusBadge(p.status)}</td>
+                  <td>
+                    <select class="field-input" style="min-height: 44px; width: auto;" data-admin-status="${p.id}">
+                      ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${p.status === k ? "selected" : ""}>${v.label}</option>`).join("")}
+                    </select>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAdminDiscountsTab() {
+      const f = state.adminDiscountFilter;
+      const filtered = state.adminDiscounts.filter(d => (f.status === "all" || d.status === f.status) && (f.method === "all" || d.applicationMethod === f.method));
+      const appliedReds = state.adminRedemptions.filter(r => r.status === "applied");
+      const totalSaved = appliedReds.reduce((s, r) => s + (Number(r.discountAmount) || 0), 0);
+      const editing = state.adminEditingDiscountId ? state.adminDiscounts.find(d => d.id === state.adminEditingDiscountId) : null;
+
+      return `
+        <div class="section-top-bar" style="align-items:center; margin-bottom: var(--sp-5);">
+          <h2 class="section-heading">مدیریت تخفیف‌های شرط‌پذیر</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="toggle-discount-form-btn">${state.adminShowDiscountForm ? "بستن فرم" : "+ ایجاد تخفیف جدید"}</button>
+        </div>
+        <div class="admin-stats-strip">
+          <div class="admin-stat-tile"><div class="admin-stat-label">تخفیف‌های فعال</div><div class="admin-stat-val">${toPersianDigits(state.adminDiscounts.filter(d => d.status === "active").length)} از ${toPersianDigits(state.adminDiscounts.length)}</div></div>
+          <div class="admin-stat-tile"><div class="admin-stat-label">تعداد کل استفاده‌ها</div><div class="admin-stat-val">${toPersianDigits(appliedReds.length)} بار</div></div>
+          <div class="admin-stat-tile"><div class="admin-stat-label">مجموع مبلغ تخفیف</div><div class="admin-stat-val" style="color:var(--color-acid);">${formatToman(totalSaved)}</div></div>
+        </div>
+        ${state.adminShowDiscountForm ? renderDiscountEditorForm(editing) : ""}
+        <div class="programs-toolbar" style="margin-bottom: var(--sp-4);">
+          <div class="tabs-group">
+            <select id="disc-filter-status" class="filter-select">
+              <option value="all" ${f.status === "all" ? "selected" : ""}>همه وضعیت‌ها</option>
+              <option value="active" ${f.status === "active" ? "selected" : ""}>فعال</option>
+              <option value="inactive" ${f.status === "inactive" ? "selected" : ""}>غیرفعال</option>
+              <option value="archived" ${f.status === "archived" ? "selected" : ""}>بایگانی</option>
+            </select>
+            <select id="disc-filter-method" class="filter-select">
+              <option value="all" ${f.method === "all" ? "selected" : ""}>همه روش‌ها</option>
+              <option value="manual_code" ${f.method === "manual_code" ? "selected" : ""}>کد دستی</option>
+              <option value="automatic" ${f.method === "automatic" ? "selected" : ""}>تخفیف خودکار</option>
+            </select>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="editorial-table">
+            <thead><tr><th>عنوان و کد</th><th>مقدار</th><th>وضعیت</th><th>مصرف / ظرفیت</th><th>مجموع تخفیف</th><th>عملیات</th></tr></thead>
+            <tbody>
+              ${filtered.map(d => {
+                const used = appliedReds.filter(r => r.discountId === d.id).length;
+                const rem = d.maxTotalUses != null ? Math.max(0, Number(d.maxTotalUses) - used) : null;
+                const dTot = appliedReds.filter(r => r.discountId === d.id).reduce((s, r) => s + r.discountAmount, 0);
+                const hist = state.adminRedemptions.filter(r => r.discountId === d.id);
+                const open = state.adminExpandedHistoryId === d.id;
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(d.title)}</strong><div style="margin-top:2px;">${d.applicationMethod === "automatic" ? `<span class="group-pill">خودکار</span>` : `<span class="group-pill ltr">${escapeHtml(d.code)}</span>`}</div></td>
+                    <td>${d.discountType === "percentage" ? `<strong>${toPersianDigits(d.discountValue)}٪</strong>` : `<strong>${formatToman(d.discountValue)}</strong>`}</td>
+                    <td><span class="group-pill">${DISCOUNT_STATUS_LABELS[d.status] || d.status}</span></td>
+                    <td><strong>${toPersianDigits(used)}</strong> / ${rem === null ? "نامحدود" : `باقیمانده ${toPersianDigits(rem)}`}</td>
+                    <td>${formatToman(dTot)}</td>
+                    <td>
+                      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button type="button" class="btn btn-secondary btn-sm" data-edit-discount="${d.id}">ویرایش</button>
+                        ${d.status !== "archived" ? `<button type="button" class="btn btn-secondary btn-sm" data-toggle-discount="${d.id}">${d.status === "active" ? "غیرفعال" : "فعال‌سازی"}</button><button type="button" class="btn btn-danger btn-sm" data-archive-discount="${d.id}">بایگانی</button>` : ""}
+                        <button type="button" class="btn btn-tertiary btn-sm" data-history-discount="${d.id}">سابقه (${toPersianDigits(hist.length)})</button>
+                      </div>
+                    </td>
+                  </tr>
+                  ${open ? `<tr><td colspan="6" style="background:rgba(255,255,255,0.02); padding:var(--sp-4);">${hist.length ? hist.map(h => `<div style="font-size:0.8rem; margin-bottom:4px;"><strong class="ltr">${escapeHtml(h.reservationCode)}</strong> — ${escapeHtml(h.userName || h.userEmail)} — <strong style="color:var(--color-acid);">${formatToman(h.discountAmount)}</strong> (${h.status === "applied" ? "اعمال‌شده" : "لغوشده"})</div>`).join("") : "سابقه‌ای ثبت نشده است."}</td></tr>` : ""}
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderDiscountEditorForm(editing) {
+      const d = editing || {
+        title: "", description: "", status: "active", applicationMethod: "manual_code", code: "",
+        discountType: "percentage", discountValue: 15, maxDiscountAmount: "",
+        programScopeType: "all", programIds: [], conditionLogic: "AND", stackingPolicy: "best_only",
+        startsAt: "", expiresAt: "", maxTotalUses: "", maxUsesPerUser: "", rules: []
+      };
+      const getRuleVal = (t) => (d.rules || []).find(r => r.ruleType === t)?.value;
+      const selGroups = getRuleVal("audience_groups") || [];
+      const selUsers = (getRuleVal("specific_users") || []).join(", ");
+      return `
+        <form id="discount-editor-form" class="admin-panel-card" novalidate>
+          <h3 style="font-size: var(--text-h3); font-weight:800; margin-bottom: var(--sp-4);">${editing ? `ویرایش: ${escapeHtml(editing.title)}` : "تعریف تخفیف جدید"}</h3>
+          <div class="admin-form-grid">
+            <div class="field-group"><label class="field-label">عنوان تخفیف *</label><input id="df-title" class="field-input" required value="${escapeHtml(d.title)}" /></div>
+            <div class="field-group"><label class="field-label">توضیح کوتاه برای مخاطب</label><input id="df-desc" class="field-input" value="${escapeHtml(d.description || "")}" /></div>
+            <div class="field-group"><label class="field-label">روش اعمال</label><select id="df-method" class="field-input"><option value="manual_code" ${d.applicationMethod === "manual_code" ? "selected" : ""}>کد دستی</option><option value="automatic" ${d.applicationMethod === "automatic" ? "selected" : ""}>تخفیف خودکار</option></select></div>
+            <div class="field-group" id="df-code-wrap" style="${d.applicationMethod === "automatic" ? "display:none;" : ""}"><label class="field-label">کد تخفیف</label><input id="df-code" class="field-input ltr" value="${escapeHtml(d.code || "")}" /></div>
+            <div class="field-group"><label class="field-label">نوع</label><select id="df-type" class="field-input"><option value="percentage" ${d.discountType === "percentage" ? "selected" : ""}>درصدی (%)</option><option value="fixed" ${d.discountType === "fixed" ? "selected" : ""}>مبلغ ثابت (تومان)</option></select></div>
+            <div class="field-group"><label class="field-label">مقدار *</label><input id="df-value" type="number" min="0" class="field-input ltr" required value="${escapeHtml(d.discountValue)}" /></div>
+            <div class="field-group"><label class="field-label">حداکثر مبلغ تخفیف (تومان)</label><input id="df-max-disc" type="number" min="0" class="field-input ltr" value="${escapeHtml(d.maxDiscountAmount ?? "")}" /></div>
+            <div class="field-group"><label class="field-label">وضعیت</label><select id="df-status" class="field-input"><option value="active" ${d.status === "active" ? "selected" : ""}>فعال</option><option value="inactive" ${d.status === "inactive" ? "selected" : ""}>غیرفعال</option></select></div>
+          </div>
+
+          <details class="progressive-section" ${d.programScopeType === "specific" ? "open" : ""}>
+            <summary>محدوده برنامه‌ها (اختیاری) <span>▾</span></summary>
+            <select id="df-scope-type" class="field-input" style="max-width:260px; margin-bottom:var(--sp-3);"><option value="all" ${d.programScopeType === "all" ? "selected" : ""}>تمام برنامه‌ها</option><option value="specific" ${d.programScopeType === "specific" ? "selected" : ""}>برنامه‌های منتخب</option></select>
+            <div class="checkbox-grid">${state.programs.map(p => `<label class="checkbox-pill"><input type="checkbox" name="df-prog" value="${p.id}" ${(d.programIds || []).includes(p.id) ? "checked" : ""} /><span>${escapeHtml(p.film.titleFa)}</span></label>`).join("")}</div>
+          </details>
+
+          <details class="progressive-section" ${(d.rules || []).length ? "open" : ""}>
+            <summary>شرایط مخاطبان و رزرو (AND/OR) <span>▾</span></summary>
+            <div class="admin-form-grid" style="margin-bottom:var(--sp-3);">
+              <div class="field-group"><label class="field-label">منطق شرط‌ها</label><select id="df-logic" class="field-input"><option value="AND" ${d.conditionLogic === "AND" ? "selected" : ""}>AND (همه شرط‌ها)</option><option value="OR" ${d.conditionLogic === "OR" ? "selected" : ""}>OR (حداقل یک شرط)</option></select></div>
+              <div class="field-group"><label class="field-label">سیاست ترکیب</label><select id="df-stacking" class="field-input"><option value="best_only" ${d.stackingPolicy === "best_only" ? "selected" : ""}>بهترین تخفیف (پیش‌فرض)</option><option value="stackable" ${d.stackingPolicy === "stackable" ? "selected" : ""}>قابل ترکیب</option></select></div>
+            </div>
+            <div class="checkbox-grid" style="margin-bottom:var(--sp-3);">${state.adminGroups.map(g => `<label class="checkbox-pill"><input type="checkbox" name="df-group" value="${g.id}" ${selGroups.includes(g.id) ? "checked" : ""} /><span>${escapeHtml(g.name)}</span></label>`).join("")}</div>
+            <div class="admin-form-grid">
+              <div class="field-group"><label class="field-label">ایمیل کاربران مشخص (با ویرگول)</label><input id="df-users" class="field-input ltr" value="${escapeHtml(selUsers)}" /></div>
+              <div class="field-group"><label class="field-label">حداقل رزرو قبلی</label><input id="df-min-prior" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_prior_reservations") || "")}" /></div>
+              <div class="field-group"><label class="field-label">حداقل تعداد صندلی</label><input id="df-min-seats" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_seats") || "")}" /></div>
+              <div class="field-group"><label class="field-label">حداقل مبلغ رزرو (تومان)</label><input id="df-min-sub" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_subtotal") || "")}" /></div>
+            </div>
+            <label class="checkbox-pill" style="margin-top:var(--sp-3);"><input type="checkbox" id="df-first-res" ${getRuleVal("first_reservation") ? "checked" : ""} /><span>فقط برای اولین رزرو کاربر</span></label>
+          </details>
+
+          <details class="progressive-section" ${(d.startsAt || d.expiresAt || d.maxTotalUses || d.maxUsesPerUser) ? "open" : ""}>
+            <summary>محدودیت زمانی و سقف استفاده (اختیاری) <span>▾</span></summary>
+            <div class="admin-form-grid">
+              <div class="field-group"><label class="field-label">تاریخ شروع</label><input id="df-starts" type="date" class="field-input ltr" value="${escapeHtml((d.startsAt || "").slice(0,10))}" /></div>
+              <div class="field-group"><label class="field-label">تاریخ انقضا</label><input id="df-expires" type="date" class="field-input ltr" value="${escapeHtml((d.expiresAt || "").slice(0,10))}" /></div>
+              <div class="field-group"><label class="field-label">حداکثر استفاده کلی</label><input id="df-max-total" type="number" min="1" class="field-input ltr" value="${escapeHtml(d.maxTotalUses ?? "")}" /></div>
+              <div class="field-group"><label class="field-label">حداکثر برای هر کاربر</label><input id="df-max-user" type="number" min="1" class="field-input ltr" value="${escapeHtml(d.maxUsesPerUser ?? "")}" /></div>
+            </div>
+          </details>
+
+          <div class="rule-preview-box"><strong>خلاصه شرایط پیش از ذخیره:</strong><div id="df-live-preview-text" style="margin-top:4px; color:var(--text-secondary);">${escapeHtml(summarizeDiscountRulesHuman(d))}</div></div>
+          <div style="display:flex; gap:var(--sp-3); margin-top:var(--sp-5);">
+            <button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>ذخیره در سرور</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cancel-discount-form-btn">انصراف</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function renderAdminGroupsTab() {
+      return `
+        <h2 class="section-heading" style="margin-bottom: var(--sp-4);">مدیریت گروه‌های مخاطبان</h2>
+        <form id="add-group-form" class="admin-panel-card" style="display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:flex-end;">
+          <div class="field-group" style="flex:1; min-width:180px;"><label class="field-label">نام گروه جدید</label><input id="new-group-name" class="field-input" required /></div>
+          <div class="field-group" style="flex:1.4; min-width:200px;"><label class="field-label">توضیح (اختیاری)</label><input id="new-group-desc" class="field-input" /></div>
+          <button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>افزودن گروه</button>
+        </form>
+        <div class="data-table-wrap" style="margin-bottom: var(--sp-8);">
+          <table class="editorial-table">
+            <thead><tr><th>نام گروه</th><th>توضیحات</th><th>اعضا</th><th>عملیات</th></tr></thead>
+            <tbody>
+              ${state.adminGroups.map(g => `
+                <tr>
+                  <td><strong>${escapeHtml(g.name)}</strong></td>
+                  <td style="color:var(--text-secondary);">${escapeHtml(g.description || "—")}</td>
+                  <td>${toPersianDigits(state.adminUsers.filter(u => (u.groupIds || []).includes(g.id)).length)} نفر</td>
+                  <td><button type="button" class="btn btn-danger btn-sm" data-delete-group="${g.id}">حذف</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="admin-panel-card" style="display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:center;">
+          <span style="font-size:0.84rem; color:var(--text-secondary);">عملیات گروهی (${toPersianDigits(state.adminBulkSelectedUsers.length)} کاربر):</span>
+          <select id="bulk-group-select" class="filter-select">${state.adminGroups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("")}</select>
+          <button type="button" class="btn btn-secondary btn-sm" id="bulk-add-group-btn">افزودن</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="bulk-remove-group-btn">حذف</button>
+        </div>
+        <div class="data-table-wrap">
+          <table class="editorial-table">
+            <thead><tr><th>انتخاب</th><th>کاربر</th><th>گروه‌ها</th><th>تخصیص سریع</th></tr></thead>
+            <tbody>
+              ${state.adminUsers.map(u => `
+                <tr>
+                  <td><input type="checkbox" data-bulk-user="${u.id}" ${state.adminBulkSelectedUsers.includes(u.id) ? "checked" : ""} /></td>
+                  <td><strong>${escapeHtml(u.name)}</strong><div class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(u.email)}</div></td>
+                  <td>${(u.groupIds || []).map(gid => `<span class="group-pill">${escapeHtml(getAdminGroupName(gid))}</span>`).join(" ") || "—"}</td>
+                  <td>
+                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                      ${state.adminGroups.map(g => {
+                        const has = (u.groupIds || []).includes(g.id);
+                        return `<button type="button" class="btn ${has ? "btn-primary" : "btn-secondary"} btn-sm" style="padding:4px 9px; font-size:0.74rem; min-height:30px;" data-toggle-user-group="${u.id}|${g.id}">${has ? "✓ " : "+ "}${escapeHtml(g.name)}</button>`;
+                      }).join("")}
+                    </div>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      const main = document.getElementById("main-content");
+      if (!IS_CONFIGURED) { main.innerHTML = renderSetupNotice(); return; }
+      if (state.loading) {
+        main.innerHTML = `<section class="page-section"><div class="container" style="text-align:center; padding-block: var(--sp-12); color:var(--text-secondary);">در حال بارگذاری اطلاعات از سرور نگاتیو...</div></section>`;
+        return;
+      }
+      if (state.apiError) {
+        main.innerHTML = `<section class="page-section"><div class="container" style="max-width:600px;"><div class="feedback-box feedback-error"><strong>خطای اتصال:</strong> ${escapeHtml(state.apiError)}<div style="margin-top:var(--sp-3);"><button type="button" class="btn btn-primary btn-sm" id="retry-load-btn">تلاش مجدد</button></div></div></div></section>`;
+        const rbtn = document.getElementById("retry-load-btn");
+        if (rbtn) rbtn.addEventListener("click", loadBootstrap);
+        return;
+      }
+      const { name, param } = state.route;
+      if (name === "programs") main.innerHTML = renderProgramsView();
+      else if (name === "program") main.innerHTML = renderProgramDetailView(param);
+      else if (name === "social") main.innerHTML = renderSocialView();
+      else if (name === "auth") main.innerHTML = renderAuthView();
+      else if (name === "account") main.innerHTML = renderAccountView();
+      else main.innerHTML = renderHomeView();
+      bindViewEvents();
+    }
+
+    function bindViewEvents() {
+      document.querySelectorAll("[data-open-program]").forEach(btn => btn.addEventListener("click", () => navigate(`#/program/${btn.getAttribute("data-open-program")}`)));
+      document.querySelectorAll("[data-filter-phase]").forEach(btn => btn.addEventListener("click", () => { state.filters.phase = btn.getAttribute("data-filter-phase"); render(); }));
+      const statusSel = document.getElementById("status-filter-select");
+      if (statusSel) statusSel.addEventListener("change", (e) => { state.filters.status = e.target.value; render(); });
+      ["reset-filters-btn", "reset-filters-past-btn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", () => { state.filters = { phase: "upcoming", status: "all" }; render(); });
+      });
+
+      const refreshSeats = document.getElementById("refresh-seats-btn");
+      if (refreshSeats) refreshSeats.addEventListener("click", loadBootstrap);
+      const zoomIn = document.getElementById("zoom-in-btn");
+      const zoomOut = document.getElementById("zoom-out-btn");
+      if (zoomIn) zoomIn.addEventListener("click", () => { state.seatZoom = Math.min(1.3, +(state.seatZoom + 0.15).toFixed(2)); render(); });
+      if (zoomOut) zoomOut.addEventListener("click", () => { state.seatZoom = Math.max(0.7, +(state.seatZoom - 0.15).toFixed(2)); render(); });
+
+      document.querySelectorAll("[data-seat-code]").forEach(btn => btn.addEventListener("click", () => toggleSeat(btn.getAttribute("data-program-id"), btn.getAttribute("data-seat-code"))));
+      document.querySelectorAll("[data-remove-seat]").forEach(btn => btn.addEventListener("click", () => toggleSeat(btn.getAttribute("data-program-id"), btn.getAttribute("data-remove-seat"))));
+
+      const clearSel = document.getElementById("clear-selection-btn");
+      if (clearSel) clearSel.addEventListener("click", () => {
+        const pid = clearSel.getAttribute("data-program-id");
+        state.selectedSeatsByProgram[pid] = [];
+        delete state.pricingByProgram[pid];
+        render();
+      });
+
+      const applyCouponBtn = document.getElementById("apply-coupon-btn");
+      if (applyCouponBtn) {
+        const runApply = () => {
+          const pid = applyCouponBtn.getAttribute("data-program-id");
+          const inp = document.getElementById("coupon-code-input");
+          state.couponByProgram[pid] = (inp ? inp.value : "").trim().toUpperCase();
+          state.couponRemovedNoticeByProgram[pid] = false;
+          refreshPricingFromServer(pid);
+        };
+        applyCouponBtn.addEventListener("click", runApply);
+        const inp = document.getElementById("coupon-code-input");
+        if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runApply(); } });
+      }
+
+      const removeCouponBtn = document.getElementById("remove-coupon-btn");
+      if (removeCouponBtn) removeCouponBtn.addEventListener("click", () => {
+        const pid = removeCouponBtn.getAttribute("data-program-id");
+        state.couponByProgram[pid] = "";
+        state.couponRemovedNoticeByProgram[pid] = true;
+        refreshPricingFromServer(pid);
+      });
+
+      const couponLoginBtn = document.getElementById("coupon-login-btn");
+      if (couponLoginBtn) couponLoginBtn.addEventListener("click", () => {
+        const pid = couponLoginBtn.getAttribute("data-program-id");
+        state.pendingReservation = { programId: pid, seatCodes: [...(state.selectedSeatsByProgram[pid] || [])], couponCode: state.couponByProgram[pid] || "" };
+        state.previousRoute = `#/program/${pid}`;
+        state.authTab = "audience";
+        navigate("#/auth");
+      });
+
+      const confirmBtn = document.getElementById("confirm-reservation-btn");
+      if (confirmBtn) confirmBtn.addEventListener("click", () => handleConfirmReservation(confirmBtn.getAttribute("data-program-id")));
+      document.querySelectorAll("[data-cancel-res]").forEach(btn => btn.addEventListener("click", () => handleCancelReservation(btn.getAttribute("data-cancel-res"))));
+
+      document.querySelectorAll("[data-auth-tab]").forEach(btn => btn.addEventListener("click", () => { state.authTab = btn.getAttribute("data-auth-tab"); state.authFeedback = null; render(); }));
+      const authBack = document.getElementById("auth-back-btn");
+      if (authBack) authBack.addEventListener("click", () => navigate(state.previousRoute || "#/"));
+      const authForm = document.getElementById("auth-form");
+      if (authForm) authForm.addEventListener("submit", handleAuthSubmit);
+
+      const logoutBtn = document.getElementById("logout-btn");
+      if (logoutBtn) logoutBtn.addEventListener("click", async () => {
+        try { await gasPost("logout"); } catch (_) {}
+        setSavedToken("");
+        state.user = null;
+        state.reservations = [];
+        state.adminLoaded = false;
+        showToast("از حساب کاربری خارج شدید.");
+        navigate("#/");
+      });
+
+      // Admin bindings
+      document.querySelectorAll("[data-admin-tab]").forEach(btn => btn.addEventListener("click", () => { state.adminTab = btn.getAttribute("data-admin-tab"); render(); }));
+      const togProg = document.getElementById("toggle-program-form-btn");
+      if (togProg) togProg.addEventListener("click", () => { state.adminShowProgramForm = !state.adminShowProgramForm; render(); });
+
+      const createProgForm = document.getElementById("create-program-form");
+      if (createProgForm) createProgForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        state.busy = true; render();
+        try {
+          const res = await gasPost("adminCreateProgram", {
+            titleFa: document.getElementById("pf-titleFa").value.trim(),
+            titleEn: document.getElementById("pf-titleEn").value.trim(),
+            director: document.getElementById("pf-director").value.trim(),
+            issueNumber: document.getElementById("pf-issue").value.trim(),
+            dateFa: document.getElementById("pf-dateFa").value.trim(),
+            timeFa: document.getElementById("pf-timeFa").value.trim(),
+            seatPrice: Number(document.getElementById("pf-price").value) || 250000,
+            theme: document.getElementById("pf-theme").value.trim()
+          });
+          if (!res.ok) throw new Error(res.error);
+          state.adminShowProgramForm = false;
+          showToast("برنامه جدید با چیدمان ۴۰ صندلی در Google Sheets ثبت شد.");
+          await loadBootstrap();
+        } catch (err) { showToast(err.message); }
+        finally { state.busy = false; render(); }
+      });
+
+      document.querySelectorAll("[data-admin-status]").forEach(sel => sel.addEventListener("change", async (e) => {
+        try {
+          const res = await gasPost("adminUpdateProgramStatus", { programId: sel.getAttribute("data-admin-status"), status: e.target.value });
+          if (!res.ok) throw new Error(res.error);
+          showToast("وضعیت برنامه به‌روزرسانی شد.");
+          await loadBootstrap();
+        } catch (err) { showToast(err.message); }
+      }));
+
+      const dfSt = document.getElementById("disc-filter-status");
+      if (dfSt) dfSt.addEventListener("change", (e) => { state.adminDiscountFilter.status = e.target.value; render(); });
+      const dfMt = document.getElementById("disc-filter-method");
+      if (dfMt) dfMt.addEventListener("change", (e) => { state.adminDiscountFilter.method = e.target.value; render(); });
+      const togDisc = document.getElementById("toggle-discount-form-btn");
+      if (togDisc) togDisc.addEventListener("click", () => { state.adminShowDiscountForm = !state.adminShowDiscountForm; if (!state.adminShowDiscountForm) state.adminEditingDiscountId = null; render(); });
+      const canDisc = document.getElementById("cancel-discount-form-btn");
+      if (canDisc) canDisc.addEventListener("click", () => { state.adminShowDiscountForm = false; state.adminEditingDiscountId = null; render(); });
+
+      document.querySelectorAll("[data-edit-discount]").forEach(btn => btn.addEventListener("click", () => { state.adminEditingDiscountId = btn.getAttribute("data-edit-discount"); state.adminShowDiscountForm = true; render(); }));
+      document.querySelectorAll("[data-history-discount]").forEach(btn => btn.addEventListener("click", () => { const id = btn.getAttribute("data-history-discount"); state.adminExpandedHistoryId = state.adminExpandedHistoryId === id ? null : id; render(); }));
+      document.querySelectorAll("[data-toggle-discount]").forEach(btn => btn.addEventListener("click", async () => {
+        const d = state.adminDiscounts.find(x => x.id === btn.getAttribute("data-toggle-discount"));
+        if (!d) return;
+        const res = await gasPost("adminUpdateDiscountStatus", { id: d.id, status: d.status === "active" ? "inactive" : "active" });
+        if (res.ok) { showToast("وضعیت تخفیف به‌روزرسانی شد."); await loadAdminOverview(); render(); }
+      }));
+      document.querySelectorAll("[data-archive-discount]").forEach(btn => btn.addEventListener("click", async () => {
+        const res = await gasPost("adminUpdateDiscountStatus", { id: btn.getAttribute("data-archive-discount"), status: "archived" });
+        if (res.ok) { showToast("تخفیف بایگانی شد."); await loadAdminOverview(); render(); }
+      }));
+
+      const discForm = document.getElementById("discount-editor-form");
+      if (discForm) {
+        const readDraft = () => {
+          const method = document.getElementById("df-method").value;
+          const rules = [];
+          const gIds = Array.from(discForm.querySelectorAll('input[name="df-group"]:checked')).map(el => el.value);
+          if (gIds.length) rules.push({ ruleType: "audience_groups", value: gIds });
+          const usrs = document.getElementById("df-users").value.split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+          if (usrs.length) rules.push({ ruleType: "specific_users", value: usrs });
+          if (document.getElementById("df-first-res").checked) rules.push({ ruleType: "first_reservation", value: true });
+          const mp = Number(document.getElementById("df-min-prior").value); if (mp > 0) rules.push({ ruleType: "min_prior_reservations", value: mp });
+          const ms = Number(document.getElementById("df-min-seats").value); if (ms > 0) rules.push({ ruleType: "min_seats", value: ms });
+          const msub = Number(document.getElementById("df-min-sub").value); if (msub > 0) rules.push({ ruleType: "min_subtotal", value: msub });
+          return {
+            id: state.adminEditingDiscountId || undefined,
+            title: document.getElementById("df-title").value.trim(),
+            description: document.getElementById("df-desc").value.trim(),
+            status: document.getElementById("df-status").value,
+            applicationMethod: method,
+            code: method === "manual_code" ? document.getElementById("df-code").value.trim().toUpperCase() : "",
+            discountType: document.getElementById("df-type").value,
+            discountValue: Math.max(0, Number(document.getElementById("df-value").value) || 0),
+            maxDiscountAmount: document.getElementById("df-max-disc").value || null,
+            programScopeType: document.getElementById("df-scope-type").value,
+            programIds: Array.from(discForm.querySelectorAll('input[name="df-prog"]:checked')).map(el => el.value),
+            conditionLogic: document.getElementById("df-logic").value,
+            stackingPolicy: document.getElementById("df-stacking").value,
+            startsAt: document.getElementById("df-starts").value || "",
+            expiresAt: document.getElementById("df-expires").value || "",
+            maxTotalUses: document.getElementById("df-max-total").value || null,
+            maxUsesPerUser: document.getElementById("df-max-user").value || null,
+            rules
+          };
+        };
+        const updPrev = () => {
+          const cw = document.getElementById("df-code-wrap");
+          if (cw) cw.style.display = document.getElementById("df-method").value === "automatic" ? "none" : "";
+          const el = document.getElementById("df-live-preview-text");
+          if (el) el.textContent = summarizeDiscountRulesHuman(readDraft());
+        };
+        discForm.addEventListener("input", updPrev);
+        discForm.addEventListener("change", updPrev);
+        discForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          state.busy = true; render();
+          try {
+            const res = await gasPost("adminSaveDiscount", readDraft());
+            if (!res.ok) throw new Error(res.error);
+            state.adminShowDiscountForm = false;
+            state.adminEditingDiscountId = null;
+            showToast("تخفیف در سرور ذخیره شد.");
+            await loadAdminOverview();
+          } catch (err) { showToast(err.message); }
+          finally { state.busy = false; render(); }
+        });
+      }
+
+      const addGrpForm = document.getElementById("add-group-form");
+      if (addGrpForm) addGrpForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        state.busy = true; render();
+        try {
+          const res = await gasPost("adminSaveGroup", { name: document.getElementById("new-group-name").value.trim(), description: document.getElementById("new-group-desc").value.trim() });
+          if (!res.ok) throw new Error(res.error);
+          showToast("گروه مخاطبان ذخیره شد.");
+          await loadAdminOverview();
+        } catch (err) { showToast(err.message); }
+        finally { state.busy = false; render(); }
+      });
+
+      document.querySelectorAll("[data-delete-group]").forEach(btn => btn.addEventListener("click", async () => {
+        const res = await gasPost("adminDeleteGroup", { id: btn.getAttribute("data-delete-group") });
+        if (res.ok) { showToast("گروه حذف شد."); await loadAdminOverview(); render(); }
+      }));
+
+      document.querySelectorAll("[data-toggle-user-group]").forEach(btn => btn.addEventListener("click", async () => {
+        const [uid, gid] = btn.getAttribute("data-toggle-user-group").split("|");
+        const res = await gasPost("adminAssignUserGroups", { userIds: [uid], groupIds: [gid], mode: "toggle" });
+        if (res.ok) { await loadAdminOverview(); render(); }
+      }));
+
+      document.querySelectorAll("[data-bulk-user]").forEach(cb => cb.addEventListener("change", () => {
+        const uid = cb.getAttribute("data-bulk-user");
+        if (cb.checked) { if (!state.adminBulkSelectedUsers.includes(uid)) state.adminBulkSelectedUsers.push(uid); }
+        else state.adminBulkSelectedUsers = state.adminBulkSelectedUsers.filter(x => x !== uid);
+        render();
+      }));
+
+      const runBulk = async (mode) => {
+        const gid = document.getElementById("bulk-group-select")?.value;
+        if (!gid || !state.adminBulkSelectedUsers.length) { showToast("حداقل یک کاربر انتخاب کنید."); return; }
+        const res = await gasPost("adminAssignUserGroups", { userIds: state.adminBulkSelectedUsers, groupIds: [gid], mode });
+        if (res.ok) { showToast("عضویت گروهی به‌روزرسانی شد."); await loadAdminOverview(); render(); }
+      };
+      const bAdd = document.getElementById("bulk-add-group-btn"); if (bAdd) bAdd.addEventListener("click", () => runBulk("add"));
+      const bRem = document.getElementById("bulk-remove-group-btn"); if (bRem) bRem.addEventListener("click", () => runBulk("remove"));
+    }
+
+    function toggleSeat(progId, code) {
+      const prog = state.programs.find(p => p.id === progId);
+      if (!prog) return;
+      const seat = (prog.seats || []).find(s => s.code === code);
+      if (!seat || seat.state !== "available") return;
+      const cur = state.selectedSeatsByProgram[progId] || [];
+      state.seatError = null;
+      if (cur.includes(code)) {
+        state.selectedSeatsByProgram[progId] = cur.filter(c => c !== code);
+      } else {
+        const max = prog.policy?.maxSeatsPerUser || 2;
+        if (cur.length >= max) {
+          state.seatError = `حداکثر ${toPersianDigits(max)} صندلی برای هر حساب کاربری قابل انتخاب است.`;
+          render();
+          return;
+        }
+        state.selectedSeatsByProgram[progId] = [...cur, code];
+      }
+      refreshPricingFromServer(progId);
+    }
+
+    async function handleConfirmReservation(progId) {
+      const selected = state.selectedSeatsByProgram[progId] || [];
+      if (!selected.length) return;
+      if (!state.user) {
+        state.pendingReservation = { programId: progId, seatCodes: [...selected], couponCode: state.couponByProgram[progId] || "" };
+        state.previousRoute = `#/program/${progId}`;
+        state.authTab = "audience";
+        navigate("#/auth");
+        return;
+      }
+      state.busy = true; state.seatError = null; render();
+      try {
+        const res = await gasPost("reserveSeats", {
+          programId: progId,
+          seatCodes: selected,
+          couponCode: state.couponByProgram[progId] || ""
+        });
+        if (!res.ok) {
+          state.seatError = res.error || "ثبت رزرو ناموفق بود.";
+          if (res.conflicts) await loadBootstrap();
+          return;
+        }
+        state.selectedSeatsByProgram[progId] = [];
+        state.couponByProgram[progId] = "";
+        delete state.pricingByProgram[progId];
+        state.pendingReservation = null;
+        showToast(res.paymentStatus === "free_reservation" ? `رزرو رایگان با کد ${res.bookingCode} ثبت شد.` : `رزرو با کد ${res.bookingCode} ثبت شد.`);
+        await loadBootstrap();
+      } catch (err) {
+        state.seatError = err.message;
+      } finally {
+        state.busy = false; render();
+      }
+    }
+
+    async function handleCancelReservation(bookingCode) {
+      state.busy = true; render();
+      try {
+        const res = await gasPost("cancelReservation", { bookingCode });
+        if (!res.ok) throw new Error(res.error);
+        showToast("رزرو لغو شد و صندلی‌ها دوباره آزاد شدند.");
+        await loadBootstrap();
+      } catch (err) { showToast(err.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (state.authLoading) return;
+      const email = (document.getElementById("auth-email")?.value || "").trim().toLowerCase();
+      const password = document.getElementById("auth-password")?.value || "";
+      const name = (document.getElementById("auth-name")?.value || "").trim();
+      state.authLoading = true; state.authFeedback = null; render();
+      try {
+        if (state.authTab === "recover") {
+          const res = await gasPost("requestPasswordReset", { email });
+          state.authFeedback = { type: res.ok ? "success" : "error", message: res.message || res.error };
+          return;
+        }
+        const res = state.authTab === "register"
+          ? await gasPost("register", { name, email, password })
+          : await gasPost("login", { email, password, requireAdmin: state.authTab === "admin" });
+        if (!res.ok) {
+          state.authFeedback = { type: "error", message: res.error || "ورود ناموفق بود." };
+          return;
+        }
+        setSavedToken(res.token);
+        state.user = res.user;
+        showToast(`خوش آمدید، ${state.user.name}.`);
+        await loadBootstrap();
+        if (state.pendingReservation) {
+          const { programId, seatCodes, couponCode } = state.pendingReservation;
+          state.selectedSeatsByProgram[programId] = seatCodes;
+          if (couponCode) state.couponByProgram[programId] = couponCode;
+          navigate(`#/program/${programId}`);
+          refreshPricingFromServer(programId);
+        } else {
+          navigate(state.user.role === "admin" ? "#/account" : (state.previousRoute || "#/"));
+        }
+      } catch (err) {
+        state.authFeedback = { type: "error", message: err.message };
+      } finally {
+        state.authLoading = false; render();
+      }
+    }
+
+    function initGlobalListeners() {
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const drawer = document.getElementById("mobile-drawer");
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener("click", () => {
+          const isOpen = drawer.classList.toggle("is-open");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+      const replayBtn = document.getElementById("replay-intro-btn");
+      if (replayBtn) {
+        replayBtn.addEventListener("click", () => {
+          if (state.route.name !== "home") navigate("#/");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(() => triggerProjectorEntry(true), 120);
+        });
+      }
+      window.addEventListener("hashchange", onRouteChange);
+    }
+
+    state.token = getSavedToken();
+    initGlobalListeners();
+    state.route = parseHash();
+    loadBootstrap();
+  </script>
+</body>
+</html>
