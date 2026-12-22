@@ -362,31 +362,6 @@
       color: var(--text-primary);
     }
 
-    /* Demo Notice Bar */
-    .demo-strip {
-      background-color: rgba(14, 14, 15, 0.94);
-      border-bottom: 1px solid var(--edge-subtle);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      padding-block: 6px;
-    }
-
-    .demo-strip-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--sp-3);
-    }
-
-    .demo-strip-msg { display: inline-flex; align-items: center; gap: var(--sp-2); }
-    .demo-pip {
-      width: 7px; height: 7px; border-radius: 50%;
-      background-color: var(--color-red);
-      box-shadow: 0 0 8px rgba(255, 64, 53, 0.6);
-      flex-shrink: 0;
-    }
-
     .text-link-btn {
       background: transparent;
       border: none;
@@ -2142,17 +2117,6 @@
   <div class="app-shell">
     <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
 
-    <!-- Transparent Demo Data Strip -->
-    <div class="demo-strip" role="region" aria-label="وضعیت نسخه پیش‌نمایش">
-      <div class="container demo-strip-inner">
-        <div class="demo-strip-msg">
-          <span class="demo-pip" aria-hidden="true"></span>
-          <span>پیش‌نمایش تعاملی با داده‌های نمونه (Demo Data) — احراز هویت و رزرو واقعی در بسته Backend پیاده‌سازی شده است.</span>
-        </div>
-        <button type="button" class="text-link-btn" id="open-contract-btn">قرارداد API</button>
-      </div>
-    </div>
-
     <!-- A. Global Navigation -->
     <header class="site-header">
       <div class="container header-inner">
@@ -2204,30 +2168,6 @@
         <ul class="footer-social-list" id="footer-social-list" aria-label="شبکه‌های اجتماعی"></ul>
       </div>
     </footer>
-  </div>
-
-  <!-- API Contract Modal -->
-  <div class="modal-backdrop" id="contract-modal" role="dialog" aria-modal="true" aria-labelledby="contract-modal-title">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h2 id="contract-modal-title" style="font-size: 1.1875rem; font-weight: 800;">قرارداد اتصال Backend و مدل داده</h2>
-        <button type="button" class="btn btn-secondary btn-sm" id="close-contract-btn" aria-label="بستن پنجره">بستن</button>
-      </div>
-      <p style="font-size: var(--text-caption); color: var(--text-secondary); margin-bottom: var(--sp-4);">
-        این پیش‌نمایش روی داده‌های نمونه اجرا می‌شود. در بسته کامل پروژه (SQLite + HTTP API)، احراز هویت، کنترل نقش سمت سرور (RBAC) و رزرو اتمیک صندلی روی سرور انجام می‌شود:
-      </p>
-      <pre class="code-block">GET  /api/health
-GET  /api/programs?phase=upcoming|past&amp;status=...
-GET  /api/programs/:id              -&gt; Film, Discussion, Venue, Live Seat Map
-POST /api/auth/authenticate         -&gt; { phone, password } (login or auto-register, server RBAC)
-POST /api/auth/logout
-POST /api/profile/update            -&gt; { firstName, lastName } (required before booking)
-POST /api/profile/change-password   -&gt; { currentPassword, newPassword }
-GET  /api/auth/me
-POST /api/programs/:id/reservations -&gt; Atomic BEGIN IMMEDIATE seat lock (requires complete profile)
-DELETE /api/reservations/:id        -&gt; Ownership check + seat release (preserved in history)
-PATCH /api/admin/programs/:id/status -&gt; Server-verified ADMIN role required</pre>
-    </div>
   </div>
 
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
