@@ -428,7 +428,6 @@
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
       min-height: 44px;
     }
 
@@ -609,6 +608,35 @@
     .status-cancelled { color: #FF8A83; background-color: rgba(255, 64, 53, 0.14); border: 1px solid rgba(255, 64, 53, 0.35); }
     .status-completed { color: var(--text-secondary); background-color: rgba(246, 243, 233, 0.08); }
 
+    .event-type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--text-label);
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+      white-space: nowrap;
+    }
+    .event-type-discussion {
+      color: #FF8A83;
+      background-color: rgba(255, 64, 53, 0.13);
+      border: 1px solid rgba(255, 64, 53, 0.36);
+    }
+    .event-type-screening {
+      color: var(--color-warm-white);
+      background-color: rgba(246, 243, 233, 0.10);
+      border: 1px solid rgba(246, 243, 233, 0.24);
+    }
+
+    .badge-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
     /* ==========================================================================
        07. LANDING PAGE — B. FOCUSED BRAND HERO (NOT FULL-HEIGHT, ZERO CLUTTER)
        ========================================================================== */
@@ -655,18 +683,6 @@
       gap: var(--sp-4);
     }
 
-    .hero-logo-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--sp-4);
-    }
-
-    .hero-mark-lg {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-    }
-
     .hero-title-group {
       display: flex;
       align-items: baseline;
@@ -701,13 +717,6 @@
       color: var(--text-secondary);
       max-width: 48ch;
       line-height: 1.8;
-    }
-
-    .hero-cta-row {
-      margin-top: var(--sp-2);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--sp-3);
     }
 
     /* ==========================================================================
@@ -1217,6 +1226,7 @@
     /* GROUP 3: EVENT & RESERVATION (RESPONSIVE GRID AREAS FOR EXACT MOBILE & DESKTOP ORDER) */
     .detail-group-reservation {
       padding-block: var(--sp-16);
+      scroll-margin-top: calc(var(--header-h) + 16px);
     }
 
     /* Mobile Order: 1. Event Info -> 2. Seat Map + 3. Legend -> 4. Summary + 5. Finalize CTA */
@@ -1243,8 +1253,8 @@
     }
 
     .area-event   { grid-area: event; }
-    .area-map     { grid-area: map; min-width: 0; }
-    .area-summary { grid-area: summary; }
+    .area-map     { grid-area: map; min-width: 0; overflow-anchor: none; }
+    .area-summary { grid-area: summary; overflow-anchor: none; }
 
     .event-info-panel {
       background-color: var(--bg-surface-1);
@@ -1297,6 +1307,8 @@
       font-family: var(--font-en);
       font-weight: 700;
       font-size: 1rem;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
     .zoom-btn:hover { background: rgba(246, 243, 233, 0.08); }
 
@@ -1319,6 +1331,7 @@
       padding: var(--sp-8) var(--sp-4);
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      overflow-anchor: none;
       box-shadow: var(--shadow-soft);
     }
 
@@ -1355,6 +1368,9 @@
       justify-content: center;
       gap: 1px;
       position: relative;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
       transition: background-color var(--dur-micro) var(--ease-cinema), border-color var(--dur-micro) var(--ease-cinema), transform var(--dur-micro) var(--ease-cinema);
     }
 
@@ -1646,44 +1662,46 @@
       box-shadow: var(--shadow-ambient);
     }
 
-    /* Compact Orderly Footer Integrating Brand, Routes & Official Social Channels */
+    /* Compact Minimal Footer: Brand Wordmark & Social Links Only */
     .site-footer {
       margin-top: auto;
-      padding-block: var(--sp-12);
+      padding-block: var(--sp-6);
       border-top: 1px solid var(--edge-subtle);
       background-color: var(--bg-surface-1);
       color: var(--text-muted);
       font-size: var(--text-caption);
     }
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--sp-8);
-    }
-
     @media (min-width: 768px) {
-      .footer-grid {
-        grid-template-columns: 1.4fr 1fr 1.2fr;
-        align-items: start;
+      .site-footer {
+        padding-block: var(--sp-8);
       }
     }
 
-    .footer-col-title {
-      font-size: var(--text-label);
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: var(--sp-3);
+    .footer-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3) var(--sp-8);
     }
 
-    .footer-list { list-style: none; display: flex; flex-direction: column; gap: var(--sp-2); }
-    .footer-list a:hover { color: var(--text-primary); }
+    .footer-social-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-1) var(--sp-6);
+    }
 
     .footer-social-link {
       display: inline-flex;
       align-items: center;
-      gap: var(--sp-2);
+      min-height: 44px;
       color: var(--text-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color var(--dur-micro) var(--ease-cinema);
     }
     .footer-social-link:hover { color: var(--text-primary); }
 
@@ -1941,6 +1959,173 @@
 
     .admin-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; }
     .admin-stat-val { font-size: 1.15rem; font-weight: 900; color: var(--text-primary); }
+
+    /* ==========================================================================
+       UNIFIED PHONE AUTH & USER PROFILE / HISTORY UI
+       ========================================================================== */
+    .password-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-input-wrap .field-input {
+      padding-right: 44px;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-cinema), background var(--dur-micro) var(--ease-cinema);
+    }
+
+    .password-toggle-btn:hover {
+      color: var(--text-primary);
+      background: rgba(246, 243, 233, 0.08);
+    }
+
+    .auth-helper-note {
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-top: calc(var(--sp-2) * -1);
+    }
+
+    .profile-warning-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      padding: var(--sp-4) var(--sp-6);
+      border-radius: var(--radius-surface);
+      background: rgba(213, 250, 56, 0.09);
+      border: 1px solid rgba(213, 250, 56, 0.42);
+      margin-bottom: var(--sp-6);
+      font-size: var(--text-caption);
+      line-height: 1.7;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+      margin-bottom: var(--sp-12);
+    }
+
+    @media (min-width: 900px) {
+      .profile-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .profile-card {
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-surface);
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .profile-card.is-highlighted {
+      border-color: rgba(213, 250, 56, 0.55);
+      box-shadow: 0 0 0 1px rgba(213, 250, 56, 0.18), var(--shadow-soft);
+    }
+
+    .profile-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    .profile-card-title {
+      font-size: var(--text-h3);
+      font-weight: 800;
+    }
+
+    .profile-readonly-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      min-height: 46px;
+      padding: 0 14px;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-control);
+      color: var(--text-primary);
+    }
+
+    .profile-readonly-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .history-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-4);
+    }
+
+    .res-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .res-status-confirmed {
+      background: rgba(213, 250, 56, 0.13);
+      border: 1px solid rgba(213, 250, 56, 0.4);
+      color: var(--color-acid);
+    }
+
+    .res-status-cancelled {
+      background: rgba(255, 64, 53, 0.12);
+      border: 1px solid rgba(255, 64, 53, 0.35);
+      color: #FF8A83;
+    }
+
+    .row-cancelled {
+      opacity: 0.72;
+    }
+
+    .role-badge-admin {
+      background: rgba(255, 64, 53, 0.14);
+      border-color: rgba(255, 64, 53, 0.4);
+      color: #FF8A83;
+    }
+
+    .badge-incomplete {
+      background: rgba(213, 250, 56, 0.12);
+      border-color: rgba(213, 250, 56, 0.38);
+      color: var(--color-acid);
+    }
   </style>
   <script src="./config.js"></script>
 </head>
@@ -1956,7 +2141,19 @@
 
   <div class="app-shell">
     <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
-<!-- A. Global Navigation -->
+
+    <!-- Transparent Demo Data Strip -->
+    <div class="demo-strip" role="region" aria-label="وضعیت نسخه پیش‌نمایش">
+      <div class="container demo-strip-inner">
+        <div class="demo-strip-msg">
+          <span class="demo-pip" aria-hidden="true"></span>
+          <span>پیش‌نمایش تعاملی با داده‌های نمونه (Demo Data) — احراز هویت و رزرو واقعی در بسته Backend پیاده‌سازی شده است.</span>
+        </div>
+        <button type="button" class="text-link-btn" id="open-contract-btn">قرارداد API</button>
+      </div>
+    </div>
+
+    <!-- A. Global Navigation -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="#/" class="brand-link" aria-label="نگاتیو — صفحه اصلی">
@@ -1965,15 +2162,11 @@
             <rect x="5" y="5" width="10" height="22" rx="3" fill="#FF4035" />
             <rect x="19" y="9" width="5" height="14" rx="2" fill="#F6F3E9" />
           </svg>
-          <span class="brand-wordmark">
-            <span class="brand-fa">نگاتیو</span>
-            <span class="brand-en ltr">NEGATIVE</span>
-          </span>
         </a>
 
         <nav class="nav-desktop" aria-label="ناوبری اصلی">
           <a href="#/" class="nav-link" data-route="home">خانه</a>
-          <a href="#/programs" class="nav-link" data-route="programs">برنامه‌ها</a>
+          <a href="#/programs" class="nav-link" data-route="programs">رویدادها</a>
           <a href="#/social" class="nav-link" data-route="social">شبکه‌های اجتماعی</a>
           <a href="#/account" class="nav-link" data-route="account" id="nav-account-link" style="display:none;">حساب کاربری</a>
         </nav>
@@ -1993,7 +2186,7 @@
     <nav class="mobile-drawer" id="mobile-drawer" aria-label="منوی موبایل">
       <ul class="mobile-nav-list">
         <li><a href="#/" class="mobile-nav-link" data-route="home">خانه</a></li>
-        <li><a href="#/programs" class="mobile-nav-link" data-route="programs">برنامه‌ها</a></li>
+        <li><a href="#/programs" class="mobile-nav-link" data-route="programs">رویدادها</a></li>
         <li><a href="#/social" class="mobile-nav-link" data-route="social">شبکه‌های اجتماعی</a></li>
         <li><a href="#/auth" class="mobile-nav-link" data-route="auth" id="mobile-auth-link">ورود / ثبت‌نام</a></li>
       </ul>
@@ -2003,33 +2196,39 @@
 
     <!-- E. Compact Social Media & Footer -->
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <div class="brand-wordmark" style="margin-bottom: var(--sp-2);">
-            <span class="brand-fa">نگاتیو</span>
-            <span class="brand-en ltr">NEGATIVE</span>
-          </div>
-          <p style="max-width: 36ch; color: var(--text-secondary);">اکران و گفتگو درباره فیلم‌های روز جهان با حضور متخصصان روان‌پزشکی و جامعه‌شناسی.</p>
+      <div class="container footer-layout">
+        <div class="brand-wordmark">
+          <span class="brand-fa">نگاتیو</span>
+          <span class="brand-en ltr">NEGATIVE</span>
         </div>
-
-        <div>
-          <div class="footer-col-title">دسترسی سریع</div>
-          <ul class="footer-list">
-            <li><a href="#/programs">برنامه‌های پیش‌رو و گذشته</a></li>
-            <li><a href="#/social">شبکه‌های اجتماعی</a></li>
-            <li><a href="#/auth">ورود مخاطبان و مدیران</a></li>
-            <li><button type="button" class="text-link-btn" id="replay-intro-btn">بازپخش نور پروژکتور</button></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-col-title">شبکه‌های رسمی (نمونه)</div>
-          <ul class="footer-list" id="footer-social-list"></ul>
-        </div>
+        <ul class="footer-social-list" id="footer-social-list" aria-label="شبکه‌های اجتماعی"></ul>
       </div>
     </footer>
   </div>
 
+  <!-- API Contract Modal -->
+  <div class="modal-backdrop" id="contract-modal" role="dialog" aria-modal="true" aria-labelledby="contract-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="contract-modal-title" style="font-size: 1.1875rem; font-weight: 800;">قرارداد اتصال Backend و مدل داده</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-contract-btn" aria-label="بستن پنجره">بستن</button>
+      </div>
+      <p style="font-size: var(--text-caption); color: var(--text-secondary); margin-bottom: var(--sp-4);">
+        این پیش‌نمایش روی داده‌های نمونه اجرا می‌شود. در بسته کامل پروژه (SQLite + HTTP API)، احراز هویت، کنترل نقش سمت سرور (RBAC) و رزرو اتمیک صندلی روی سرور انجام می‌شود:
+      </p>
+      <pre class="code-block">GET  /api/health
+GET  /api/programs?phase=upcoming|past&amp;status=...
+GET  /api/programs/:id              -&gt; Film, Discussion, Venue, Live Seat Map
+POST /api/auth/authenticate         -&gt; { phone, password } (login or auto-register, server RBAC)
+POST /api/auth/logout
+POST /api/profile/update            -&gt; { firstName, lastName } (required before booking)
+POST /api/profile/change-password   -&gt; { currentPassword, newPassword }
+GET  /api/auth/me
+POST /api/programs/:id/reservations -&gt; Atomic BEGIN IMMEDIATE seat lock (requires complete profile)
+DELETE /api/reservations/:id        -&gt; Ownership check + seat release (preserved in history)
+PATCH /api/admin/programs/:id/status -&gt; Server-verified ADMIN role required</pre>
+    </div>
+  </div>
 
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
@@ -2050,6 +2249,12 @@
       cancelled:          { label: "لغو شده",           glyph: "✕", canReserve: false },
       completed:          { label: "برگزار شده",        glyph: "✓", canReserve: false }
     };
+
+    const EVENT_TYPE_META = {
+      discussion: { label: "گفت‌و‌گو" },
+      screening:  { label: "تماشا" }
+    };
+    const DEFAULT_MAX_SEATS_PER_USER = 40;
 
     const DISCOUNT_STATUS_LABELS = { active: "فعال", inactive: "غیرفعال", archived: "بایگانی" };
 
@@ -2083,12 +2288,19 @@
       pricingByProgram: {},
       pricingLoading: false,
       pendingReservation: null,
-      filters: { phase: "upcoming", status: "all" },
+      filters: { phase: "upcoming", status: "all", eventType: "all" },
       seatZoom: 1,
       seatError: null,
-      authTab: "audience",
+      authMode: "auth",
+      recoverPhone: "",
       authLoading: false,
       authFeedback: null,
+      historyFilter: "all",
+      profileSaving: false,
+      profileFeedback: null,
+      passwordSaving: false,
+      passwordFeedback: null,
+      needsProfilePrompt: false,
       adminTab: "programs",
       adminShowProgramForm: false,
       adminDiscountFilter: { status: "all", method: "all" },
@@ -2099,6 +2311,8 @@
     };
 
     let projectorTimeout = null;
+    let lastRenderedViewKey = null;
+    let pricingRequestId = 0;
 
     function getSavedToken() {
       try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (_) { return ""; }
@@ -2165,25 +2379,37 @@
 
     async function refreshPricingFromServer(progId) {
       const selected = state.selectedSeatsByProgram[progId] || [];
+      const reqId = ++pricingRequestId;
+      const isDetailView = state.route.name === "program" && state.route.param === progId && Boolean(document.getElementById("seat-summary-panel"));
       if (selected.length === 0) {
         delete state.pricingByProgram[progId];
-        render();
+        state.pricingLoading = false;
+        if (isDetailView) updateSeatBookingUI(progId);
+        else render();
         return;
       }
       state.pricingLoading = true;
-      render();
+      if (isDetailView) updateSeatBookingUI(progId);
+      else render();
       try {
         const res = await gasPost("pricingPreview", {
           programId: progId,
           seatCodes: selected,
           couponCode: state.couponByProgram[progId] || ""
         });
+        if (reqId !== pricingRequestId) return;
         if (res.ok) state.pricingByProgram[progId] = res;
       } catch (err) {
+        if (reqId !== pricingRequestId) return;
         showToast(err.message || "خطا در استعلام قیمت از سرور.");
       } finally {
+        if (reqId !== pricingRequestId) return;
         state.pricingLoading = false;
-        render();
+        if (state.route.name === "program" && state.route.param === progId && document.getElementById("seat-summary-panel")) {
+          updateSeatBookingUI(progId);
+        } else {
+          render();
+        }
       }
     }
 
@@ -2197,6 +2423,45 @@
       const map = "۰۱۲۳۴۵۶۷۸۹";
       return String(val).replace(/\d/g, d => map[Number(d)]);
     }
+
+    function normalizeDigits(input) {
+      return String(input ?? "")
+        .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+        .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+    }
+
+    function normalizePhone(raw) {
+      let s = normalizeDigits(raw).trim();
+      if (!s || s.includes("@")) return "";
+      s = s.replace(/[\s\-().+]/g, "");
+      if (s.startsWith("0098")) s = s.slice(4);
+      else if (s.startsWith("98") && s.length === 12) s = s.slice(2);
+      if (s.length === 10 && s.startsWith("9")) s = "0" + s;
+      return s;
+    }
+
+    function isValidPhone(phone) {
+      return /^09\d{9}$/.test(String(phone || ""));
+    }
+
+    function getUserDisplayName(user) {
+      if (!user) return "";
+      return user.name || user.phone || "حساب کاربری";
+    }
+
+    function formatDateFa(iso) {
+      if (!iso) return "—";
+      try {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso);
+        return new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(d);
+      } catch (_) {
+        return String(iso).slice(0, 10);
+      }
+    }
+
+    const EYE_ICON_OPEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const EYE_ICON_CLOSED = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 
     function formatToman(amount) {
       const n = Math.max(0, Math.round(Number(amount) || 0));
@@ -2215,6 +2480,23 @@
     function renderStatusBadge(statusKey) {
       const meta = STATUS_META[statusKey] || STATUS_META.upcoming;
       return `<span class="status-indicator status-${statusKey}"><span class="status-glyph" aria-hidden="true">${meta.glyph}</span><span>${meta.label}</span></span>`;
+    }
+
+    function getEventType(prog) {
+      return (prog && EVENT_TYPE_META[prog.eventType]) ? prog.eventType : "discussion";
+    }
+
+    function renderEventTypeBadge(typeKey) {
+      const key = EVENT_TYPE_META[typeKey] ? typeKey : "discussion";
+      const meta = EVENT_TYPE_META[key];
+      return `<span class="event-type-badge event-type-${key}">${meta.label}</span>`;
+    }
+
+    function getMaxSeatsForProgram(prog) {
+      const hallCapacity = (prog?.seats || []).filter(s => s.state !== "unavailable").length || DEFAULT_MAX_SEATS_PER_USER;
+      const configured = Number(prog?.policy?.maxSeatsPerUser);
+      if (Number.isFinite(configured) && configured > 0) return Math.min(configured, hallCapacity);
+      return hallCapacity;
     }
 
     function getAdminGroupName(gid) {
@@ -2242,8 +2524,8 @@
         : `${formatToman(draft.discountValue || 0)} تخفیف ثابت`;
       parts.push(draft.applicationMethod === "automatic" ? `اعمال خودکار: ${valText}` : `با کد «${(draft.code || "—").toUpperCase()}»: ${valText}`);
       parts.push(draft.programScopeType === "specific"
-        ? `محدوده: ${toPersianDigits((draft.programIds || []).length)} برنامه منتخب`
-        : "محدوده: تمام برنامه‌ها");
+        ? `محدوده: ${toPersianDigits((draft.programIds || []).length)} رویداد منتخب`
+        : "محدوده: تمام رویدادها");
       const conds = [];
       (draft.rules || []).forEach(r => {
         if (r.ruleType === "audience_groups" && r.value?.length) conds.push(`اعضای گروه ${r.value.map(getAdminGroupName).join(" / ")}`);
@@ -2305,16 +2587,21 @@
       const mobileAuth = document.getElementById("mobile-auth-link");
       const slot = document.getElementById("header-auth-slot");
       if (state.user) {
+        const displayName = getUserDisplayName(state.user);
         navAccount.style.display = "inline-flex";
-        navAccount.textContent = state.user.role === "admin" ? "پنل مدیر" : "رزروهای من";
+        navAccount.textContent = state.user.role === "admin" ? "پنل مدیر" : "پروفایل من";
         mobileAuth.setAttribute("href", "#/account");
-        mobileAuth.textContent = state.user.role === "admin" ? `پنل مدیر (${state.user.name})` : `حساب کاربری (${state.user.name})`;
-        slot.innerHTML = `<a href="#/account" class="btn btn-secondary btn-sm">${escapeHtml(state.user.name)}</a>`;
+        mobileAuth.textContent = state.user.role === "admin"
+          ? `پنل مدیر (${displayName})`
+          : !state.user.profileCompleted
+            ? `تکمیل پروفایل (${state.user.phone})`
+            : `پروفایل من (${displayName})`;
+        slot.innerHTML = `<a href="#/account" class="btn ${!state.user.profileCompleted ? "btn-primary" : "btn-secondary"} btn-sm">${!state.user.profileCompleted ? "تکمیل پروفایل" : escapeHtml(displayName)}</a>`;
       } else {
         navAccount.style.display = "none";
         mobileAuth.setAttribute("href", "#/auth");
         mobileAuth.textContent = "ورود / ثبت‌نام";
-        slot.innerHTML = `<a href="#/auth" class="btn btn-secondary btn-sm">ورود</a>`;
+        slot.innerHTML = `<a href="#/auth" class="btn btn-secondary btn-sm">ورود / ثبت‌نام</a>`;
       }
     }
 
@@ -2330,11 +2617,7 @@
       if (!list) return;
       list.innerHTML = (state.socials || []).map(item => `
         <li>
-          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="footer-social-link">
-            ${SOCIAL_ICONS[item.id] || ""}
-            <span>${escapeHtml(item.name)}</span>
-            <span class="ltr" style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(item.handle)} ↗</span>
-          </a>
+          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="footer-social-link">${escapeHtml(item.name)}</a>
         </li>
       `).join("");
     }
@@ -2374,22 +2657,12 @@
             </div>
             <div class="container">
               <div class="hero-core">
-                <div class="hero-logo-lockup">
-                  <svg class="hero-mark-lg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <rect x="2" y="2" width="28" height="28" rx="6" stroke="#F6F3E9" stroke-width="1.8" />
-                    <rect x="5" y="5" width="10" height="22" rx="3" fill="#FF4035" />
-                    <rect x="19" y="9" width="5" height="14" rx="2" fill="#F6F3E9" />
-                  </svg>
-                  <div class="hero-title-group">
-                    <h1 id="hero-heading" class="hero-title-fa">نگاتیو</h1>
-                    <span class="hero-title-en ltr">NEGATIVE</span>
-                  </div>
+                <div class="hero-title-group">
+                  <h1 id="hero-heading" class="hero-title-fa">نگاتیو</h1>
+                  <span class="hero-title-en ltr">NEGATIVE</span>
                 </div>
                 <p class="hero-tagline">اکران و گفتگو درباره فیلم‌های روز جهان</p>
                 <p class="hero-desc">دورهمی‌های صمیمی برای تماشای جمعی سینمای معاصر و گفتگوی پس از اکران با همراهی متخصصان روان‌پزشکی و جامعه‌شناسی.</p>
-                <div class="hero-cta-row">
-                  <a href="#/programs" class="btn btn-secondary">مشاهده برنامه‌ها</a>
-                </div>
               </div>
             </div>
           </section>
@@ -2406,7 +2679,10 @@
                   </div>
                   <div class="featured-info-col">
                     <div class="featured-meta-top">
-                      ${renderStatusBadge(featured.status)}
+                      <div class="badge-row">
+                        ${renderStatusBadge(featured.status)}
+                        ${renderEventTypeBadge(getEventType(featured))}
+                      </div>
                       <span>${escapeHtml(featured.film.director || "")}</span>
                     </div>
                     <div>
@@ -2420,7 +2696,7 @@
                     </div>
                     <div class="featured-actions">
                       <a href="#/program/${featured.id}" class="btn btn-primary">
-                        ${featured.status === "reservation_open" ? "جزئیات و رزرو صندلی" : "مشاهده جزئیات برنامه"}
+                        ${featured.status === "reservation_open" ? "جزئیات و رزرو صندلی" : "مشاهده جزئیات رویداد"}
                       </a>
                     </div>
                   </div>
@@ -2433,8 +2709,8 @@
             <section class="page-section" aria-labelledby="other-programs-heading">
               <div class="container">
                 <div class="section-top-bar">
-                  <h2 id="other-programs-heading" class="section-heading">دیگر برنامه‌ها و آرشیو</h2>
-                  <a href="#/programs" class="btn btn-tertiary">همه برنامه‌ها ←</a>
+                  <h2 id="other-programs-heading" class="section-heading">دیگر رویدادها و آرشیو</h2>
+                  <a href="#/programs" class="btn btn-tertiary">همه رویدادها ←</a>
                 </div>
                 <div class="programs-uniform-grid">
                   ${previewList.map(renderProgramUnit).join("")}
@@ -2454,7 +2730,10 @@
             <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" loading="lazy" width="720" height="960" />
           </div>
           <div class="program-unit-meta">
-            ${renderStatusBadge(prog.status)}
+            <div class="badge-row">
+              ${renderStatusBadge(prog.status)}
+              ${renderEventTypeBadge(getEventType(prog))}
+            </div>
             <span class="program-unit-date">${escapeHtml(prog.event.dateFa || "")}</span>
           </div>
           <div>
@@ -2473,8 +2752,8 @@
     }
 
     function renderProgramsView() {
-      const { phase, status } = state.filters;
-      const filterFn = (p) => (status === "all" || p.status === status);
+      const { phase, status, eventType = "all" } = state.filters;
+      const filterFn = (p) => (status === "all" || p.status === status) && (eventType === "all" || getEventType(p) === eventType);
       const upcoming = state.programs.filter(p => p.phase === "upcoming" && filterFn(p));
       const past = state.programs.filter(p => p.phase === "past" && filterFn(p));
       const showUpcoming = phase === "all" || phase === "upcoming";
@@ -2484,12 +2763,17 @@
         <div class="view-reveal">
           <section class="page-section" aria-labelledby="programs-page-heading">
             <div class="container">
-              <h1 id="programs-page-heading" style="font-size: var(--text-h1); font-weight: 900; margin-bottom: var(--sp-6);">برنامه‌ها</h1>
-              <div class="programs-toolbar" role="region" aria-label="فیلتر برنامه‌ها">
-                <div class="tabs-group" role="group">
-                  <button type="button" class="filter-tab" data-filter-phase="upcoming" aria-pressed="${phase === "upcoming"}">برنامه‌های پیش‌رو</button>
-                  <button type="button" class="filter-tab" data-filter-phase="past" aria-pressed="${phase === "past"}">برنامه‌های گذشته</button>
+              <h1 id="programs-page-heading" style="font-size: var(--text-h1); font-weight: 900; margin-bottom: var(--sp-6);">رویدادها</h1>
+              <div class="programs-toolbar" role="region" aria-label="فیلتر رویدادها">
+                <div class="tabs-group" role="group" aria-label="بازه زمانی رویدادها">
+                  <button type="button" class="filter-tab" data-filter-phase="upcoming" aria-pressed="${phase === "upcoming"}">رویدادهای پیش‌رو</button>
+                  <button type="button" class="filter-tab" data-filter-phase="past" aria-pressed="${phase === "past"}">رویدادهای گذشته</button>
                   <button type="button" class="filter-tab" data-filter-phase="all" aria-pressed="${phase === "all"}">همه</button>
+                </div>
+                <div class="tabs-group" role="group" aria-label="برچسب رویدادها">
+                  <button type="button" class="filter-tab" data-filter-event-type="all" aria-pressed="${eventType === "all"}">همه برچسب‌ها</button>
+                  <button type="button" class="filter-tab" data-filter-event-type="discussion" aria-pressed="${eventType === "discussion"}">گفت‌و‌گو</button>
+                  <button type="button" class="filter-tab" data-filter-event-type="screening" aria-pressed="${eventType === "screening"}">تماشا</button>
                 </div>
                 <div class="tabs-group">
                   <select id="status-filter-select" class="filter-select" aria-label="فیلتر وضعیت">
@@ -2501,10 +2785,10 @@
 
               ${showUpcoming ? `
                 <div>
-                  ${phase === "all" ? `<h2 class="section-heading" style="margin-bottom: var(--sp-6);">برنامه‌های پیش‌رو</h2>` : ""}
+                  ${phase === "all" ? `<h2 class="section-heading" style="margin-bottom: var(--sp-6);">رویدادهای پیش‌رو</h2>` : ""}
                   ${upcoming.length ? `<div class="programs-uniform-grid">${upcoming.map(renderProgramUnit).join("")}</div>` : `
                     <div class="empty-state">
-                      <h3 class="empty-state-title">برنامه پیش‌رویی یافت نشد</h3>
+                      <h3 class="empty-state-title">رویداد پیش‌رویی یافت نشد</h3>
                       <p class="empty-state-desc">فیلترها را بازنشانی کنید یا زمان اکران بعدی را از شبکه‌های اجتماعی دنبال کنید.</p>
                       <button type="button" class="btn btn-primary btn-sm" id="reset-filters-btn" style="margin-top: var(--sp-2);">بازنشانی فیلترها</button>
                     </div>
@@ -2514,11 +2798,11 @@
 
               ${showPast ? `
                 <div class="${phase === "all" ? "programs-divider-gap" : ""}">
-                  ${phase === "all" ? `<h2 class="section-heading" style="margin-bottom: var(--sp-6); color: var(--text-secondary);">برنامه‌های گذشته</h2>` : ""}
+                  ${phase === "all" ? `<h2 class="section-heading" style="margin-bottom: var(--sp-6); color: var(--text-secondary);">رویدادهای گذشته</h2>` : ""}
                   ${past.length ? `<div class="programs-uniform-grid">${past.map(renderProgramUnit).join("")}</div>` : `
                     <div class="empty-state">
                       <h3 class="empty-state-title">سابقه‌ای در این بخش یافت نشد</h3>
-                      <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-past-btn" style="margin-top: var(--sp-2);">نمایش همه برنامه‌ها</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-past-btn" style="margin-top: var(--sp-2);">نمایش همه رویدادها</button>
                     </div>
                   `}
                 </div>
@@ -2532,10 +2816,10 @@
     function renderProgramDetailView(programId) {
       const prog = state.programs.find(p => p.id === programId);
       if (!prog) {
-        return `<section class="page-section"><div class="container"><h1 style="font-size: var(--text-h1); font-weight: 900;">برنامه یافت نشد</h1><a href="#/programs" class="btn btn-primary" style="margin-top:var(--sp-4);">بازگشت به برنامه‌ها</a></div></section>`;
+        return `<section class="page-section"><div class="container"><h1 style="font-size: var(--text-h1); font-weight: 900;">رویداد یافت نشد</h1><a href="#/programs" class="btn btn-primary" style="margin-top:var(--sp-4);">بازگشت به رویدادها</a></div></section>`;
       }
       const selected = state.selectedSeatsByProgram[prog.id] || [];
-      const userExistingReservation = state.user ? state.reservations.find(r => r.programId === prog.id) : null;
+      const userExistingReservation = state.user ? state.reservations.find(r => r.programId === prog.id && r.status !== "cancelled") : null;
       const canReserve = STATUS_META[prog.status]?.canReserve;
 
       return `
@@ -2546,13 +2830,16 @@
               <div class="detail-ambient-scrim"></div>
             </div>
             <div class="container detail-film-inner">
-              <a href="#/programs" class="btn btn-tertiary" style="padding-right:0;">→ بازگشت به برنامه‌ها</a>
+              <a href="#/programs" class="btn btn-tertiary" style="padding-right:0;">→ بازگشت به رویدادها</a>
               <div class="film-two-col">
                 <div class="detail-poster-box">
                   <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" width="720" height="960" />
                 </div>
                 <div class="detail-film-info">
-                  ${renderStatusBadge(prog.status)}
+                  <div class="badge-row">
+                    ${renderStatusBadge(prog.status)}
+                    ${renderEventTypeBadge(getEventType(prog))}
+                  </div>
                   <div>
                     <h1 id="film-info-heading" class="detail-film-title">${escapeHtml(prog.film.titleFa)}</h1>
                     <div class="detail-film-en ltr">${escapeHtml(prog.film.titleEn || "")} · ${prog.film.year || ""}</div>
@@ -2563,7 +2850,7 @@
                     <div><span class="detail-fact-k">امتیاز و منبع</span><span class="detail-fact-v"><span class="ltr">${escapeHtml(prog.film.ratingValue || "—")}</span> — ${escapeHtml(prog.film.ratingSource || "")}</span></div>
                   </div>
                   <p class="synopsis-text">${escapeHtml(prog.film.synopsis || "")}</p>
-                  ${canReserve ? `<a href="#seat-reservation-section" class="btn btn-primary" id="jump-to-seats-btn" style="margin-top: var(--sp-2);">انتخاب صندلی و رزرو</a>` : ""}
+                  ${canReserve ? `<button type="button" class="btn btn-primary" id="jump-to-seats-btn" style="margin-top: var(--sp-2);">انتخاب صندلی و رزرو</button>` : ""}
                 </div>
               </div>
             </div>
@@ -2586,7 +2873,7 @@
                       <p class="guest-bio">${escapeHtml(g.bio || "")}</p>
                     </div>
                   </div>
-                `).join("") : `<p style="color: var(--text-secondary);">اطلاعات مهمانان این برنامه ثبت نشده است.</p>`}
+                `).join("") : `<p style="color: var(--text-secondary);">اطلاعات مهمانان این رویداد ثبت نشده است.</p>`}
               </div>
             </div>
           </section>
@@ -2609,7 +2896,7 @@
                 <div class="area-map">
                   ${!canReserve ? `
                     <div class="feedback-box feedback-info" role="status">
-                      <strong>امکان رزرو برای این برنامه فعال نیست.</strong>
+                      <strong>امکان رزرو برای این رویداد فعال نیست.</strong>
                       <p style="margin-top: var(--sp-2); color: var(--text-secondary);">وضعیت فعلی: <strong>${STATUS_META[prog.status]?.label || prog.status}</strong></p>
                     </div>
                   ` : renderSeatMapArea(prog, selected, userExistingReservation)}
@@ -2652,20 +2939,20 @@
       return `
         <div class="seat-controls-bar">
           <div style="font-size: var(--text-caption); color: var(--text-secondary);">
-            صندلی‌های آزاد: <strong style="color: var(--text-primary);">${toPersianDigits(availableCount)}</strong>
+            صندلی‌های آزاد: <strong id="available-seats-count" style="color: var(--text-primary);">${toPersianDigits(availableCount)}</strong>
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2);">
             <button type="button" class="btn btn-secondary btn-sm" id="refresh-seats-btn">بروزرسانی زنده صندلی‌ها</button>
             <div class="zoom-controls" role="group" aria-label="بزرگ‌نمایی نقشه صندلی">
               <button type="button" class="zoom-btn" id="zoom-out-btn" aria-label="کوچک‌نمایی">−</button>
-              <span class="zoom-readout">${Math.round(state.seatZoom * 100)}%</span>
+              <span class="zoom-readout" id="seat-zoom-readout">${Math.round(state.seatZoom * 100)}%</span>
               <button type="button" class="zoom-btn" id="zoom-in-btn" aria-label="بزرگ‌نمایی">+</button>
             </div>
           </div>
         </div>
-        ${state.seatError ? `<div class="feedback-box feedback-error" role="alert" style="margin-bottom: var(--sp-4);"><strong>خطا:</strong> ${escapeHtml(state.seatError)}</div>` : ""}
+        <div id="seat-error-slot">${state.seatError ? `<div class="feedback-box feedback-error" role="alert" style="margin-bottom: var(--sp-4);"><strong>خطا:</strong> ${escapeHtml(state.seatError)}</div>` : ""}</div>
         <div class="seat-viewport" tabindex="0" aria-label="نقشه تعاملی صندلی‌های سالن">
-          <div class="seat-stage" style="transform: scale(${state.seatZoom});">
+          <div class="seat-stage" id="seat-stage" style="transform: scale(${state.seatZoom});">
             <div class="cinema-screen-wrap" aria-hidden="true">
               <svg class="cinema-screen-arc" viewBox="0 0 420 22" fill="none" preserveAspectRatio="none"><path d="M12 18 Q210 2 408 18" stroke="#F6F3E9" stroke-width="3.5" stroke-linecap="round" /></svg>
               <div class="cinema-screen-label">پرده نمایش — جهت سالن</div>
@@ -2697,8 +2984,9 @@
       `;
     }
 
-    function renderSummaryArea(prog, selected, userExistingReservation) {
+    function renderSummaryAreaInner(prog, selected, userExistingReservation) {
       const serverPricing = state.pricingByProgram[prog.id];
+      const maxSeats = getMaxSeatsForProgram(prog);
       const seatPrice = serverPricing ? serverPricing.seatPrice : (prog.seatPrice || 250000);
       const subtotal = serverPricing ? serverPricing.subtotal : seatPrice * selected.length;
       const discountAmount = serverPricing ? serverPricing.discountAmount : 0;
@@ -2715,10 +3003,9 @@
       const statusCls = isOkStatus ? "coupon-status-ok" : isInfoStatus ? "coupon-status-info" : "coupon-status-err";
 
       return `
-        <aside class="area-summary seat-summary-panel" aria-label="خلاصه انتخاب، تخفیف و ثبت رزرو">
           <h3 style="font-size: var(--text-h3); font-weight: 800;">خلاصه انتخاب</h3>
           <div class="summary-list">
-            <div class="summary-row"><span style="color: var(--text-muted);">تعداد صندلی</span><strong>${toPersianDigits(selected.length)} از ${toPersianDigits(prog.policy?.maxSeatsPerUser || 2)}</strong></div>
+            <div class="summary-row"><span style="color: var(--text-muted);">تعداد صندلی</span><strong>${toPersianDigits(selected.length)} از ${toPersianDigits(maxSeats)}</strong></div>
             <div class="summary-row"><span style="color: var(--text-muted);">بهای هر صندلی</span><strong>${formatToman(seatPrice)}</strong></div>
           </div>
 
@@ -2782,14 +3069,23 @@
             </div>
           ` : ""}
 
+          ${state.user && !state.user.profileCompleted ? `
+            <div class="coupon-status-msg coupon-status-info" role="status" style="border-color: rgba(213, 250, 56, 0.4);">
+              <span>برای خرید بلیط، ابتدا نام و نام خانوادگی خود را در پروفایل تکمیل کنید.</span>
+            </div>
+          ` : ""}
+
           <div style="display:flex; flex-direction:column; gap:var(--sp-2); margin-top: var(--sp-2);">
             <button type="button" class="btn btn-primary" id="confirm-reservation-btn" data-program-id="${prog.id}" ${selected.length === 0 || state.busy || state.pricingLoading || Boolean(userExistingReservation) ? "disabled" : ""}>
-              ${state.busy ? "در حال ثبت در سرور..." : !state.user ? "ادامه و ورود برای ثبت رزرو" : isFree ? "ثبت نهایی رزرو رایگان" : "ثبت نهایی رزرو"}
+              ${state.busy ? "در حال ثبت در سرور..." : !state.user ? "ادامه و ورود برای ثبت رزرو" : !state.user.profileCompleted ? "تکمیل پروفایل و ادامه رزرو" : isFree ? "ثبت نهایی رزرو رایگان" : "ثبت نهایی رزرو"}
             </button>
             ${selected.length ? `<button type="button" class="btn btn-secondary btn-sm" id="clear-selection-btn" data-program-id="${prog.id}">لغو انتخاب‌ها</button>` : ""}
           </div>
-        </aside>
       `;
+    }
+
+    function renderSummaryArea(prog, selected, userExistingReservation) {
+      return `<aside id="seat-summary-panel" class="area-summary seat-summary-panel" aria-label="خلاصه انتخاب، تخفیف و ثبت رزرو">${renderSummaryAreaInner(prog, selected, userExistingReservation)}</aside>`;
     }
 
     function renderSocialView() {
@@ -2819,8 +3115,21 @@
     }
 
     function renderAuthView() {
-      const tab = state.authTab;
+      const mode = state.authMode || "auth";
       const pending = state.pendingReservation;
+      const headingText = mode === "recover"
+        ? "بازیابی رمز عبور"
+        : mode === "recover_confirm"
+          ? "تعیین رمز عبور جدید"
+          : "ورود / ثبت‌نام در نگاتیو";
+      const submitLabel = state.authLoading
+        ? "در حال ارتباط با سرور..."
+        : mode === "recover"
+          ? "ثبت درخواست بازیابی"
+          : mode === "recover_confirm"
+            ? "ثبت رمز عبور جدید"
+            : "ادامه / ورود";
+
       return `
         <div class="view-reveal">
           <section class="auth-shell">
@@ -2834,27 +3143,41 @@
                       <rect x="5" y="5" width="10" height="22" rx="3" fill="#FF4035" />
                       <rect x="19" y="9" width="5" height="14" rx="2" fill="#F6F3E9" />
                     </svg>
-                    <h1 style="font-size: var(--text-h2); font-weight: 900;">
-                      ${tab === "register" ? "ساخت حساب کاربری" : tab === "admin" ? "ورود مدیر برنامه" : tab === "recover" ? "بازیابی دسترسی" : "ورود به نگاتیو"}
-                    </h1>
+                    <h1 style="font-size: var(--text-h2); font-weight: 900;">${headingText}</h1>
                   </div>
+                  ${mode === "auth" ? `<p class="auth-helper-note">شماره موبایل خود را وارد کنید. اگر شماره شما جدید باشد، حساب کاربری تازه ساخته می‌شود و سطح دسترسی (مخاطب یا مدیر) به‌صورت خودکار بر اساس شماره تشخیص داده می‌شود.</p>` : ""}
+                  ${mode === "recover" ? `<p class="auth-helper-note">شماره موبایل خود را وارد کنید تا کد بازیابی برای هماهنگی با مدیریت ثبت شود.</p>` : ""}
+                  ${mode === "recover_confirm" ? `<p class="auth-helper-note">کد بازیابی ۶ رقمی دریافت‌شده و رمز عبور جدید خود را وارد کنید.</p>` : ""}
                   ${pending ? `<div class="feedback-box feedback-info" role="status" style="border-color: rgba(213, 250, 56, 0.45);">صندلی‌های <span class="ltr" style="font-weight:700;">${escapeHtml(pending.seatCodes.join(", "))}</span>${pending.couponCode ? ` و کد <strong class="ltr">${escapeHtml(pending.couponCode)}</strong>` : ""} حفظ شده‌اند.</div>` : ""}
-                  <div class="auth-tabs" role="tablist">
-                    <button type="button" role="tab" class="auth-tab" data-auth-tab="audience" aria-selected="${tab === "audience"}">مخاطب</button>
-                    <button type="button" role="tab" class="auth-tab" data-auth-tab="register" aria-selected="${tab === "register"}">ثبت‌نام</button>
-                    <button type="button" role="tab" class="auth-tab" data-auth-tab="admin" aria-selected="${tab === "admin"}">مدیر</button>
-                  </div>
                   ${state.authFeedback ? `<div class="feedback-box ${state.authFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="alert">${escapeHtml(state.authFeedback.message)}</div>` : ""}
                   <form id="auth-form" class="form-stack" novalidate>
-                    ${tab === "register" ? `<div class="field-group"><label for="auth-name" class="field-label">نام و نام خانوادگی</label><input type="text" id="auth-name" class="field-input" required placeholder="نام و نام خانوادگی" /></div>` : ""}
-                    <div class="field-group"><label for="auth-email" class="field-label">ایمیل</label><input type="email" id="auth-email" class="field-input ltr" required placeholder="name@example.com" /></div>
-                    ${tab !== "recover" ? `<div class="field-group"><label for="auth-password" class="field-label">رمز عبور</label><input type="password" id="auth-password" class="field-input ltr" required minlength="8" placeholder="حداقل ۸ کاراکتر" /></div>` : ""}
-                    <button type="submit" class="btn btn-primary" ${state.authLoading ? "disabled" : ""}>
-                      ${state.authLoading ? "در حال ارتباط با سرور..." : tab === "recover" ? "ارسال کد بازیابی" : tab === "register" ? "ثبت‌نام" : "ورود"}
-                    </button>
+                    <div class="field-group">
+                      <label for="auth-phone" class="field-label">شماره موبایل</label>
+                      <input type="tel" id="auth-phone" inputmode="numeric" autocomplete="tel" class="field-input ltr" required placeholder="09123456789" value="${mode === "recover_confirm" ? escapeHtml(state.recoverPhone || "") : ""}" />
+                    </div>
+                    ${mode === "recover_confirm" ? `
+                      <div class="field-group">
+                        <label for="auth-reset-code" class="field-label">کد بازیابی ۶ رقمی</label>
+                        <input type="text" id="auth-reset-code" inputmode="numeric" maxlength="6" class="field-input ltr" required placeholder="123456" />
+                      </div>
+                    ` : ""}
+                    ${mode !== "recover" ? `
+                      <div class="field-group">
+                        <label for="auth-password" class="field-label">${mode === "recover_confirm" ? "رمز عبور جدید" : "رمز عبور"}</label>
+                        <div class="password-input-wrap">
+                          <input type="password" id="auth-password" autocomplete="${mode === "recover_confirm" ? "new-password" : "current-password"}" class="field-input ltr" required minlength="8" placeholder="حداقل ۸ کاراکتر" />
+                          <button type="button" class="password-toggle-btn" data-toggle-pw="auth-password" aria-label="نمایش رمز عبور" aria-pressed="false">${EYE_ICON_OPEN}</button>
+                        </div>
+                      </div>
+                    ` : ""}
+                    <button type="submit" class="btn btn-primary" ${state.authLoading ? "disabled" : ""}>${submitLabel}</button>
                   </form>
                   <div class="auth-footer-links">
-                    ${tab !== "recover" ? `<button type="button" class="text-link-btn" data-auth-tab="recover">فراموشی رمز عبور</button>` : `<button type="button" class="text-link-btn" data-auth-tab="audience">بازگشت به ورود</button>`}
+                    ${mode === "auth"
+                      ? `<button type="button" class="text-link-btn" data-auth-mode="recover">فراموشی رمز عبور</button>`
+                      : mode === "recover"
+                        ? `<div style="display:flex; gap:var(--sp-4);"><button type="button" class="text-link-btn" data-auth-mode="recover_confirm">کد بازیابی دارم</button><button type="button" class="text-link-btn" data-auth-mode="auth">بازگشت به ورود</button></div>`
+                        : `<button type="button" class="text-link-btn" data-auth-mode="auth">بازگشت به ورود</button>`}
                     <button type="button" class="text-link-btn" id="auth-back-btn">→ بازگشت</button>
                   </div>
                 </div>
@@ -2867,45 +3190,167 @@
 
     function renderAccountView() {
       if (!state.user) { navigate("#/auth"); return ""; }
+      const u = state.user;
+      const isIncomplete = !u.profileCompleted;
+      const pending = state.pendingReservation;
+      const allReservations = Array.isArray(state.reservations) ? state.reservations : [];
+      const confirmedReservations = allReservations.filter(r => (r.status || "confirmed") === "confirmed");
+      const cancelledReservations = allReservations.filter(r => r.status === "cancelled");
+      const hFilter = state.historyFilter || "all";
+      const visibleReservations = hFilter === "confirmed"
+        ? confirmedReservations
+        : hFilter === "cancelled"
+          ? cancelledReservations
+          : allReservations;
+
       return `
         <div class="view-reveal">
           <section class="page-section">
             <div class="container">
               <div class="section-top-bar" style="align-items:center;">
                 <div>
-                  <div style="font-size: var(--text-label); color: var(--text-muted); margin-bottom: 4px;">${state.user.role === "admin" ? "مدیر برنامه (ADMIN)" : "مخاطب (AUDIENCE)"}</div>
-                  <h1 style="font-size: var(--text-h1); font-weight: 900;">${escapeHtml(state.user.name)}</h1>
-                  <div class="ltr" style="color: var(--text-secondary); font-size: var(--text-caption);">${escapeHtml(state.user.email)}</div>
-                  ${(state.user.groups || []).length ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: var(--sp-2);">${state.user.groups.map(g => `<span class="group-pill">${escapeHtml(g.name)}</span>`).join("")}</div>` : ""}
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2); margin-bottom: 6px;">
+                    <span class="group-pill ${u.role === "admin" ? "role-badge-admin" : ""}">${u.role === "admin" ? "مدیر رویداد (ADMIN)" : "مخاطب (AUDIENCE)"}</span>
+                    ${isIncomplete ? `<span class="group-pill badge-incomplete">پروفایل ناقص</span>` : ""}
+                  </div>
+                  <h1 style="font-size: var(--text-h1); font-weight: 900;">${escapeHtml(u.name || "پروفایل کاربری")}</h1>
+                  <div class="ltr" style="color: var(--text-secondary); font-size: var(--text-caption); margin-top: 2px;">${escapeHtml(u.phone || u.email || "")}</div>
+                  ${(u.groups || []).length ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: var(--sp-2);">${u.groups.map(g => `<span class="group-pill">${escapeHtml(g.name)}</span>`).join("")}</div>` : ""}
                 </div>
                 <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">خروج از حساب</button>
               </div>
 
+              ${isIncomplete ? `
+                <div class="profile-warning-banner" role="alert">
+                  <div>
+                    <strong style="color: var(--color-acid);">تکمیل پروفایل برای خرید بلیط الزامی است</strong>
+                    <p style="color: var(--text-primary); margin-top: 2px;">
+                      لطفاً نام و نام خانوادگی خود را در فرم زیر وارد و ذخیره کنید.
+                      ${pending ? `پس از ذخیره، به‌صورت خودکار برای تکمیل رزرو صندلی‌های <span class="ltr" style="font-weight:700;">${escapeHtml(pending.seatCodes.join(", "))}</span> بازگردانده می‌شوید.` : ""}
+                    </p>
+                  </div>
+                </div>
+              ` : ""}
+
+              <div class="profile-grid">
+                <form id="profile-form" class="profile-card ${isIncomplete || state.needsProfilePrompt ? "is-highlighted" : ""}" novalidate>
+                  <div class="profile-card-head">
+                    <h2 class="profile-card-title">اطلاعات پروفایل کاربری</h2>
+                    ${u.profileCompleted ? `<span class="res-status-pill res-status-confirmed">✓ تکمیل شده</span>` : `<span class="res-status-pill res-status-cancelled">نیازمند تکمیل</span>`}
+                  </div>
+                  <div class="admin-form-grid">
+                    <div class="field-group">
+                      <label for="prof-first-name" class="field-label">نام *</label>
+                      <input type="text" id="prof-first-name" class="field-input" required minlength="2" value="${escapeHtml(u.firstName || "")}" placeholder="مثلاً علی" />
+                    </div>
+                    <div class="field-group">
+                      <label for="prof-last-name" class="field-label">نام خانوادگی *</label>
+                      <input type="text" id="prof-last-name" class="field-input" required minlength="2" value="${escapeHtml(u.lastName || "")}" placeholder="مثلاً رضایی" />
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <span class="field-label">شماره تماس</span>
+                    <div class="profile-readonly-row">
+                      <span class="ltr" style="font-weight:700;">${escapeHtml(u.phone || "—")}</span>
+                      <span class="profile-readonly-meta">شناسه حساب کاربری</span>
+                    </div>
+                  </div>
+                  ${state.profileFeedback ? `<div class="feedback-box ${state.profileFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status">${escapeHtml(state.profileFeedback.message)}</div>` : ""}
+                  <div style="display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:center;">
+                    <button type="submit" class="btn btn-primary btn-sm" ${state.profileSaving ? "disabled" : ""}>
+                      ${state.profileSaving ? "در حال ذخیره..." : (isIncomplete && pending) ? "ذخیره و ادامه رزرو بلیط" : "ذخیره اطلاعات"}
+                    </button>
+                  </div>
+                </form>
+
+                <form id="change-password-form" class="profile-card" novalidate>
+                  <div class="profile-card-head">
+                    <h2 class="profile-card-title">رمز عبور و امنیت</h2>
+                  </div>
+                  <div class="field-group">
+                    <span class="field-label">رمز عبور فعلی حساب</span>
+                    <div class="profile-readonly-row">
+                      <span class="ltr" style="letter-spacing: 0.2em; font-weight:700;">••••••••</span>
+                      <span class="profile-readonly-meta">رمزنگاری شده در سرور</span>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label for="pw-current" class="field-label">رمز فعلی</label>
+                    <div class="password-input-wrap">
+                      <input type="password" id="pw-current" autocomplete="current-password" class="field-input ltr" required placeholder="رمز فعلی" />
+                      <button type="button" class="password-toggle-btn" data-toggle-pw="pw-current" aria-label="نمایش رمز فعلی" aria-pressed="false">${EYE_ICON_OPEN}</button>
+                    </div>
+                  </div>
+                  <div class="admin-form-grid">
+                    <div class="field-group">
+                      <label for="pw-new" class="field-label">رمز جدید</label>
+                      <div class="password-input-wrap">
+                        <input type="password" id="pw-new" autocomplete="new-password" class="field-input ltr" required minlength="8" placeholder="حداقل ۸ کاراکتر" />
+                        <button type="button" class="password-toggle-btn" data-toggle-pw="pw-new" aria-label="نمایش رمز جدید" aria-pressed="false">${EYE_ICON_OPEN}</button>
+                      </div>
+                    </div>
+                    <div class="field-group">
+                      <label for="pw-confirm" class="field-label">تکرار رمز جدید</label>
+                      <div class="password-input-wrap">
+                        <input type="password" id="pw-confirm" autocomplete="new-password" class="field-input ltr" required minlength="8" placeholder="تکرار رمز جدید" />
+                        <button type="button" class="password-toggle-btn" data-toggle-pw="pw-confirm" aria-label="نمایش تکرار رمز جدید" aria-pressed="false">${EYE_ICON_OPEN}</button>
+                      </div>
+                    </div>
+                  </div>
+                  ${state.passwordFeedback ? `<div class="feedback-box ${state.passwordFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status">${escapeHtml(state.passwordFeedback.message)}</div>` : ""}
+                  <div>
+                    <button type="submit" class="btn btn-secondary btn-sm" ${state.passwordSaving ? "disabled" : ""}>
+                      ${state.passwordSaving ? "در حال تغییر..." : "تغییر رمز عبور"}
+                    </button>
+                  </div>
+                </form>
+              </div>
+
               <div style="margin-bottom: var(--sp-12);">
-                <h2 class="section-heading" style="margin-bottom: var(--sp-4);">رزروهای شما</h2>
-                ${state.reservations.length ? `
+                <div class="history-toolbar">
+                  <h2 class="section-heading">تاریخچه خرید و لغو بلیط‌ها</h2>
+                  <div class="tabs-group" role="group" aria-label="فیلتر تاریخچه بلیط‌ها">
+                    <button type="button" class="filter-tab" data-history-filter="all" aria-pressed="${hFilter === "all"}">همه (${toPersianDigits(allReservations.length)})</button>
+                    <button type="button" class="filter-tab" data-history-filter="confirmed" aria-pressed="${hFilter === "confirmed"}">تأییدشده (${toPersianDigits(confirmedReservations.length)})</button>
+                    <button type="button" class="filter-tab" data-history-filter="cancelled" aria-pressed="${hFilter === "cancelled"}">لغوشده (${toPersianDigits(cancelledReservations.length)})</button>
+                  </div>
+                </div>
+                ${visibleReservations.length ? `
                   <div class="data-table-wrap">
                     <table class="editorial-table">
-                      <thead><tr><th>کد پیگیری</th><th>برنامه</th><th>صندلی‌ها</th><th>مبلغ اولیه</th><th>تخفیف</th><th>مبلغ نهایی</th><th>عملیات</th></tr></thead>
+                      <thead><tr><th>کد پیگیری</th><th>رویداد</th><th>صندلی‌ها</th><th>مبلغ اولیه</th><th>تخفیف</th><th>مبلغ نهایی</th><th>وضعیت</th><th>تاریخ ثبت</th><th>عملیات</th></tr></thead>
                       <tbody>
-                        ${state.reservations.map(r => `
-                          <tr>
-                            <td class="ltr" style="font-weight:700;">${escapeHtml(r.code)}</td>
-                            <td><a href="#/program/${r.programId}" style="text-decoration:underline;">${escapeHtml(r.programTitle)}</a></td>
-                            <td class="ltr" style="font-weight:700; color: var(--color-acid);">${escapeHtml((r.seatCodes || []).join(", "))}</td>
-                            <td>${formatToman(r.subtotal)}</td>
-                            <td>${r.discountAmount > 0 ? `<strong style="color:var(--color-acid);">−${formatToman(r.discountAmount)}</strong>` : "—"}</td>
-                            <td>${r.finalAmount === 0 ? `<span class="free-badge">رایگان</span>` : `<strong>${formatToman(r.finalAmount)}</strong>`}</td>
-                            <td><button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button></td>
-                          </tr>
-                        `).join("")}
+                        ${visibleReservations.map(r => {
+                          const isCancelled = r.status === "cancelled";
+                          const statusBadge = isCancelled
+                            ? `<span class="res-status-pill res-status-cancelled">✕ لغو شده</span>`
+                            : r.paymentStatus === "free_reservation"
+                              ? `<span class="res-status-pill res-status-confirmed">✓ رایگان</span>`
+                              : `<span class="res-status-pill res-status-confirmed">✓ تأیید شده</span>`;
+                          return `
+                            <tr class="${isCancelled ? "row-cancelled" : ""}">
+                              <td class="ltr" style="font-weight:700;">${escapeHtml(r.code)}</td>
+                              <td>
+                                <a href="#/program/${r.programId}" style="text-decoration:underline; font-weight:700;">${escapeHtml(r.programTitle)}</a>
+                                ${r.dateFa ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(r.dateFa)}</div>` : ""}
+                              </td>
+                              <td class="ltr" style="font-weight:700; color: ${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">${escapeHtml((r.seatCodes || []).join(", "))}</td>
+                              <td>${formatToman(r.subtotal)}</td>
+                              <td>${r.discountAmount > 0 ? `<strong style="color:${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">−${formatToman(r.discountAmount)}</strong>` : "—"}</td>
+                              <td>${r.finalAmount === 0 ? `<span class="free-badge">رایگان</span>` : `<strong>${formatToman(r.finalAmount)}</strong>`}</td>
+                              <td>${statusBadge}</td>
+                              <td style="font-size:0.78rem; color:var(--text-secondary); white-space:nowrap;">${formatDateFa(r.createdAt)}</td>
+                              <td>${isCancelled ? `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>` : `<button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button>`}</td>
+                            </tr>
+                          `;
+                        }).join("")}
                       </tbody>
                     </table>
                   </div>
-                ` : `<div class="feedback-box feedback-info" style="max-width: 520px;">هنوز رزروی ثبت نکرده‌اید. <div style="margin-top:var(--sp-3);"><a href="#/programs" class="btn btn-primary btn-sm">مشاهده برنامه‌ها</a></div></div>`}
+                ` : `<div class="feedback-box feedback-info" style="max-width: 520px;">${allReservations.length === 0 ? `هنوز بلیطی خریداری یا رزرو نکرده‌اید. <div style="margin-top:var(--sp-3);"><a href="#/programs" class="btn btn-primary btn-sm">مشاهده رویدادها</a></div>` : "موردی با این فیلتر یافت نشد."}</div>`}
               </div>
 
-              ${state.user.role === "admin" ? renderAdminWorkspace() : ""}
+              ${u.role === "admin" ? renderAdminWorkspace() : ""}
             </div>
           </section>
         </div>
@@ -2917,7 +3362,7 @@
       return `
         <div style="padding-top: var(--sp-8); border-top: 1px solid var(--edge-subtle);">
           <div class="admin-tabs" role="tablist">
-            <button type="button" role="tab" class="admin-tab-btn" data-admin-tab="programs" aria-selected="${tab === "programs"}">برنامه‌ها</button>
+            <button type="button" role="tab" class="admin-tab-btn" data-admin-tab="programs" aria-selected="${tab === "programs"}">رویدادها</button>
             <button type="button" role="tab" class="admin-tab-btn" data-admin-tab="discounts" aria-selected="${tab === "discounts"}">مدیریت تخفیف‌ها</button>
             <button type="button" role="tab" class="admin-tab-btn" data-admin-tab="groups" aria-selected="${tab === "groups"}">گروه‌های مخاطبان</button>
           </div>
@@ -2931,8 +3376,8 @@
     function renderAdminProgramsTab() {
       return `
         <div class="section-top-bar" style="align-items:center; margin-bottom: var(--sp-4);">
-          <h2 class="section-heading">مدیریت برنامه‌های اکران</h2>
-          <button type="button" class="btn btn-primary btn-sm" id="toggle-program-form-btn">${state.adminShowProgramForm ? "بستن فرم" : "+ افزودن برنامه جدید"}</button>
+          <h2 class="section-heading">مدیریت رویدادهای اکران</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="toggle-program-form-btn">${state.adminShowProgramForm ? "بستن فرم" : "+ افزودن رویداد جدید"}</button>
         </div>
         ${state.adminShowProgramForm ? `
           <form id="create-program-form" class="admin-panel-card">
@@ -2940,24 +3385,44 @@
               <div class="field-group"><label class="field-label">عنوان فارسی فیلم *</label><input id="pf-titleFa" class="field-input" required /></div>
               <div class="field-group"><label class="field-label">عنوان انگلیسی</label><input id="pf-titleEn" class="field-input ltr" /></div>
               <div class="field-group"><label class="field-label">کارگردان</label><input id="pf-director" class="field-input" /></div>
-              <div class="field-group"><label class="field-label">شماره برنامه</label><input id="pf-issue" class="field-input" value="۰۱۶" /></div>
+              <div class="field-group"><label class="field-label">شماره رویداد</label><input id="pf-issue" class="field-input" value="۰۱۶" /></div>
+              <div class="field-group">
+                <label for="pf-eventType" class="field-label">برچسب رویداد *</label>
+                <select id="pf-eventType" class="field-input" required>
+                  <option value="discussion">گفت‌و‌گو</option>
+                  <option value="screening">تماشا</option>
+                </select>
+              </div>
               <div class="field-group"><label class="field-label">تاریخ برگزاری</label><input id="pf-dateFa" class="field-input" placeholder="پنج‌شنبه ۲۵ دی ۱۴۰۵" /></div>
               <div class="field-group"><label class="field-label">ساعت برگزاری</label><input id="pf-timeFa" class="field-input" placeholder="۱۸:۳۰ تا ۲۱:۳۰" /></div>
               <div class="field-group"><label class="field-label">بهای هر صندلی (تومان)</label><input id="pf-price" type="number" class="field-input ltr" value="250000" /></div>
+              <div class="field-group"><label for="pf-maxSeats" class="field-label">سقف صندلی هر کاربر</label><input id="pf-maxSeats" type="number" min="1" max="40" class="field-input ltr" value="40" /></div>
               <div class="field-group"><label class="field-label">محور گفتگو</label><input id="pf-theme" class="field-input" /></div>
             </div>
-            <div style="margin-top: var(--sp-4);"><button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>ثبت برنامه و ساخت ۴۰ صندلی</button></div>
+            <div style="margin-top: var(--sp-4);"><button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>ثبت رویداد و ساخت ۴۰ صندلی</button></div>
           </form>
         ` : ""}
         <div class="data-table-wrap">
           <table class="editorial-table">
-            <thead><tr><th>نام فیلم</th><th>تاریخ</th><th>بهای صندلی</th><th>وضعیت فعلی</th><th>تغییر وضعیت</th></tr></thead>
+            <thead><tr><th>نام فیلم</th><th>برچسب</th><th>تاریخ</th><th>بهای صندلی</th><th>سقف صندلی</th><th>وضعیت فعلی</th><th>تغییر وضعیت</th></tr></thead>
             <tbody>
-              ${state.programs.map(p => `
+              ${state.programs.map(p => {
+                const evType = getEventType(p);
+                const curMaxSeats = Number(p.policy?.maxSeatsPerUser) > 0 ? Number(p.policy.maxSeatsPerUser) : DEFAULT_MAX_SEATS_PER_USER;
+                return `
                 <tr>
                   <td><strong>${escapeHtml(p.film.titleFa)}</strong></td>
+                  <td>
+                    <select class="field-input" style="min-height: 44px; width: auto;" data-admin-event-type="${p.id}" aria-label="برچسب رویداد ${escapeHtml(p.film.titleFa)}">
+                      <option value="discussion" ${evType === "discussion" ? "selected" : ""}>گفت‌و‌گو</option>
+                      <option value="screening" ${evType === "screening" ? "selected" : ""}>تماشا</option>
+                    </select>
+                  </td>
                   <td>${escapeHtml(p.event.dateFa || "")}</td>
                   <td>${formatToman(p.seatPrice)}</td>
+                  <td>
+                    <input type="number" min="1" max="40" class="field-input ltr" style="min-height: 44px; width: 78px; text-align: center;" data-admin-max-seats="${p.id}" value="${curMaxSeats}" aria-label="سقف صندلی هر کاربر برای ${escapeHtml(p.film.titleFa)}" />
+                  </td>
                   <td>${renderStatusBadge(p.status)}</td>
                   <td>
                     <select class="field-input" style="min-height: 44px; width: auto;" data-admin-status="${p.id}">
@@ -2965,7 +3430,7 @@
                     </select>
                   </td>
                 </tr>
-              `).join("")}
+              `; }).join("")}
             </tbody>
           </table>
         </div>
@@ -3030,7 +3495,7 @@
                       </div>
                     </td>
                   </tr>
-                  ${open ? `<tr><td colspan="6" style="background:rgba(255,255,255,0.02); padding:var(--sp-4);">${hist.length ? hist.map(h => `<div style="font-size:0.8rem; margin-bottom:4px;"><strong class="ltr">${escapeHtml(h.reservationCode)}</strong> — ${escapeHtml(h.userName || h.userEmail)} — <strong style="color:var(--color-acid);">${formatToman(h.discountAmount)}</strong> (${h.status === "applied" ? "اعمال‌شده" : "لغوشده"})</div>`).join("") : "سابقه‌ای ثبت نشده است."}</td></tr>` : ""}
+                  ${open ? `<tr><td colspan="6" style="background:rgba(255,255,255,0.02); padding:var(--sp-4);">${hist.length ? hist.map(h => `<div style="font-size:0.8rem; margin-bottom:4px;"><strong class="ltr">${escapeHtml(h.reservationCode)}</strong> — ${escapeHtml(h.userName || h.userPhone || h.userEmail)} — <strong style="color:var(--color-acid);">${formatToman(h.discountAmount)}</strong> (${h.status === "applied" ? "اعمال‌شده" : "لغوشده"})</div>`).join("") : "سابقه‌ای ثبت نشده است."}</td></tr>` : ""}
                 `;
               }).join("")}
             </tbody>
@@ -3064,8 +3529,8 @@
           </div>
 
           <details class="progressive-section" ${d.programScopeType === "specific" ? "open" : ""}>
-            <summary>محدوده برنامه‌ها (اختیاری) <span>▾</span></summary>
-            <select id="df-scope-type" class="field-input" style="max-width:260px; margin-bottom:var(--sp-3);"><option value="all" ${d.programScopeType === "all" ? "selected" : ""}>تمام برنامه‌ها</option><option value="specific" ${d.programScopeType === "specific" ? "selected" : ""}>برنامه‌های منتخب</option></select>
+            <summary>محدوده رویدادها (اختیاری) <span>▾</span></summary>
+            <select id="df-scope-type" class="field-input" style="max-width:260px; margin-bottom:var(--sp-3);"><option value="all" ${d.programScopeType === "all" ? "selected" : ""}>تمام رویدادها</option><option value="specific" ${d.programScopeType === "specific" ? "selected" : ""}>رویدادهای منتخب</option></select>
             <div class="checkbox-grid">${state.programs.map(p => `<label class="checkbox-pill"><input type="checkbox" name="df-prog" value="${p.id}" ${(d.programIds || []).includes(p.id) ? "checked" : ""} /><span>${escapeHtml(p.film.titleFa)}</span></label>`).join("")}</div>
           </details>
 
@@ -3077,7 +3542,7 @@
             </div>
             <div class="checkbox-grid" style="margin-bottom:var(--sp-3);">${state.adminGroups.map(g => `<label class="checkbox-pill"><input type="checkbox" name="df-group" value="${g.id}" ${selGroups.includes(g.id) ? "checked" : ""} /><span>${escapeHtml(g.name)}</span></label>`).join("")}</div>
             <div class="admin-form-grid">
-              <div class="field-group"><label class="field-label">ایمیل کاربران مشخص (با ویرگول)</label><input id="df-users" class="field-input ltr" value="${escapeHtml(selUsers)}" /></div>
+              <div class="field-group"><label class="field-label">شماره موبایل کاربران مشخص (با ویرگول)</label><input id="df-users" class="field-input ltr" placeholder="09123456789, 09351112233" value="${escapeHtml(selUsers)}" /></div>
               <div class="field-group"><label class="field-label">حداقل رزرو قبلی</label><input id="df-min-prior" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_prior_reservations") || "")}" /></div>
               <div class="field-group"><label class="field-label">حداقل تعداد صندلی</label><input id="df-min-seats" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_seats") || "")}" /></div>
               <div class="field-group"><label class="field-label">حداقل مبلغ رزرو (تومان)</label><input id="df-min-sub" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_subtotal") || "")}" /></div>
@@ -3140,7 +3605,7 @@
               ${state.adminUsers.map(u => `
                 <tr>
                   <td><input type="checkbox" data-bulk-user="${u.id}" ${state.adminBulkSelectedUsers.includes(u.id) ? "checked" : ""} /></td>
-                  <td><strong>${escapeHtml(u.name)}</strong><div class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(u.email)}</div></td>
+                  <td><strong>${escapeHtml(u.name || "بدون نام")}</strong>${u.role === "admin" ? ` <span class="group-pill role-badge-admin" style="font-size:0.68rem;">مدیر</span>` : ""}${!u.profileCompleted ? ` <span class="group-pill badge-incomplete" style="font-size:0.68rem;">ناقص</span>` : ""}<div class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(u.phone || u.email || "")}</div></td>
                   <td>${(u.groupIds || []).map(gid => `<span class="group-pill">${escapeHtml(getAdminGroupName(gid))}</span>`).join(" ") || "—"}</td>
                   <td>
                     <div style="display:flex; flex-wrap:wrap; gap:4px;">
@@ -3173,44 +3638,104 @@
         return;
       }
       const { name, param } = state.route;
+      const viewKey = `${name}:${param || ""}`;
+      const isRouteTransition = viewKey !== lastRenderedViewKey;
+      lastRenderedViewKey = viewKey;
       if (name === "programs") main.innerHTML = renderProgramsView();
       else if (name === "program") main.innerHTML = renderProgramDetailView(param);
       else if (name === "social") main.innerHTML = renderSocialView();
       else if (name === "auth") main.innerHTML = renderAuthView();
       else if (name === "account") main.innerHTML = renderAccountView();
       else main.innerHTML = renderHomeView();
+      if (!isRouteTransition && main.firstElementChild && main.firstElementChild.classList.contains("view-reveal")) {
+        main.firstElementChild.classList.remove("view-reveal");
+      }
       bindViewEvents();
     }
 
-    function bindViewEvents() {
-      document.querySelectorAll("[data-open-program]").forEach(btn => btn.addEventListener("click", () => navigate(`#/program/${btn.getAttribute("data-open-program")}`)));
-      document.querySelectorAll("[data-filter-phase]").forEach(btn => btn.addEventListener("click", () => { state.filters.phase = btn.getAttribute("data-filter-phase"); render(); }));
-      const statusSel = document.getElementById("status-filter-select");
-      if (statusSel) statusSel.addEventListener("change", (e) => { state.filters.status = e.target.value; render(); });
-      ["reset-filters-btn", "reset-filters-past-btn"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("click", () => { state.filters = { phase: "upcoming", status: "all" }; render(); });
+    function updateSeatBookingUI(progId) {
+      const prog = state.programs.find(p => p.id === progId);
+      if (!prog) return;
+      const selected = state.selectedSeatsByProgram[progId] || [];
+      const userExistingReservation = state.user ? state.reservations.find(r => r.programId === prog.id && r.status !== "cancelled") : null;
+
+      // Update error slot without recreating seat buttons
+      const errorSlot = document.getElementById("seat-error-slot");
+      if (errorSlot) {
+        errorSlot.innerHTML = state.seatError
+          ? `<div class="feedback-box feedback-error" role="alert" style="margin-bottom: var(--sp-4);"><strong>خطا:</strong> ${escapeHtml(state.seatError)}</div>`
+          : "";
+      }
+
+      // Update seat buttons in place (preserves focus, scrollLeft, zero flash/jump)
+      const escapedProgId = (typeof CSS !== "undefined" && CSS.escape) ? CSS.escape(progId) : progId;
+      document.querySelectorAll(`.seat-btn[data-program-id="${escapedProgId}"]`).forEach(btn => {
+        const code = btn.getAttribute("data-seat-code");
+        const seat = (prog.seats || []).find(s => s.code === code);
+        if (!seat) return;
+        const isSel = selected.includes(code);
+        const disabled = seat.state !== "available" || Boolean(userExistingReservation);
+        let cls = "seat-btn", mark = "";
+        if (isSel) { cls += " is-selected"; mark = "✓"; }
+        else if (seat.state === "reserved") { cls += " is-reserved"; mark = "■"; }
+        else if (seat.state === "unavailable") { cls += " is-unavailable"; mark = "✕"; }
+        else if (seat.state === "held") { cls += " is-held"; mark = "◷"; }
+        if (btn.className !== cls) btn.className = cls;
+        btn.setAttribute("aria-pressed", String(isSel));
+        btn.disabled = disabled;
+        const existingMark = btn.querySelector(".seat-state-mark");
+        if (mark) {
+          if (existingMark) {
+            if (existingMark.textContent !== mark) existingMark.textContent = mark;
+          } else {
+            const span = document.createElement("span");
+            span.className = "seat-state-mark";
+            span.setAttribute("aria-hidden", "true");
+            span.textContent = mark;
+            btn.appendChild(span);
+          }
+        } else if (existingMark) {
+          existingMark.remove();
+        }
       });
 
-      const refreshSeats = document.getElementById("refresh-seats-btn");
-      if (refreshSeats) refreshSeats.addEventListener("click", loadBootstrap);
-      const zoomIn = document.getElementById("zoom-in-btn");
-      const zoomOut = document.getElementById("zoom-out-btn");
-      if (zoomIn) zoomIn.addEventListener("click", () => { state.seatZoom = Math.min(1.3, +(state.seatZoom + 0.15).toFixed(2)); render(); });
-      if (zoomOut) zoomOut.addEventListener("click", () => { state.seatZoom = Math.max(0.7, +(state.seatZoom - 0.15).toFixed(2)); render(); });
+      // Update summary panel in place while preserving coupon input draft/focus
+      const summaryPanel = document.getElementById("seat-summary-panel");
+      if (summaryPanel) {
+        const activeInp = document.activeElement && document.activeElement.id === "coupon-code-input" ? document.activeElement : null;
+        const prevInpVal = document.getElementById("coupon-code-input")?.value;
+        const selStart = activeInp ? activeInp.selectionStart : null;
+        const selEnd = activeInp ? activeInp.selectionEnd : null;
+        summaryPanel.innerHTML = renderSummaryAreaInner(prog, selected, userExistingReservation);
+        const newInp = document.getElementById("coupon-code-input");
+        if (newInp && prevInpVal !== undefined && activeInp) {
+          newInp.value = prevInpVal;
+          newInp.focus({ preventScroll: true });
+          if (selStart !== null && selEnd !== null) {
+            try { newInp.setSelectionRange(selStart, selEnd); } catch (_) {}
+          }
+        }
+        bindSummaryPanelEvents();
+      }
+    }
 
-      document.querySelectorAll("[data-seat-code]").forEach(btn => btn.addEventListener("click", () => toggleSeat(btn.getAttribute("data-program-id"), btn.getAttribute("data-seat-code"))));
-      document.querySelectorAll("[data-remove-seat]").forEach(btn => btn.addEventListener("click", () => toggleSeat(btn.getAttribute("data-program-id"), btn.getAttribute("data-remove-seat"))));
+    function bindSummaryPanelEvents() {
+      const panel = document.getElementById("seat-summary-panel");
+      if (!panel) return;
+      panel.querySelectorAll("[data-remove-seat]").forEach(btn => btn.addEventListener("click", () => toggleSeat(btn.getAttribute("data-program-id"), btn.getAttribute("data-remove-seat"))));
 
-      const clearSel = document.getElementById("clear-selection-btn");
+      const clearSel = panel.querySelector("#clear-selection-btn");
       if (clearSel) clearSel.addEventListener("click", () => {
         const pid = clearSel.getAttribute("data-program-id");
         state.selectedSeatsByProgram[pid] = [];
+        state.seatError = null;
         delete state.pricingByProgram[pid];
-        render();
+        pricingRequestId++;
+        state.pricingLoading = false;
+        updateSeatBookingUI(pid);
       });
 
-      const applyCouponBtn = document.getElementById("apply-coupon-btn");
+      const applyCouponBtn = panel.querySelector("#apply-coupon-btn");
       if (applyCouponBtn) {
         const runApply = () => {
           const pid = applyCouponBtn.getAttribute("data-program-id");
@@ -3220,11 +3745,11 @@
           refreshPricingFromServer(pid);
         };
         applyCouponBtn.addEventListener("click", runApply);
-        const inp = document.getElementById("coupon-code-input");
+        const inp = panel.querySelector("#coupon-code-input");
         if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runApply(); } });
       }
 
-      const removeCouponBtn = document.getElementById("remove-coupon-btn");
+      const removeCouponBtn = panel.querySelector("#remove-coupon-btn");
       if (removeCouponBtn) removeCouponBtn.addEventListener("click", () => {
         const pid = removeCouponBtn.getAttribute("data-program-id");
         state.couponByProgram[pid] = "";
@@ -3232,24 +3757,88 @@
         refreshPricingFromServer(pid);
       });
 
-      const couponLoginBtn = document.getElementById("coupon-login-btn");
+      const couponLoginBtn = panel.querySelector("#coupon-login-btn");
       if (couponLoginBtn) couponLoginBtn.addEventListener("click", () => {
         const pid = couponLoginBtn.getAttribute("data-program-id");
         state.pendingReservation = { programId: pid, seatCodes: [...(state.selectedSeatsByProgram[pid] || [])], couponCode: state.couponByProgram[pid] || "" };
         state.previousRoute = `#/program/${pid}`;
-        state.authTab = "audience";
+        state.authMode = "auth";
+        state.authFeedback = null;
         navigate("#/auth");
       });
 
-      const confirmBtn = document.getElementById("confirm-reservation-btn");
+      const confirmBtn = panel.querySelector("#confirm-reservation-btn");
       if (confirmBtn) confirmBtn.addEventListener("click", () => handleConfirmReservation(confirmBtn.getAttribute("data-program-id")));
+    }
+
+    function bindViewEvents() {
+      document.querySelectorAll("[data-open-program]").forEach(btn => btn.addEventListener("click", () => navigate(`#/program/${btn.getAttribute("data-open-program")}`)));
+      document.querySelectorAll("[data-filter-phase]").forEach(btn => btn.addEventListener("click", () => { state.filters.phase = btn.getAttribute("data-filter-phase"); render(); }));
+      document.querySelectorAll("[data-filter-event-type]").forEach(btn => btn.addEventListener("click", () => { state.filters.eventType = btn.getAttribute("data-filter-event-type"); render(); }));
+      const statusSel = document.getElementById("status-filter-select");
+      if (statusSel) statusSel.addEventListener("change", (e) => { state.filters.status = e.target.value; render(); });
+      ["reset-filters-btn", "reset-filters-past-btn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", () => { state.filters = { phase: "upcoming", status: "all", eventType: "all" }; render(); });
+      });
+
+      const jumpToSeatsBtn = document.getElementById("jump-to-seats-btn");
+      if (jumpToSeatsBtn) {
+        jumpToSeatsBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.getElementById("seat-reservation-section");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
+      const refreshSeats = document.getElementById("refresh-seats-btn");
+      if (refreshSeats) refreshSeats.addEventListener("click", loadBootstrap);
+      const applyZoom = (nextZoom) => {
+        state.seatZoom = nextZoom;
+        const stage = document.getElementById("seat-stage");
+        const readout = document.getElementById("seat-zoom-readout");
+        if (stage) stage.style.transform = `scale(${state.seatZoom})`;
+        if (readout) readout.textContent = `${Math.round(state.seatZoom * 100)}%`;
+      };
+      const zoomIn = document.getElementById("zoom-in-btn");
+      const zoomOut = document.getElementById("zoom-out-btn");
+      if (zoomIn) zoomIn.addEventListener("click", () => applyZoom(Math.min(1.3, +(state.seatZoom + 0.15).toFixed(2))));
+      if (zoomOut) zoomOut.addEventListener("click", () => applyZoom(Math.max(0.7, +(state.seatZoom - 0.15).toFixed(2))));
+
+      document.querySelectorAll("[data-seat-code]").forEach(btn => btn.addEventListener("click", () => toggleSeat(btn.getAttribute("data-program-id"), btn.getAttribute("data-seat-code"))));
+      bindSummaryPanelEvents();
       document.querySelectorAll("[data-cancel-res]").forEach(btn => btn.addEventListener("click", () => handleCancelReservation(btn.getAttribute("data-cancel-res"))));
 
-      document.querySelectorAll("[data-auth-tab]").forEach(btn => btn.addEventListener("click", () => { state.authTab = btn.getAttribute("data-auth-tab"); state.authFeedback = null; render(); }));
+      document.querySelectorAll("[data-auth-mode]").forEach(btn => btn.addEventListener("click", () => {
+        state.authMode = btn.getAttribute("data-auth-mode");
+        state.authFeedback = null;
+        render();
+      }));
       const authBack = document.getElementById("auth-back-btn");
       if (authBack) authBack.addEventListener("click", () => navigate(state.previousRoute || "#/"));
       const authForm = document.getElementById("auth-form");
       if (authForm) authForm.addEventListener("submit", handleAuthSubmit);
+
+      document.querySelectorAll("[data-toggle-pw]").forEach(btn => btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.getAttribute("data-toggle-pw"));
+        if (!input) return;
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.setAttribute("aria-pressed", String(show));
+        btn.setAttribute("aria-label", show ? "مخفی کردن رمز عبور" : "نمایش رمز عبور");
+        btn.innerHTML = show ? EYE_ICON_CLOSED : EYE_ICON_OPEN;
+      }));
+
+      document.querySelectorAll("[data-history-filter]").forEach(btn => btn.addEventListener("click", () => {
+        state.historyFilter = btn.getAttribute("data-history-filter");
+        render();
+      }));
+
+      const profileForm = document.getElementById("profile-form");
+      if (profileForm) profileForm.addEventListener("submit", handleProfileSubmit);
+
+      const changePwForm = document.getElementById("change-password-form");
+      if (changePwForm) changePwForm.addEventListener("submit", handlePasswordChangeSubmit);
 
       const logoutBtn = document.getElementById("logout-btn");
       if (logoutBtn) logoutBtn.addEventListener("click", async () => {
@@ -3258,6 +3847,10 @@
         state.user = null;
         state.reservations = [];
         state.adminLoaded = false;
+        state.profileFeedback = null;
+        state.passwordFeedback = null;
+        state.needsProfilePrompt = false;
+        state.historyFilter = "all";
         showToast("از حساب کاربری خارج شدید.");
         navigate("#/");
       });
@@ -3277,14 +3870,16 @@
             titleEn: document.getElementById("pf-titleEn").value.trim(),
             director: document.getElementById("pf-director").value.trim(),
             issueNumber: document.getElementById("pf-issue").value.trim(),
+            eventType: document.getElementById("pf-eventType").value,
             dateFa: document.getElementById("pf-dateFa").value.trim(),
             timeFa: document.getElementById("pf-timeFa").value.trim(),
             seatPrice: Number(document.getElementById("pf-price").value) || 250000,
+            maxSeatsPerUser: Number(document.getElementById("pf-maxSeats").value) || DEFAULT_MAX_SEATS_PER_USER,
             theme: document.getElementById("pf-theme").value.trim()
           });
           if (!res.ok) throw new Error(res.error);
           state.adminShowProgramForm = false;
-          showToast("برنامه جدید با چیدمان ۴۰ صندلی در Google Sheets ثبت شد.");
+          showToast("رویداد جدید با چیدمان ۴۰ صندلی در Google Sheets ثبت شد.");
           await loadBootstrap();
         } catch (err) { showToast(err.message); }
         finally { state.busy = false; render(); }
@@ -3294,7 +3889,27 @@
         try {
           const res = await gasPost("adminUpdateProgramStatus", { programId: sel.getAttribute("data-admin-status"), status: e.target.value });
           if (!res.ok) throw new Error(res.error);
-          showToast("وضعیت برنامه به‌روزرسانی شد.");
+          showToast("وضعیت رویداد به‌روزرسانی شد.");
+          await loadBootstrap();
+        } catch (err) { showToast(err.message); }
+      }));
+
+      document.querySelectorAll("[data-admin-event-type]").forEach(sel => sel.addEventListener("change", async (e) => {
+        try {
+          const res = await gasPost("adminUpdateProgram", { programId: sel.getAttribute("data-admin-event-type"), eventType: e.target.value });
+          if (!res.ok) throw new Error(res.error);
+          showToast("برچسب رویداد به‌روزرسانی شد.");
+          await loadBootstrap();
+        } catch (err) { showToast(err.message); }
+      }));
+
+      document.querySelectorAll("[data-admin-max-seats]").forEach(inp => inp.addEventListener("change", async (e) => {
+        const val = Math.max(1, Math.min(40, Math.round(Number(e.target.value) || DEFAULT_MAX_SEATS_PER_USER)));
+        e.target.value = String(val);
+        try {
+          const res = await gasPost("adminUpdateProgram", { programId: inp.getAttribute("data-admin-max-seats"), maxSeatsPerUser: val });
+          if (!res.ok) throw new Error(res.error);
+          showToast("سقف صندلی رویداد به‌روزرسانی شد.");
           await loadBootstrap();
         } catch (err) { showToast(err.message); }
       }));
@@ -3328,7 +3943,15 @@
           const rules = [];
           const gIds = Array.from(discForm.querySelectorAll('input[name="df-group"]:checked')).map(el => el.value);
           if (gIds.length) rules.push({ ruleType: "audience_groups", value: gIds });
-          const usrs = document.getElementById("df-users").value.split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+          const usrs = document.getElementById("df-users").value
+            .split(/[,،]+/)
+            .map(s => {
+              const trimmed = s.trim();
+              if (!trimmed) return "";
+              if (trimmed.includes("@")) return trimmed.toLowerCase();
+              return normalizePhone(trimmed) || trimmed;
+            })
+            .filter(Boolean);
           if (usrs.length) rules.push({ ruleType: "specific_users", value: usrs });
           if (document.getElementById("df-first-res").checked) rules.push({ ruleType: "first_reservation", value: true });
           const mp = Number(document.getElementById("df-min-prior").value); if (mp > 0) rules.push({ ruleType: "min_prior_reservations", value: mp });
@@ -3429,14 +4052,15 @@
       if (cur.includes(code)) {
         state.selectedSeatsByProgram[progId] = cur.filter(c => c !== code);
       } else {
-        const max = prog.policy?.maxSeatsPerUser || 2;
+        const max = getMaxSeatsForProgram(prog);
         if (cur.length >= max) {
           state.seatError = `حداکثر ${toPersianDigits(max)} صندلی برای هر حساب کاربری قابل انتخاب است.`;
-          render();
+          updateSeatBookingUI(progId);
           return;
         }
         state.selectedSeatsByProgram[progId] = [...cur, code];
       }
+      updateSeatBookingUI(progId);
       refreshPricingFromServer(progId);
     }
 
@@ -3446,8 +4070,17 @@
       if (!state.user) {
         state.pendingReservation = { programId: progId, seatCodes: [...selected], couponCode: state.couponByProgram[progId] || "" };
         state.previousRoute = `#/program/${progId}`;
-        state.authTab = "audience";
+        state.authMode = "auth";
+        state.authFeedback = null;
         navigate("#/auth");
+        return;
+      }
+      if (!state.user.profileCompleted) {
+        state.pendingReservation = { programId: progId, seatCodes: [...selected], couponCode: state.couponByProgram[progId] || "" };
+        state.needsProfilePrompt = true;
+        state.profileFeedback = null;
+        showToast("برای خرید بلیط، ابتدا نام و نام خانوادگی خود را در پروفایل تکمیل کنید.");
+        navigate("#/account");
         return;
       }
       state.busy = true; state.seatError = null; render();
@@ -3458,6 +4091,15 @@
           couponCode: state.couponByProgram[progId] || ""
         });
         if (!res.ok) {
+          if (res.code === "profile_incomplete") {
+            state.pendingReservation = { programId: progId, seatCodes: [...selected], couponCode: state.couponByProgram[progId] || "" };
+            state.needsProfilePrompt = true;
+            state.profileFeedback = { type: "error", message: res.error };
+            showToast(res.error);
+            await loadBootstrap();
+            navigate("#/account");
+            return;
+          }
           state.seatError = res.error || "ثبت رزرو ناموفق بود.";
           if (res.conflicts) await loadBootstrap();
           return;
@@ -3486,37 +4128,142 @@
       finally { state.busy = false; render(); }
     }
 
-    async function handleAuthSubmit(e) {
+    async function handleProfileSubmit(e) {
       e.preventDefault();
-      if (state.authLoading) return;
-      const email = (document.getElementById("auth-email")?.value || "").trim().toLowerCase();
-      const password = document.getElementById("auth-password")?.value || "";
-      const name = (document.getElementById("auth-name")?.value || "").trim();
-      state.authLoading = true; state.authFeedback = null; render();
+      if (state.profileSaving) return;
+      const firstName = (document.getElementById("prof-first-name")?.value || "").replace(/\s+/g, " ").trim();
+      const lastName = (document.getElementById("prof-last-name")?.value || "").replace(/\s+/g, " ").trim();
+      if (firstName.length < 2 || lastName.length < 2) {
+        state.profileFeedback = { type: "error", message: "نام و نام خانوادگی هر کدام باید حداقل ۲ حرف باشند." };
+        render();
+        return;
+      }
+      state.profileSaving = true;
+      state.profileFeedback = null;
+      render();
       try {
-        if (state.authTab === "recover") {
-          const res = await gasPost("requestPasswordReset", { email });
-          state.authFeedback = { type: res.ok ? "success" : "error", message: res.message || res.error };
-          return;
-        }
-        const res = state.authTab === "register"
-          ? await gasPost("register", { name, email, password })
-          : await gasPost("login", { email, password, requireAdmin: state.authTab === "admin" });
+        const res = await gasPost("updateProfile", { firstName, lastName });
         if (!res.ok) {
-          state.authFeedback = { type: "error", message: res.error || "ورود ناموفق بود." };
+          state.profileFeedback = { type: "error", message: res.error || "ذخیره اطلاعات ناموفق بود." };
           return;
         }
-        setSavedToken(res.token);
         state.user = res.user;
-        showToast(`خوش آمدید، ${state.user.name}.`);
-        await loadBootstrap();
+        state.needsProfilePrompt = false;
+        state.profileFeedback = { type: "success", message: "اطلاعات پروفایل با موفقیت ذخیره شد." };
+        showToast("پروفایل کاربری به‌روزرسانی شد.");
         if (state.pendingReservation) {
           const { programId, seatCodes, couponCode } = state.pendingReservation;
           state.selectedSeatsByProgram[programId] = seatCodes;
           if (couponCode) state.couponByProgram[programId] = couponCode;
           navigate(`#/program/${programId}`);
           refreshPricingFromServer(programId);
+        }
+      } catch (err) {
+        state.profileFeedback = { type: "error", message: err.message || "خطا در ارتباط با سرور." };
+      } finally {
+        state.profileSaving = false;
+        render();
+      }
+    }
+
+    async function handlePasswordChangeSubmit(e) {
+      e.preventDefault();
+      if (state.passwordSaving) return;
+      const currentPassword = document.getElementById("pw-current")?.value || "";
+      const newPassword = document.getElementById("pw-new")?.value || "";
+      const confirmPassword = document.getElementById("pw-confirm")?.value || "";
+      if (!currentPassword) {
+        state.passwordFeedback = { type: "error", message: "رمز عبور فعلی را وارد کنید." };
+        render();
+        return;
+      }
+      if (newPassword.length < 8) {
+        state.passwordFeedback = { type: "error", message: "رمز عبور جدید باید حداقل ۸ کاراکتر باشد." };
+        render();
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        state.passwordFeedback = { type: "error", message: "تکرار رمز عبور جدید مطابقت ندارد." };
+        render();
+        return;
+      }
+      state.passwordSaving = true;
+      state.passwordFeedback = null;
+      render();
+      try {
+        const res = await gasPost("changePassword", { currentPassword, newPassword, confirmPassword });
+        if (!res.ok) {
+          state.passwordFeedback = { type: "error", message: res.error || "تغییر رمز عبور ناموفق بود." };
+          return;
+        }
+        state.passwordFeedback = { type: "success", message: res.message || "رمز عبور با موفقیت تغییر کرد." };
+        showToast("رمز عبور با موفقیت تغییر کرد.");
+      } catch (err) {
+        state.passwordFeedback = { type: "error", message: err.message || "خطا در ارتباط با سرور." };
+      } finally {
+        state.passwordSaving = false;
+        render();
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (state.authLoading) return;
+      const rawPhone = document.getElementById("auth-phone")?.value || "";
+      const phone = normalizePhone(rawPhone);
+      const password = document.getElementById("auth-password")?.value || "";
+      const resetCode = normalizeDigits(document.getElementById("auth-reset-code")?.value || "").trim();
+
+      if (!isValidPhone(phone)) {
+        state.authFeedback = { type: "error", message: "شماره موبایل معتبر نیست (مثال: 09123456789)." };
+        render();
+        return;
+      }
+
+      const mode = state.authMode || "auth";
+      state.authLoading = true;
+      state.authFeedback = null;
+      render();
+      try {
+        if (mode === "recover") {
+          const res = await gasPost("requestPasswordReset", { phone });
+          state.recoverPhone = phone;
+          state.authFeedback = { type: res.ok ? "success" : "error", message: res.message || res.error };
+          if (res.ok) state.authMode = "recover_confirm";
+          return;
+        }
+        if (mode === "recover_confirm") {
+          const res = await gasPost("confirmPasswordReset", { phone, code: resetCode, newPassword: password });
+          state.authFeedback = { type: res.ok ? "success" : "error", message: res.message || res.error };
+          if (res.ok) state.authMode = "auth";
+          return;
+        }
+        const res = await gasPost("authenticate", { phone, password });
+        if (!res.ok) {
+          state.authFeedback = { type: "error", message: res.error || "ورود ناموفق بود." };
+          return;
+        }
+        setSavedToken(res.token);
+        state.user = res.user;
+        state.profileFeedback = null;
+        state.passwordFeedback = null;
+        await loadBootstrap();
+
+        if (!state.user.profileCompleted) {
+          state.needsProfilePrompt = true;
+          showToast(res.isNewUser
+            ? "حساب شما ساخته شد. لطفاً نام و نام خانوادگی خود را تکمیل کنید."
+            : "لطفاً نام و نام خانوادگی خود را در پروفایل تکمیل کنید.");
+          navigate("#/account");
+        } else if (state.pendingReservation) {
+          const { programId, seatCodes, couponCode } = state.pendingReservation;
+          state.selectedSeatsByProgram[programId] = seatCodes;
+          if (couponCode) state.couponByProgram[programId] = couponCode;
+          showToast(`خوش آمدید، ${state.user.name}.`);
+          navigate(`#/program/${programId}`);
+          refreshPricingFromServer(programId);
         } else {
+          showToast(`خوش آمدید، ${state.user.name}.`);
           navigate(state.user.role === "admin" ? "#/account" : (state.previousRoute || "#/"));
         }
       } catch (err) {
