@@ -63,11 +63,12 @@
       --text-caption: 0.875rem;
       --text-label: 0.8125rem;
 
-      /* Strict Spacing Scale (4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96) */
+      /* Strict Spacing Scale (4 / 8 / 12 / 16 / 20 / 24 / 32 / 48 / 64 / 96) */
       --sp-1: 4px;
       --sp-2: 8px;
       --sp-3: 12px;
       --sp-4: 16px;
+      --sp-5: 20px;
       --sp-6: 24px;
       --sp-8: 32px;
       --sp-12: 48px;
@@ -1620,6 +1621,8 @@
       min-height: calc(100vh - var(--header-h) - 160px);
       display: flex;
       align-items: center;
+      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .auth-single-col {
@@ -2032,10 +2035,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: var(--sp-3);
+      min-height: 40px;
     }
 
     .progressive-section summary::-webkit-details-marker { display: none; }
+    .progressive-section summary > span:last-child {
+      display: inline-flex;
+      transition: transform var(--dur-micro) var(--ease-cinema);
+      color: var(--text-muted);
+    }
     .progressive-section[open] summary { margin-bottom: var(--sp-4); }
+    .progressive-section[open] summary > span:last-child {
+      transform: rotate(180deg);
+      color: var(--color-acid);
+    }
 
     .rule-preview-box {
       margin-top: var(--sp-4);
@@ -2071,13 +2085,20 @@
     .checkbox-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
+      gap: 8px;
+      min-height: 40px;
+      padding: 6px 12px;
       border-radius: 9px;
       border: 1px solid var(--edge-subtle);
       background: rgba(255,255,255,0.02);
       font-size: 0.82rem;
       cursor: pointer;
+    }
+    .checkbox-pill input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--color-acid);
+      flex-shrink: 0;
     }
 
     .admin-stats-strip {
@@ -2734,9 +2755,22 @@
       gap: 8px;
     }
 
+    .repeater-item-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .repeater-item-actions .btn-danger.btn-sm {
+      min-height: 36px;
+      padding: 0 11px;
+      font-size: 0.78rem;
+    }
+
     .icon-btn-sm {
-      min-height: 34px;
-      min-width: 34px;
+      min-height: 36px;
+      min-width: 36px;
       padding: 0 9px;
       border-radius: 8px;
       border: 1px solid var(--edge-medium);
@@ -2928,14 +2962,15 @@
       max-width: 58ch;
     }
 
-    /* Primary admin tabs: tidy horizontal scroll strip on mobile, clean wrap on desktop */
+    .admin-workspace-shell .field-group,
+    #admin-modal-root .field-group {
+      min-width: 0;
+    }
+
+    /* Primary admin tabs: full-visibility grid on mobile/tablet, crisp row on desktop */
     .admin-workspace-shell .admin-tabs {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      scroll-snap-type: x proximity;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
       padding: 6px;
       margin-bottom: var(--sp-5);
@@ -2952,14 +2987,21 @@
     }
 
     .admin-workspace-shell .admin-tab-btn {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      min-height: 42px;
-      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 44px;
+      padding: 8px 10px;
       border-radius: 9px;
-      font-size: 0.86rem;
-      scroll-snap-align: start;
+      font-size: 0.82rem;
+      line-height: 1.3;
+      white-space: normal;
       border: 1px solid transparent;
+    }
+
+    .admin-workspace-shell .admin-tab-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
 
     .admin-workspace-shell .admin-tab-btn[aria-selected="true"] {
@@ -2968,35 +3010,74 @@
       color: var(--color-acid);
     }
 
-    @media (min-width: 960px) {
+    @media (min-width: 640px) and (max-width: 959px) {
       .admin-workspace-shell .admin-tabs {
-        flex-wrap: wrap;
-        overflow-x: visible;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .admin-workspace-shell .admin-tab-btn:last-child:nth-child(odd) {
+        grid-column: auto;
+      }
+
+      .admin-workspace-shell .admin-tab-btn {
+        font-size: 0.84rem;
       }
     }
 
-    /* Secondary CMS subtabs */
+    @media (min-width: 960px) {
+      .admin-workspace-shell .admin-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .admin-workspace-shell .admin-tab-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 42px;
+        padding: 0 14px;
+        font-size: 0.86rem;
+      }
+    }
+
+    /* Secondary CMS subtabs: visible grid on mobile, clean wrapped bar on desktop */
     .admin-workspace-shell .admin-subtabs {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      scroll-snap-type: x proximity;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
       background: var(--bg-canvas);
       margin-bottom: var(--sp-4);
+      min-width: 0;
     }
 
     .admin-workspace-shell .admin-subtab-btn {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      scroll-snap-align: start;
-      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 42px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      white-space: normal;
     }
 
-    @media (min-width: 900px) {
+    .admin-workspace-shell .admin-subtab-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 768px) {
       .admin-workspace-shell .admin-subtabs {
+        display: flex;
         flex-wrap: wrap;
-        overflow-x: visible;
+      }
+
+      .admin-workspace-shell .admin-subtab-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 40px;
+        padding: 0 14px;
+        font-size: 0.84rem;
       }
     }
 
@@ -3366,6 +3447,23 @@
       width: 100%;
     }
 
+    .admin-table-wrap::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .admin-table-wrap::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .admin-table-wrap::-webkit-scrollbar-thumb {
+      background: rgba(246, 243, 233, 0.16);
+      border-radius: 999px;
+    }
+
+    .admin-table-wrap::-webkit-scrollbar-thumb:hover {
+      background: rgba(246, 243, 233, 0.28);
+    }
+
     .admin-table {
       width: 100%;
       border-collapse: collapse;
@@ -3450,7 +3548,7 @@
       }
 
       .admin-table--programs { min-width: 960px; }
-      .admin-table--reservations { min-width: 920px; }
+      .admin-table--reservations { min-width: 980px; }
       .admin-table--discounts { min-width: 720px; }
       .admin-table--permissions { min-width: 680px; }
       .admin-table--groups { min-width: 560px; }
@@ -3514,13 +3612,19 @@
         margin-top: -12px;
         border-top: 1px dashed var(--edge-medium);
         border-radius: 0 0 var(--radius-surface) var(--radius-surface);
-        background: rgba(18, 18, 19, 0.72);
+        background: rgba(18, 18, 19, 0.82);
+      }
+
+      .admin-table tbody tr.has-open-history {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
       }
 
       .admin-table tbody tr.is-history-row td {
         display: block;
         padding: 12px 14px;
         border-bottom: none;
+        text-align: right;
       }
 
       .admin-table tbody tr.is-history-row td::before {
@@ -3576,7 +3680,7 @@
 
       .admin-table tbody td.cell-control .admin-inline-select {
         width: 100%;
-        max-width: 190px;
+        max-width: min(195px, 58%);
       }
 
       .admin-table tbody td.cell-actions {
@@ -3584,6 +3688,10 @@
         padding: 12px 14px;
         background: rgba(0, 0, 0, 0.16);
         border-bottom: none;
+      }
+
+      .admin-table tbody td.cell-actions.is-empty {
+        display: none;
       }
 
       .admin-table tbody td.cell-actions .admin-row-actions {
@@ -3600,6 +3708,13 @@
         justify-content: center;
       }
 
+      .admin-table tbody td.cell-actions .admin-row-actions .role-badge-lock {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 12px;
+        font-size: 0.78rem;
+      }
+
       .admin-table tbody td.cell-empty {
         display: block;
         text-align: center;
@@ -3609,6 +3724,7 @@
 
       .admin-table tbody td .cell-val {
         text-align: left;
+        overflow-wrap: anywhere;
       }
 
       .admin-table tbody td.cell-stack .cell-val {
@@ -3616,9 +3732,14 @@
       }
 
       .admin-table tbody td.cell-check {
-        padding: 9px 14px;
+        padding: 10px 14px;
         background: rgba(255, 255, 255, 0.03);
         border-bottom: 1px solid var(--edge-subtle);
+      }
+
+      .admin-table tbody td.cell-check label {
+        display: inline-flex;
+        align-items: center;
       }
     }
 
@@ -3681,34 +3802,66 @@
       }
     }
 
-    /* Admin Modals: sticky header/footer + mobile bottom-sheet ergonomics */
+    /* Admin Modals: rock-solid flex header/scrollable-body/footer + mobile bottom-sheet */
     #admin-modal-root .modal-panel {
       display: flex;
       flex-direction: column;
-      padding: 20px;
+      padding: 0;
+      overflow: hidden;
       max-height: 88vh;
       max-height: 88dvh;
     }
 
     #admin-modal-root .modal-header {
-      position: sticky;
-      top: -20px;
-      z-index: 6;
+      flex: 0 0 auto;
       background: var(--bg-surface-1);
-      margin: -20px -20px 16px -20px;
+      margin: 0;
       padding: 16px 20px;
       border-bottom: 1px solid var(--edge-subtle);
       align-items: flex-start;
       gap: var(--sp-3);
     }
 
+    #admin-modal-root .modal-header > .btn-tertiary {
+      flex: 0 0 auto;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0;
+      font-size: 1.05rem;
+    }
+
+    #admin-modal-root .modal-form-shell {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #admin-modal-root .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 16px 20px;
+    }
+
+    #admin-modal-root .modal-body > .layout-editor,
+    #admin-modal-root .modal-body #layout-modal-editor-slot > .layout-editor {
+      margin-top: 0;
+    }
+
+    #admin-modal-root .modal-body > .cms-section-card:last-child,
+    #admin-modal-root .modal-body > .form-stack > .cms-section-card:last-child {
+      margin-bottom: 0;
+    }
+
     #admin-modal-root .modal-footer {
-      position: sticky;
-      bottom: -20px;
-      z-index: 6;
+      flex: 0 0 auto;
       background: var(--bg-surface-1);
-      margin: 16px -20px -20px -20px;
-      padding: 14px 20px;
+      margin: 0;
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--edge-subtle);
     }
 
@@ -3726,13 +3879,20 @@
         border-radius: 18px 18px 0 0;
         border-bottom: none;
         border-inline: none;
-        padding: 16px;
+      }
+
+      #admin-modal-root .modal-panel::before {
+        content: "";
+        flex: 0 0 auto;
+        width: 40px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(246, 243, 233, 0.22);
+        margin: 10px auto 2px;
       }
 
       #admin-modal-root .modal-header {
-        top: -16px;
-        margin: -16px -16px 14px -16px;
-        padding: 14px 16px;
+        padding: 12px 16px 14px;
       }
 
       #admin-modal-root .modal-header h2 {
@@ -3740,10 +3900,12 @@
         line-height: 1.4;
       }
 
+      #admin-modal-root .modal-body {
+        padding: 14px 16px;
+      }
+
       #admin-modal-root .modal-footer {
-        bottom: -16px;
-        margin: 14px -16px -16px -16px;
-        padding: 12px 16px;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
@@ -3757,6 +3919,15 @@
 
       #admin-modal-root .cms-section-card {
         padding: 14px;
+      }
+
+      .cms-section-head .btn {
+        width: 100%;
+      }
+
+      .admin-group-toggle-btn {
+        min-height: 38px;
+        padding: 5px 12px;
       }
 
       .perm-checklist {
@@ -3773,19 +3944,15 @@
     }
 
     @media (min-width: 640px) {
-      #admin-modal-root .modal-panel {
-        padding: 24px;
-      }
-
       #admin-modal-root .modal-header {
-        top: -24px;
-        margin: -24px -24px 20px -24px;
         padding: 18px 24px;
       }
 
+      #admin-modal-root .modal-body {
+        padding: 20px 24px;
+      }
+
       #admin-modal-root .modal-footer {
-        bottom: -24px;
-        margin: 20px -24px -24px -24px;
         padding: 14px 24px;
       }
     }
@@ -4964,13 +5131,13 @@
                 <div class="repeater-item" data-guest-item="${scope}" data-guest-idx="${idx}">
                   <div class="repeater-item-head">
                     <span class="repeater-item-title">مهمان ${toPersianDigits(idx + 1)}${g.name ? ` — ${escapeHtml(g.name)}` : ""}</span>
-                    <div style="display:flex; gap:6px; align-items:center;">
+                    <div class="repeater-item-actions">
                       <button type="button" class="icon-btn-sm" data-guest-move="${scope}" data-guest-idx="${idx}" data-dir="-1" title="انتقال به بالا" ${idx === 0 ? "disabled" : ""}>↑</button>
                       <button type="button" class="icon-btn-sm" data-guest-move="${scope}" data-guest-idx="${idx}" data-dir="1" title="انتقال به پایین" ${idx === list.length - 1 ? "disabled" : ""}>↓</button>
-                      <button type="button" class="btn btn-danger btn-sm" style="min-height:34px; padding:0 10px;" data-guest-remove="${scope}" data-guest-idx="${idx}">حذف</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-guest-remove="${scope}" data-guest-idx="${idx}">حذف</button>
                     </div>
                   </div>
-                  <div class="admin-form-grid-3" style="display:grid; gap:var(--sp-3);">
+                  <div class="admin-form-grid-3">
                     <div class="field-group">
                       <label class="field-label">نام و نام خانوادگی *</label>
                       <input type="text" class="field-input" data-guest-field="name" data-guest-scope="${scope}" data-guest-idx="${idx}" value="${escapeHtml(g.name || "")}" placeholder="مثلاً دکتر ... " />
@@ -6418,7 +6585,7 @@
                 const hist = state.adminRedemptions.filter(r => r.discountId === d.id);
                 const open = state.adminExpandedHistoryId === d.id;
                 return `
-                  <tr>
+                  <tr class="${open ? "has-open-history" : ""}">
                     <td class="cell-primary" data-label="عنوان و کد">
                       <div class="cell-primary-title">${escapeHtml(d.title)}</div>
                       <div class="cell-primary-meta">${d.applicationMethod === "automatic" ? `<span class="group-pill">خودکار</span>` : `<span class="group-pill ltr">${escapeHtml(d.code)}</span>`}</div>
@@ -6510,55 +6677,89 @@
     }
 
     function renderAdminGroupsTab() {
+      const hasGroups = state.adminGroups.length > 0;
+      const selectedCount = state.adminBulkSelectedUsers.length;
       return `
-        <h2 class="section-heading" style="margin-bottom: var(--sp-4);">مدیریت گروه‌های مخاطبان</h2>
-        <form id="add-group-form" class="admin-panel-card" style="display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:flex-end;">
-          <div class="field-group" style="flex:1; min-width:180px;"><label class="field-label">نام گروه جدید</label><input id="new-group-name" class="field-input" required /></div>
-          <div class="field-group" style="flex:1.4; min-width:200px;"><label class="field-label">توضیح (اختیاری)</label><input id="new-group-desc" class="field-input" /></div>
-          <button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>افزودن گروه</button>
+        <div class="admin-section-head">
+          <div class="admin-section-head-text">
+            <h2 class="section-heading">مدیریت گروه‌های مخاطبان</h2>
+            <p class="admin-section-desc">گروه‌ها را تعریف کنید تا تخفیف‌های هدفمند را فقط به اعضای مشخصی اختصاص دهید.</p>
+          </div>
+        </div>
+        <form id="add-group-form" class="admin-panel-card admin-inline-form">
+          <div class="field-group"><label for="new-group-name" class="field-label">نام گروه جدید *</label><input id="new-group-name" class="field-input" required placeholder="مثلاً اعضای ویژه" /></div>
+          <div class="field-group"><label for="new-group-desc" class="field-label">توضیح (اختیاری)</label><input id="new-group-desc" class="field-input" placeholder="توضیح کوتاه درباره معیار عضویت" /></div>
+          <button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>+ افزودن گروه</button>
         </form>
-        <div class="data-table-wrap" style="margin-bottom: var(--sp-8);">
-          <table class="editorial-table">
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-table--groups">
             <thead><tr><th>نام گروه</th><th>توضیحات</th><th>اعضا</th><th>عملیات</th></tr></thead>
             <tbody>
-              ${state.adminGroups.map(g => `
+              ${hasGroups ? state.adminGroups.map(g => `
                 <tr>
-                  <td><strong>${escapeHtml(g.name)}</strong></td>
-                  <td style="color:var(--text-secondary);">${escapeHtml(g.description || "—")}</td>
-                  <td>${toPersianDigits(state.adminUsers.filter(u => (u.groupIds || []).includes(g.id)).length)} نفر</td>
-                  <td><button type="button" class="btn btn-danger btn-sm" data-delete-group="${g.id}">حذف</button></td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-        <div class="admin-panel-card" style="display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:center;">
-          <span style="font-size:0.84rem; color:var(--text-secondary);">عملیات گروهی (${toPersianDigits(state.adminBulkSelectedUsers.length)} کاربر):</span>
-          <select id="bulk-group-select" class="filter-select">${state.adminGroups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("")}</select>
-          <button type="button" class="btn btn-secondary btn-sm" id="bulk-add-group-btn">افزودن</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="bulk-remove-group-btn">حذف</button>
-        </div>
-        <div class="data-table-wrap">
-          <table class="editorial-table">
-            <thead><tr><th>انتخاب</th><th>کاربر</th><th>گروه‌ها</th><th>تخصیص سریع</th></tr></thead>
-            <tbody>
-              ${state.adminUsers.map(u => `
-                <tr>
-                  <td><input type="checkbox" data-bulk-user="${u.id}" ${state.adminBulkSelectedUsers.includes(u.id) ? "checked" : ""} /></td>
-                  <td><strong>${escapeHtml(u.name || "بدون نام")}</strong>${u.role === "admin" ? ` <span class="group-pill role-badge-admin" style="font-size:0.68rem;">مدیر</span>` : u.role === "staff" ? ` <span class="group-pill role-badge-staff" style="font-size:0.68rem;">همکار</span>` : ""}${!u.profileCompleted ? ` <span class="group-pill badge-incomplete" style="font-size:0.68rem;">ناقص</span>` : ""}<div class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(u.phone || u.email || "")}</div></td>
-                  <td>${(u.groupIds || []).map(gid => `<span class="group-pill">${escapeHtml(getAdminGroupName(gid))}</span>`).join(" ") || "—"}</td>
-                  <td>
-                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
-                      ${state.adminGroups.map(g => {
-                        const has = (u.groupIds || []).includes(g.id);
-                        return `<button type="button" class="btn ${has ? "btn-primary" : "btn-secondary"} btn-sm" style="padding:4px 9px; font-size:0.74rem; min-height:30px;" data-toggle-user-group="${u.id}|${g.id}">${has ? "✓ " : "+ "}${escapeHtml(g.name)}</button>`;
-                      }).join("")}
+                  <td class="cell-primary" data-label="نام گروه"><div class="cell-primary-title">${escapeHtml(g.name)}</div></td>
+                  <td class="cell-stack" data-label="توضیحات"><span class="cell-val" style="color:var(--text-secondary);">${escapeHtml(g.description || "—")}</span></td>
+                  <td class="cell-nowrap" data-label="اعضا"><span class="cell-val">${toPersianDigits(state.adminUsers.filter(u => (u.groupIds || []).includes(g.id)).length)} نفر</span></td>
+                  <td class="cell-actions" data-label="عملیات">
+                    <div class="admin-row-actions">
+                      <button type="button" class="btn btn-danger btn-sm" data-delete-group="${g.id}">حذف گروه</button>
                     </div>
                   </td>
                 </tr>
-              `).join("")}
+              `).join("") : `<tr><td colspan="4" class="cell-empty">هنوز گروهی تعریف نشده است.</td></tr>`}
             </tbody>
           </table>
+        </div>
+
+        <div class="admin-divider-block">
+          <h3 class="admin-subsection-title">تخصیص گروه به کاربران</h3>
+          <div class="admin-panel-card admin-bulk-bar">
+            <span class="admin-bulk-label">عملیات گروهی (${toPersianDigits(selectedCount)} کاربر انتخاب‌شده):</span>
+            <div class="admin-bulk-controls">
+              <select id="bulk-group-select" class="filter-select" aria-label="انتخاب گروه برای عملیات گروهی" ${!hasGroups ? "disabled" : ""}>
+                ${hasGroups
+                  ? state.adminGroups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("")
+                  : `<option value="">ابتدا یک گروه بسازید</option>`}
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="bulk-add-group-btn" ${!hasGroups ? "disabled" : ""}>افزودن</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="bulk-remove-group-btn" ${!hasGroups ? "disabled" : ""}>حذف</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table admin-table--group-users">
+              <thead><tr><th>انتخاب</th><th>کاربر</th><th>گروه‌ها</th><th>تخصیص سریع</th></tr></thead>
+              <tbody>
+                ${state.adminUsers.length ? state.adminUsers.map(u => `
+                  <tr>
+                    <td class="cell-check" data-label="انتخاب">
+                      <input type="checkbox" class="admin-check-input" data-bulk-user="${u.id}" aria-label="انتخاب ${escapeHtml(u.name || u.phone || "کاربر")}" ${state.adminBulkSelectedUsers.includes(u.id) ? "checked" : ""} />
+                    </td>
+                    <td class="cell-primary" data-label="کاربر">
+                      <div class="cell-primary-title">${escapeHtml(u.name || "بدون نام")}</div>
+                      <div class="cell-primary-meta">
+                        <span class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(u.phone || u.email || "—")}</span>
+                        ${u.role === "admin" ? `<span class="group-pill role-badge-admin" style="font-size:0.68rem;">مدیر</span>` : u.role === "staff" ? `<span class="group-pill role-badge-staff" style="font-size:0.68rem;">همکار</span>` : ""}
+                        ${!u.profileCompleted ? `<span class="group-pill badge-incomplete" style="font-size:0.68rem;">ناقص</span>` : ""}
+                      </div>
+                    </td>
+                    <td class="cell-stack" data-label="گروه‌های فعلی">
+                      <div class="cell-val" style="display:flex; flex-wrap:wrap; gap:5px;">
+                        ${(u.groupIds || []).length ? (u.groupIds || []).map(gid => `<span class="group-pill">${escapeHtml(getAdminGroupName(gid))}</span>`).join("") : `<span style="color:var(--text-muted); font-size:0.8rem;">بدون گروه</span>`}
+                      </div>
+                    </td>
+                    <td class="cell-stack" data-label="تخصیص سریع">
+                      <div class="admin-group-assign-grid">
+                        ${hasGroups ? state.adminGroups.map(g => {
+                          const has = (u.groupIds || []).includes(g.id);
+                          return `<button type="button" class="btn ${has ? "btn-primary" : "btn-secondary"} btn-sm admin-group-toggle-btn" data-toggle-user-group="${u.id}|${g.id}">${has ? "✓ " : "+ "}${escapeHtml(g.name)}</button>`;
+                        }).join("") : `<span style="color:var(--text-muted); font-size:0.8rem;">گروهی برای تخصیص وجود ندارد.</span>`}
+                      </div>
+                    </td>
+                  </tr>
+                `).join("") : `<tr><td colspan="4" class="cell-empty">هنوز کاربری ثبت نشده است.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
         </div>
       `;
     }
@@ -6730,10 +6931,10 @@
                         <span style="display:inline-flex; align-items:center; color:var(--color-acid);">${getSocialIconSvg(item)}</span>
                         <span>${escapeHtml(item.name || `لینک ${toPersianDigits(idx + 1)}`)}</span>
                       </span>
-                      <div style="display:flex; gap:6px; align-items:center;">
+                      <div class="repeater-item-actions">
                         <button type="button" class="icon-btn-sm" data-social-move="${idx}" data-dir="-1" title="انتقال به بالا" ${idx === 0 ? "disabled" : ""}>↑</button>
                         <button type="button" class="icon-btn-sm" data-social-move="${idx}" data-dir="1" title="انتقال به پایین" ${idx === socialsList.length - 1 ? "disabled" : ""}>↓</button>
-                        <button type="button" class="btn btn-danger btn-sm" style="min-height:34px; padding:0 10px;" data-social-remove="${idx}">حذف</button>
+                        <button type="button" class="btn btn-danger btn-sm" data-social-remove="${idx}">حذف</button>
                       </div>
                     </div>
                     <div class="admin-form-grid">
@@ -6766,7 +6967,7 @@
             ` : `<p style="font-size:0.86rem; color:var(--text-muted);">هنوز لینکی ثبت نشده است. برای شروع روی «+ افزودن لینک جدید» کلیک کنید.</p>`}
           </div>
           ${state.adminSocialsFeedback ? `<div class="feedback-box ${state.adminSocialsFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status" style="margin-bottom: var(--sp-4);">${escapeHtml(state.adminSocialsFeedback.message)}</div>` : ""}
-          <div style="display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:center;">
+          <div class="admin-form-actions">
             <button type="button" class="btn btn-primary btn-sm" id="save-socials-btn" ${state.busy ? "disabled" : ""}>${state.busy ? "در حال ذخیره..." : "ذخیره لینک‌های اجتماعی"}</button>
             <button type="button" class="btn btn-secondary btn-sm" id="discard-socials-btn" ${!socialsDirty || state.busy ? "disabled" : ""}>بازگردانی به نسخه ذخیره‌شده</button>
             ${socialsDirty ? `<span class="group-pill badge-incomplete">تغییرات ذخیره‌نشده دارید</span>` : ""}
@@ -6776,12 +6977,12 @@
 
       const isTextSubtab = subTab !== "socials";
       return `
-        <div class="section-top-bar" style="align-items:center; margin-bottom: var(--sp-4);">
-          <div>
+        <div class="admin-section-head">
+          <div class="admin-section-head-text">
             <h2 class="section-heading">مدیریت محتوای سایت و لینک‌ها</h2>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">تمام تغییرات پس از ذخیره در Google Sheets ثبت شده و بلافاصله برای تمامی بازدیدکنندگان نمایش داده می‌شوند.</p>
+            <p class="admin-section-desc">تمام تغییرات پس از ذخیره در Google Sheets ثبت شده و بلافاصله برای تمامی بازدیدکنندگان نمایش داده می‌شوند.</p>
           </div>
-          ${isTextSubtab && contentDirty ? `<span class="group-pill badge-incomplete">تغییرات ذخیره‌نشده</span>` : ""}
+          ${isTextSubtab && contentDirty ? `<div class="admin-head-actions"><span class="group-pill badge-incomplete">تغییرات ذخیره‌نشده</span></div>` : ""}
         </div>
         <div class="admin-subtabs" role="tablist" aria-label="بخش‌های محتوا">
           ${subTabs.map(st => `<button type="button" role="tab" class="admin-subtab-btn" data-cms-subtab="${st.id}" aria-selected="${subTab === st.id}">${escapeHtml(st.label)}</button>`).join("")}
@@ -6789,7 +6990,7 @@
         ${bodyHtml}
         ${isTextSubtab ? `
           ${state.adminContentFeedback ? `<div class="feedback-box ${state.adminContentFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status" style="margin-bottom: var(--sp-4);">${escapeHtml(state.adminContentFeedback.message)}</div>` : ""}
-          <div style="display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:center;">
+          <div class="admin-form-actions">
             <button type="button" class="btn btn-primary btn-sm" id="save-site-content-btn" ${state.busy ? "disabled" : ""}>${state.busy ? "در حال ذخیره..." : "ذخیره محتوای سایت"}</button>
             <button type="button" class="btn btn-secondary btn-sm" id="discard-site-content-btn" ${!contentDirty || state.busy ? "disabled" : ""}>بازگردانی تغییرات</button>
             <button type="button" class="btn btn-tertiary btn-sm" id="reset-cms-section-btn" ${state.busy ? "disabled" : ""}>بازنشانی این بخش به پیش‌فرض</button>
@@ -6811,7 +7012,7 @@
 
     function renderAdminReservationsTableBody(list) {
       if (!list.length) {
-        return `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:var(--sp-6);">رزروی با این فیلتر یافت نشد.</td></tr>`;
+        return `<tr><td colspan="10" class="cell-empty">رزروی با این فیلتر یافت نشد.</td></tr>`;
       }
       return list.map(r => {
         const isCancelled = r.status === "cancelled";
@@ -6822,23 +7023,37 @@
             : `<span class="res-status-pill res-status-confirmed">✓ تأیید شده</span>`;
         return `
           <tr class="${isCancelled ? "row-cancelled" : ""}">
-            <td class="ltr" style="font-weight:700;">${escapeHtml(r.code)}</td>
-            <td>
-              <strong>${escapeHtml(r.userName || "بدون نام")}</strong>
-              <div class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(r.userPhone || "—")}</div>
+            <td class="cell-primary cell-nowrap" data-label="کد پیگیری">
+              <div class="cell-primary-title ltr">${escapeHtml(r.code)}</div>
+              <div class="cell-primary-meta">
+                ${statusBadge}
+                <span style="font-size:0.75rem; color:var(--text-muted);">${formatDateFa(r.createdAt)}</span>
+              </div>
             </td>
-            <td>
-              <a href="#/program/${escapeHtml(r.programId)}" style="text-decoration:underline; font-weight:700;">${escapeHtml(r.programTitle)}</a>
-              ${r.dateFa ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(r.dateFa)}</div>` : ""}
+            <td data-label="کاربر">
+              <div class="cell-val">
+                <strong>${escapeHtml(r.userName || "بدون نام")}</strong>
+                <div class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(r.userPhone || "—")}</div>
+              </div>
             </td>
-            <td class="ltr" style="font-weight:700; color:${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">${escapeHtml((r.seatCodes || []).join(", "))}</td>
-            <td>${formatToman(r.subtotal)}</td>
-            <td>${r.discountAmount > 0 ? `<strong style="color:${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">−${formatToman(r.discountAmount)}</strong>` : "—"}</td>
-            <td>${r.finalAmount === 0 ? `<span class="free-badge">رایگان</span>` : `<strong>${formatToman(r.finalAmount)}</strong>`}</td>
-            <td>${statusBadge}</td>
-            <td style="font-size:0.78rem; color:var(--text-secondary); white-space:nowrap;">
-              ${formatDateFa(r.createdAt)}
-              ${!isCancelled ? `<div style="margin-top:6px;"><button type="button" class="btn btn-danger btn-sm" style="min-height:34px; padding:0 10px;" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button></div>` : ""}
+            <td data-label="رویداد">
+              <div class="cell-val">
+                <a href="#/program/${escapeHtml(r.programId)}" style="text-decoration:underline; font-weight:700;">${escapeHtml(r.programTitle)}</a>
+                ${r.dateFa ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(r.dateFa)}</div>` : ""}
+              </div>
+            </td>
+            <td class="cell-nowrap" data-label="صندلی‌ها">
+              <span class="cell-val ltr" style="font-weight:700; color:${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">${escapeHtml((r.seatCodes || []).join(", "))}</span>
+            </td>
+            <td class="cell-nowrap" data-label="مبلغ اولیه"><span class="cell-val">${formatToman(r.subtotal)}</span></td>
+            <td class="cell-nowrap" data-label="تخفیف"><span class="cell-val">${r.discountAmount > 0 ? `<strong style="color:${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">−${formatToman(r.discountAmount)}</strong>` : "—"}</span></td>
+            <td class="cell-nowrap" data-label="مبلغ نهایی"><span class="cell-val">${r.finalAmount === 0 ? `<span class="free-badge">رایگان</span>` : `<strong>${formatToman(r.finalAmount)}</strong>`}</span></td>
+            <td class="cell-nowrap" data-label="وضعیت">${statusBadge}</td>
+            <td class="cell-nowrap" data-label="تاریخ ثبت"><span class="cell-val" style="font-size:0.78rem; color:var(--text-secondary);">${formatDateFa(r.createdAt)}</span></td>
+            <td class="cell-actions${isCancelled ? " is-empty" : ""}" data-label="عملیات">
+              ${!isCancelled
+                ? `<div class="admin-row-actions"><button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button></div>`
+                : `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>`}
             </td>
           </tr>
         `;
@@ -6854,21 +7069,23 @@
       const filtered = getFilteredAdminReservations();
 
       return `
-        <div class="section-top-bar" style="align-items:center; margin-bottom: var(--sp-4);">
-          <h2 class="section-heading">مدیریت رزروهای کاربران</h2>
-          <span style="font-size:0.82rem; color:var(--text-muted);">با لغو رزرو، صندلی‌ها بلافاصله آزاد و سهمیه تخفیف بازگردانده می‌شود.</span>
+        <div class="admin-section-head">
+          <div class="admin-section-head-text">
+            <h2 class="section-heading">مدیریت رزروهای کاربران</h2>
+            <p class="admin-section-desc">با لغو رزرو، صندلی‌ها بلافاصله آزاد و سهمیه تخفیف بازگردانده می‌شود.</p>
+          </div>
         </div>
-        <div class="admin-stats-strip">
+        <div class="admin-stats-strip admin-stats-strip--4">
           <div class="admin-stat-tile"><div class="admin-stat-label">رزروهای تأییدشده</div><div class="admin-stat-val">${toPersianDigits(confirmed.length)} مورد</div></div>
           <div class="admin-stat-tile"><div class="admin-stat-label">رزروهای لغوشده</div><div class="admin-stat-val">${toPersianDigits(cancelled.length)} مورد</div></div>
           <div class="admin-stat-tile"><div class="admin-stat-label">جمع مبلغ نهایی (تأییدشده)</div><div class="admin-stat-val" style="color:var(--color-acid);">${formatToman(totalRevenue)}</div></div>
           <div class="admin-stat-tile"><div class="admin-stat-label">جمع تخفیف اعمال‌شده</div><div class="admin-stat-val">${formatToman(totalDiscount)}</div></div>
         </div>
-        <div class="programs-toolbar" style="margin-bottom: var(--sp-4);">
-          <div class="tabs-group" style="flex:1; min-width:220px;">
-            <input type="search" id="admin-res-search" class="field-input" placeholder="جستجو با کد پیگیری، نام، شماره یا رویداد..." value="${escapeHtml(state.adminResSearch || "")}" style="min-height:42px; width:100%;" />
+        <div class="admin-toolbar">
+          <div class="admin-toolbar-search">
+            <input type="search" id="admin-res-search" class="field-input" placeholder="جستجو با کد پیگیری، نام، شماره یا رویداد..." value="${escapeHtml(state.adminResSearch || "")}" />
           </div>
-          <div class="tabs-group">
+          <div class="admin-toolbar-selects">
             <select id="admin-res-filter" class="filter-select" aria-label="فیلتر وضعیت رزرو">
               <option value="all" ${state.adminResFilter === "all" ? "selected" : ""}>همه وضعیت‌ها (${toPersianDigits(all.length)})</option>
               <option value="confirmed" ${state.adminResFilter === "confirmed" ? "selected" : ""}>تأییدشده (${toPersianDigits(confirmed.length)})</option>
@@ -6876,9 +7093,9 @@
             </select>
           </div>
         </div>
-        <div class="data-table-wrap">
-          <table class="editorial-table">
-            <thead><tr><th>کد پیگیری</th><th>کاربر</th><th>رویداد</th><th>صندلی‌ها</th><th>مبلغ اولیه</th><th>تخفیف</th><th>مبلغ نهایی</th><th>وضعیت</th><th>تاریخ / عملیات</th></tr></thead>
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-table--reservations">
+            <thead><tr><th>کد پیگیری</th><th>کاربر</th><th>رویداد</th><th>صندلی‌ها</th><th>مبلغ اولیه</th><th>تخفیف</th><th>مبلغ نهایی</th><th>وضعیت</th><th>تاریخ ثبت</th><th>عملیات</th></tr></thead>
             <tbody id="admin-res-tbody">
               ${renderAdminReservationsTableBody(filtered)}
             </tbody>
@@ -6901,7 +7118,7 @@
     function renderAdminPermissionsTableBody(list) {
       const actorIsFullAdmin = state.user?.role === "admin";
       if (!list.length) {
-        return `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:var(--sp-6);">کاربری با این مشخصات یافت نشد.</td></tr>`;
+        return `<tr><td colspan="4" class="cell-empty">کاربری با این مشخصات یافت نشد.</td></tr>`;
       }
       return list.map(u => {
         const isSelf = state.user && u.id === state.user.id;
@@ -6929,19 +7146,19 @@
 
         return `
           <tr>
-            <td>
-              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-                <strong>${escapeHtml(u.name || "بدون نام")}</strong>
+            <td class="cell-primary" data-label="کاربر">
+              <div class="cell-primary-title">${escapeHtml(u.name || "بدون نام")}</div>
+              <div class="cell-primary-meta">
+                <span class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(u.phone || u.email || "—")}</span>
                 ${isSelf ? `<span class="group-pill" style="font-size:0.68rem;">شما</span>` : ""}
                 ${u.hasPassword === false ? `<span class="group-pill badge-incomplete" style="font-size:0.68rem;">در انتظار اولین ورود</span>` : ""}
                 ${!u.profileCompleted ? `<span class="group-pill badge-incomplete" style="font-size:0.68rem;">پروفایل ناقص</span>` : ""}
               </div>
-              <div class="ltr" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(u.phone || u.email || "—")}</div>
-              ${u.createdAt ? `<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">عضویت: ${formatDateFa(u.createdAt)}</div>` : ""}
+              ${u.createdAt ? `<div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">عضویت: ${formatDateFa(u.createdAt)}</div>` : ""}
             </td>
-            <td>${getRoleBadgeHtml(u.role)}</td>
-            <td>${permsHtml}</td>
-            <td>${actionHtml}</td>
+            <td class="cell-nowrap" data-label="نقش فعلی">${getRoleBadgeHtml(u.role)}</td>
+            <td class="cell-stack" data-label="دسترسی‌های فعال"><div class="cell-val">${permsHtml}</div></td>
+            <td class="cell-actions" data-label="عملیات"><div class="admin-row-actions">${actionHtml}</div></td>
           </tr>
         `;
       }).join("");
@@ -6955,30 +7172,30 @@
       const filtered = getFilteredAdminPermissionUsers();
 
       return `
-        <div class="section-top-bar" style="align-items:center; margin-bottom: var(--sp-4);">
-          <div>
+        <div class="admin-section-head">
+          <div class="admin-section-head-text">
             <h2 class="section-heading">مدیریت کاربران و سطح دسترسی‌ها</h2>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">برای هر کاربر می‌توانید سطح دسترسی دقیق تعیین کنید؛ از صرفاً افزودن/تغییر رویداد تا دسترسی کامل به تمام محتواها و تنظیمات.</p>
+            <p class="admin-section-desc">برای هر کاربر می‌توانید سطح دسترسی دقیق تعیین کنید؛ از صرفاً افزودن/تغییر رویداد تا دسترسی کامل به تمام محتواها و تنظیمات.</p>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2);">
+          <div class="admin-head-actions">
             <button type="button" class="btn btn-secondary btn-sm" id="refresh-admin-users-btn" ${state.busy ? "disabled" : ""}>به‌روزرسانی لیست</button>
-            <button type="button" class="btn btn-primary btn-sm" id="open-grant-by-phone-btn" ${state.busy ? "disabled" : ""}>+ اعطای دسترسی با شماره موبایل</button>
+            <button type="button" class="btn btn-primary btn-sm" id="open-grant-by-phone-btn" ${state.busy ? "disabled" : ""}>+ اعطای دسترسی با موبایل</button>
           </div>
         </div>
-        <div class="admin-stats-strip">
+        <div class="admin-stats-strip admin-stats-strip--4">
           <div class="admin-stat-tile"><div class="admin-stat-label">کل کاربران</div><div class="admin-stat-val">${toPersianDigits(allUsers.length)} نفر</div></div>
           <div class="admin-stat-tile"><div class="admin-stat-label">مدیران کل</div><div class="admin-stat-val" style="color:#FF8A83;">${toPersianDigits(adminCount)} نفر</div></div>
           <div class="admin-stat-tile"><div class="admin-stat-label">همکاران (دسترسی انتخابی)</div><div class="admin-stat-val" style="color:var(--color-acid);">${toPersianDigits(staffCount)} نفر</div></div>
           <div class="admin-stat-tile"><div class="admin-stat-label">مخاطبان عادی</div><div class="admin-stat-val">${toPersianDigits(audienceCount)} نفر</div></div>
         </div>
-        <div class="feedback-box feedback-info" style="margin-bottom: var(--sp-4); font-size:0.82rem; line-height:1.7;">
+        <div class="feedback-box feedback-info admin-info-note">
           <strong>راهنمای امنیت:</strong> تمام دسترسی‌ها هم در رابط کاربری و هم به‌صورت مستقیم در سرور (Google Apps Script) بررسی می‌شوند. حساب‌های تعریف‌شده در <code>Config.admin_phones</code> قفل هستند و تنها از طریق شیت <code>Config</code> تغییر می‌کنند.
         </div>
-        <div class="programs-toolbar" style="margin-bottom: var(--sp-4);">
-          <div class="tabs-group" style="flex:1; min-width:220px;">
-            <input type="search" id="admin-user-search" class="field-input" placeholder="جستجو با نام، نام خانوادگی یا شماره موبایل..." value="${escapeHtml(state.adminUserSearch || "")}" style="min-height:42px; width:100%;" />
+        <div class="admin-toolbar">
+          <div class="admin-toolbar-search">
+            <input type="search" id="admin-user-search" class="field-input" placeholder="جستجو با نام، نام خانوادگی یا شماره موبایل..." value="${escapeHtml(state.adminUserSearch || "")}" />
           </div>
-          <div class="tabs-group">
+          <div class="admin-toolbar-selects">
             <select id="admin-user-role-filter" class="filter-select" aria-label="فیلتر نقش کاربر">
               <option value="all" ${state.adminUserRoleFilter === "all" ? "selected" : ""}>همه نقش‌ها (${toPersianDigits(allUsers.length)})</option>
               <option value="admin" ${state.adminUserRoleFilter === "admin" ? "selected" : ""}>مدیر کل (${toPersianDigits(adminCount)})</option>
@@ -6987,8 +7204,8 @@
             </select>
           </div>
         </div>
-        <div class="data-table-wrap">
-          <table class="editorial-table">
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-table--permissions">
             <thead><tr><th>کاربر</th><th>نقش فعلی</th><th>دسترسی‌های فعال</th><th>عملیات</th></tr></thead>
             <tbody id="admin-perm-tbody">
               ${renderAdminPermissionsTableBody(filtered)}
@@ -7045,6 +7262,7 @@
                 <button type="button" class="btn btn-tertiary btn-sm" id="close-perm-modal-btn" aria-label="بستن">✕</button>
               </div>
 
+              <div class="modal-body">
               ${isNewByPhone ? `
                 <div class="cms-section-card" style="margin-bottom: var(--sp-4);">
                   <div class="admin-form-grid">
@@ -7132,6 +7350,7 @@
               </div>
 
               <div class="rule-preview-box"><strong>خلاصه سطح دسترسی جدید:</strong><div style="margin-top:4px; color:var(--text-secondary);">${escapeHtml(summaryText)}</div></div>
+              </div>
 
               <div class="modal-footer">
                 <button type="button" class="btn btn-secondary btn-sm" id="cancel-perm-modal-btn" ${m.saving ? "disabled" : ""}>انصراف</button>
@@ -7150,9 +7369,11 @@
                 <h2 id="edit-prog-modal-title" style="font-size:var(--text-h2); font-weight:900;">ویرایش کامل رویداد: ${escapeHtml(m.titleFa || m.programId)}</h2>
                 <button type="button" class="btn btn-tertiary btn-sm" id="close-edit-prog-modal-btn" aria-label="بستن">✕</button>
               </div>
-              ${m.error ? `<div class="feedback-box feedback-error" role="alert" style="margin-bottom: var(--sp-4);">${escapeHtml(m.error)}</div>` : ""}
-              <form id="edit-program-modal-form" class="form-stack" novalidate>
-                <div class="cms-section-card" style="margin-bottom:0;">
+              <form id="edit-program-modal-form" class="modal-form-shell" novalidate>
+                <div class="modal-body">
+                  <div class="form-stack">
+                    ${m.error ? `<div class="feedback-box feedback-error" role="alert">${escapeHtml(m.error)}</div>` : ""}
+                    <div class="cms-section-card" style="margin-bottom:0;">
                   <div class="cms-section-title">اطلاعات فیلم</div>
                   <div class="admin-form-grid">
                     <div class="field-group"><label for="ep-titleFa" class="field-label">عنوان فارسی فیلم *</label><input id="ep-titleFa" class="field-input" required value="${escapeHtml(m.titleFa)}" /></div>
@@ -7189,7 +7410,9 @@
                   </div>
                 </div>
                 ${renderGuestsRepeater(m.guests || [], "edit")}
-                <div class="modal-footer" style="margin-top:0;">
+                  </div>
+                </div>
+                <div class="modal-footer">
                   <button type="button" class="btn btn-secondary btn-sm" id="cancel-edit-prog-modal-btn" ${m.saving ? "disabled" : ""}>انصراف</button>
                   <button type="submit" class="btn btn-primary btn-sm" id="save-edit-prog-modal-btn" ${m.saving ? "disabled" : ""}>${m.saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button>
                 </div>
@@ -7207,8 +7430,10 @@
                 <h2 id="layout-modal-title" style="font-size:var(--text-h2); font-weight:900;">ویرایش چیدمان سالن: ${escapeHtml(m.titleFa)}</h2>
                 <button type="button" class="btn btn-tertiary btn-sm" id="close-layout-modal-btn" aria-label="بستن">✕</button>
               </div>
-              <div id="layout-modal-editor-slot">
-                ${renderSeatLayoutEditor(m.seatLayout, "modal", { reservedCodes: m.reservedCodes, error: m.error })}
+              <div class="modal-body">
+                <div id="layout-modal-editor-slot">
+                  ${renderSeatLayoutEditor(m.seatLayout, "modal", { reservedCodes: m.reservedCodes, error: m.error })}
+                </div>
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-secondary btn-sm" id="cancel-layout-modal-btn" ${m.saving ? "disabled" : ""}>انصراف</button>
@@ -7227,6 +7452,7 @@
                 <h2 id="delete-modal-title" style="font-size:var(--text-h2); font-weight:900;">حذف رویداد</h2>
                 <button type="button" class="btn btn-tertiary btn-sm" id="close-delete-modal-btn" aria-label="بستن">✕</button>
               </div>
+              <div class="modal-body">
               <p style="color:var(--text-primary); line-height:1.8;">
                 آیا از حذف رویداد <strong>«${escapeHtml(d.titleFa)}»</strong> و تمام صندلی‌های آن مطمئن هستید؟ این عملیات قابل بازگشت نیست.
               </p>
@@ -7240,6 +7466,7 @@
                 </div>
               ` : ""}
               ${d.error ? `<div class="feedback-box feedback-error" role="alert" style="margin-top:var(--sp-4);">${escapeHtml(d.error)}</div>` : ""}
+              </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-secondary btn-sm" id="cancel-delete-modal-btn" ${d.deleting ? "disabled" : ""}>انصراف</button>
                 <button type="button" class="btn btn-danger btn-sm" id="confirm-delete-modal-btn" ${d.deleting ? "disabled" : ""}>
@@ -7256,7 +7483,18 @@
     function updateAdminModalRoot() {
       const root = document.getElementById("admin-modal-root");
       if (!root) return;
+      const prevDialog = root.querySelector(".modal-backdrop");
+      const prevKey = prevDialog ? prevDialog.getAttribute("aria-labelledby") : null;
+      const prevBody = root.querySelector(".modal-body");
+      const prevScrollTop = prevBody ? prevBody.scrollTop : 0;
       root.innerHTML = renderAdminModals();
+      if (prevKey) {
+        const nextDialog = root.querySelector(".modal-backdrop");
+        const nextBody = root.querySelector(".modal-body");
+        if (nextDialog && nextBody && nextDialog.getAttribute("aria-labelledby") === prevKey) {
+          nextBody.scrollTop = prevScrollTop;
+        }
+      }
       bindAdminModalEvents();
     }
 
@@ -7694,6 +7932,9 @@
       });
 
       // Admin bindings
+      document.getElementById("jump-to-admin-btn")?.addEventListener("click", () => {
+        document.getElementById("admin-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
       document.querySelectorAll("[data-admin-tab]").forEach(btn => btn.addEventListener("click", () => { state.adminTab = btn.getAttribute("data-admin-tab"); render(); }));
       const togProg = document.getElementById("toggle-program-form-btn");
       if (togProg) togProg.addEventListener("click", () => {
