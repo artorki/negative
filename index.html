@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171717" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <title>نگاتیو | NEGATIVE — اکران و گفتگو درباره فیلم‌های روز جهان</title>
   <meta name="description" content="گروه فرهنگی و سینمایی نگاتیو (NEGATIVE): اکران و گفتگو درباره فیلم‌های روز جهان با حضور متخصصان روان‌پزشکی و جامعه‌شناسی." />
   <meta property="og:title" content="نگاتیو | NEGATIVE — اکران و گفتگو درباره فیلم‌های روز جهان" />
@@ -27,10 +29,12 @@
        01. DESIGN TOKENS — ATMOSPHERIC CINEMATIC + DISCIPLINED SPATIAL SYSTEM
        ========================================================================== */
     :root {
-      /* Brand Palette */
+      /* Brand Palette (Official Identity Guidelines) */
       --color-black: #171717;
       --color-red: #FF4035;
-      --color-acid: #D5FA38;
+      --color-yellow: #FFD52A;
+      --color-yellow-hover: #F0C419;
+      --color-acid: var(--color-yellow);
       --color-warm-white: #F6F3E9;
       --color-silver: #B9B9B9;
 
@@ -409,10 +413,24 @@
       min-height: 44px;
     }
 
+    .brand-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      transition: opacity var(--dur-micro) var(--ease-cinema), transform var(--dur-micro) var(--ease-cinema);
+    }
+    .brand-link:hover .brand-logo {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+    @media (min-width: 768px) {
+      .brand-logo { height: 34px; }
+    }
     .brand-mark { width: 28px; height: 28px; flex-shrink: 0; }
     .brand-wordmark { display: flex; align-items: baseline; gap: 8px; line-height: 1; }
-    .brand-fa { font-weight: 900; font-size: 1.125rem; color: var(--text-primary); }
-    .brand-en { font-family: var(--font-en); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.16em; color: var(--text-muted); }
+    .brand-fa { font-weight: 900; font-size: 1.125rem; color: var(--color-warm-white); }
+    .brand-en { font-family: var(--font-en); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.16em; color: var(--color-silver); }
 
     .nav-desktop {
       display: none;
@@ -529,11 +547,11 @@
     .btn-primary {
       background-color: var(--color-acid);
       color: var(--color-black);
-      box-shadow: 0 6px 22px rgba(213, 250, 56, 0.14);
+      box-shadow: 0 6px 22px rgba(255, 213, 42, 0.14);
     }
     .btn-primary:hover:not(:disabled) {
-      background-color: #C7EE26;
-      box-shadow: 0 8px 26px rgba(213, 250, 56, 0.24);
+      background-color: var(--color-yellow-hover);
+      box-shadow: 0 8px 26px rgba(255, 213, 42, 0.24);
     }
 
     .btn-secondary {
@@ -748,6 +766,19 @@
       height: 320px;
       background: radial-gradient(circle, rgba(255, 64, 53, 0.14) 0%, transparent 70%);
       pointer-events: none;
+    }
+
+    .featured-unified-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("./assets/pattern-negative.svg");
+      background-size: 240px 240px;
+      background-repeat: repeat;
+      opacity: 0.045;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle at 8% 92%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 30%, transparent 62%);
+      mask-image: radial-gradient(circle at 8% 92%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 30%, transparent 62%);
     }
 
     .featured-poster-wrap {
@@ -1173,6 +1204,13 @@
       max-width: 520px;
     }
 
+    .empty-state-icon {
+      width: 40px;
+      height: 38px;
+      color: var(--color-yellow);
+      opacity: 0.85;
+    }
+
     .empty-state-title { font-size: var(--text-h2); font-weight: 800; }
     .empty-state-desc { color: var(--text-secondary); font-size: var(--text-caption); }
 
@@ -1315,10 +1353,20 @@
     }
 
     .discussion-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: var(--text-label);
       font-weight: 700;
       color: var(--color-red);
       margin-bottom: var(--sp-3);
+    }
+
+    .discussion-kicker-icon {
+      width: 18px;
+      height: 20px;
+      color: var(--color-yellow);
+      flex-shrink: 0;
     }
 
     .discussion-quote {
@@ -1526,7 +1574,7 @@
 
     .seat-btn:hover:not(:disabled) {
       border-color: var(--color-acid);
-      background-color: rgba(213, 250, 56, 0.14);
+      background-color: rgba(255, 213, 42, 0.14);
       transform: translateY(-1px);
     }
 
@@ -1535,7 +1583,7 @@
       border-color: var(--color-acid);
       color: var(--color-black);
       font-weight: 700;
-      box-shadow: 0 0 18px rgba(213, 250, 56, 0.22);
+      box-shadow: 0 0 18px rgba(255, 213, 42, 0.22);
     }
 
     .seat-btn.is-reserved {
@@ -1590,7 +1638,7 @@
       display: inline-flex; align-items: center; gap: var(--sp-2);
       padding: 4px 10px;
       background-color: var(--bg-surface-2);
-      border: 1px solid rgba(213, 250, 56, 0.55);
+      border: 1px solid rgba(255, 213, 42, 0.55);
       border-radius: 8px;
       font-family: var(--font-en);
       font-size: var(--text-label);
@@ -1610,19 +1658,33 @@
       line-height: 1.7;
     }
     .feedback-error { border-color: rgba(255, 64, 53, 0.55); background-color: rgba(255, 64, 53, 0.11); }
-    .feedback-success { border-color: rgba(213, 250, 56, 0.45); background-color: rgba(213, 250, 56, 0.08); }
+    .feedback-success { border-color: rgba(255, 213, 42, 0.45); background-color: rgba(255, 213, 42, 0.08); }
     .feedback-info { border-color: var(--edge-subtle); background-color: var(--bg-surface-2); }
 
     /* ==========================================================================
        11. AUTHENTICATION (§08: FOCUSED SINGLE-COLUMN, 360-440px DESKTOP)
        ========================================================================== */
     .auth-shell {
+      position: relative;
       padding-block: var(--sp-16);
       min-height: calc(100vh - var(--header-h) - 160px);
       display: flex;
       align-items: center;
       overflow-x: hidden;
       overflow-x: clip;
+    }
+
+    .auth-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("./assets/pattern-negative.svg");
+      background-size: 260px 260px;
+      background-repeat: repeat;
+      opacity: 0.055;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 48%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 88%);
+      mask-image: radial-gradient(ellipse 68% 68% at 50% 48%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 88%);
     }
 
     .auth-single-col {
@@ -1634,8 +1696,8 @@
 
     .auth-ambient-halo {
       position: absolute;
-      inset: -44px;
-      background: radial-gradient(circle at 50% 20%, rgba(255, 64, 53, 0.13) 0%, rgba(246, 243, 233, 0.035) 48%, transparent 72%);
+      inset: -96px;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 64, 53, 0.12) 0%, rgba(255, 213, 42, 0.03) 34%, transparent 66%);
       pointer-events: none;
       z-index: 0;
     }
@@ -1651,6 +1713,23 @@
       display: flex;
       flex-direction: column;
       gap: var(--sp-6);
+      overflow: hidden;
+    }
+
+    .auth-matte-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-yellow) 0%, var(--color-red) 100%);
+    }
+
+    .auth-brand-logo {
+      height: 36px;
+      width: auto;
+      display: block;
     }
 
     @media (min-width: 480px) {
@@ -1744,6 +1823,73 @@
       display: flex; align-items: center; justify-content: center;
     }
 
+    /* Official Brand Signature Card (Pattern + Lockup — Identity Pages 3 & 4) */
+    .brand-signature-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 720px;
+      margin-bottom: var(--sp-8);
+      border-radius: var(--radius-stage);
+      overflow: hidden;
+      border: 1px solid var(--edge-subtle);
+      box-shadow: var(--shadow-soft);
+      background-color: var(--color-black);
+    }
+
+    @media (min-width: 600px) {
+      .brand-signature-strip {
+        grid-template-columns: 1fr 220px;
+      }
+    }
+
+    .brand-signature-info {
+      padding: var(--sp-6) var(--sp-8);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: var(--sp-2);
+      background-color: var(--color-black);
+      text-align: right;
+    }
+
+    .brand-signature-domain {
+      font-family: var(--font-en);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-silver);
+      text-align: left;
+    }
+
+    .brand-signature-motto {
+      font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--color-silver);
+    }
+
+    .brand-signature-visual {
+      position: relative;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-red);
+      background-image: url("./assets/pattern-negative.svg");
+      background-size: 168px 168px;
+      background-repeat: repeat;
+      padding: var(--sp-4);
+    }
+
+    .brand-signature-visual img {
+      height: 40px;
+      width: auto;
+      background-color: var(--color-warm-white);
+      padding: 0;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
     .data-table-wrap {
       overflow-x: auto;
       border-radius: var(--radius-surface);
@@ -1802,20 +1948,64 @@
       box-shadow: var(--shadow-ambient);
     }
 
-    /* Compact Minimal Footer: Brand Wordmark & Social Links Only */
+    /* Compact Minimal Footer: Brand Lockup & Social Links with Filmstrip Motif */
     .site-footer {
+      position: relative;
       margin-top: auto;
       padding-block: var(--sp-6);
       border-top: 1px solid var(--edge-subtle);
-      background-color: var(--bg-surface-1);
-      color: var(--text-muted);
+      background-color: var(--color-black);
+      color: var(--color-silver);
       font-size: var(--text-caption);
+      overflow: hidden;
+    }
+
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 10px;
+      opacity: 0.22;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='10' viewBox='0 0 36 10'%3E%3Crect x='10' y='3' width='16' height='7' rx='2.5' fill='%23B9B9B9'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: top center;
     }
 
     @media (min-width: 768px) {
       .site-footer {
         padding-block: var(--sp-8);
       }
+    }
+
+    .footer-brand-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-2);
+    }
+
+    .footer-brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .footer-brand-logo {
+      height: 26px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .footer-motto {
+      font-size: var(--text-label);
+      color: var(--color-silver);
+      opacity: 0.88;
+      line-height: 1.5;
     }
 
     .footer-layout {
@@ -1888,8 +2078,8 @@
       gap: 4px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(213, 250, 56, 0.07);
-      border: 1px solid rgba(213, 250, 56, 0.28);
+      background: rgba(255, 213, 42, 0.07);
+      border: 1px solid rgba(255, 213, 42, 0.28);
       font-size: var(--text-caption);
     }
 
@@ -1926,8 +2116,8 @@
     }
 
     .coupon-status-ok {
-      background: rgba(213, 250, 56, 0.08);
-      border: 1px solid rgba(213, 250, 56, 0.32);
+      background: rgba(255, 213, 42, 0.08);
+      border: 1px solid rgba(255, 213, 42, 0.32);
       color: var(--text-primary);
     }
 
@@ -1963,8 +2153,8 @@
       gap: 4px;
       padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(213, 250, 56, 0.16);
-      border: 1px solid rgba(213, 250, 56, 0.45);
+      background: rgba(255, 213, 42, 0.16);
+      border: 1px solid rgba(255, 213, 42, 0.45);
       color: var(--color-acid);
       font-size: 0.76rem;
       font-weight: 700;
@@ -2055,8 +2245,8 @@
       margin-top: var(--sp-4);
       padding: var(--sp-4);
       border-radius: 12px;
-      background: rgba(213, 250, 56, 0.05);
-      border: 1px solid rgba(213, 250, 56, 0.22);
+      background: rgba(255, 213, 42, 0.05);
+      border: 1px solid rgba(255, 213, 42, 0.22);
       font-size: 0.86rem;
       line-height: 1.7;
       color: var(--text-primary);
@@ -2169,8 +2359,8 @@
       gap: var(--sp-4);
       padding: var(--sp-4) var(--sp-6);
       border-radius: var(--radius-surface);
-      background: rgba(213, 250, 56, 0.09);
-      border: 1px solid rgba(213, 250, 56, 0.42);
+      background: rgba(255, 213, 42, 0.09);
+      border: 1px solid rgba(255, 213, 42, 0.42);
       margin-bottom: var(--sp-6);
       font-size: var(--text-caption);
       line-height: 1.7;
@@ -2201,8 +2391,8 @@
     }
 
     .profile-card.is-highlighted {
-      border-color: rgba(213, 250, 56, 0.55);
-      box-shadow: 0 0 0 1px rgba(213, 250, 56, 0.18), var(--shadow-soft);
+      border-color: rgba(255, 213, 42, 0.55);
+      box-shadow: 0 0 0 1px rgba(255, 213, 42, 0.18), var(--shadow-soft);
     }
 
     .profile-card-head {
@@ -2258,8 +2448,8 @@
     }
 
     .res-status-confirmed {
-      background: rgba(213, 250, 56, 0.13);
-      border: 1px solid rgba(213, 250, 56, 0.4);
+      background: rgba(255, 213, 42, 0.13);
+      border: 1px solid rgba(255, 213, 42, 0.4);
       color: var(--color-acid);
     }
 
@@ -2280,8 +2470,8 @@
     }
 
     .badge-incomplete {
-      background: rgba(213, 250, 56, 0.12);
-      border-color: rgba(213, 250, 56, 0.38);
+      background: rgba(255, 213, 42, 0.12);
+      border-color: rgba(255, 213, 42, 0.38);
       color: var(--color-acid);
     }
 
@@ -2367,8 +2557,8 @@
     }
 
     .layout-stat-pill.is-accent {
-      background: rgba(213, 250, 56, 0.09);
-      border-color: rgba(213, 250, 56, 0.32);
+      background: rgba(255, 213, 42, 0.09);
+      border-color: rgba(255, 213, 42, 0.32);
       color: var(--color-acid);
       font-weight: 700;
     }
@@ -2462,7 +2652,7 @@
     .layout-tool-btn:hover { color: var(--text-primary); border-color: var(--edge-medium); }
     .layout-tool-btn[aria-pressed="true"] {
       border-color: var(--color-acid);
-      background: rgba(213, 250, 56, 0.14);
+      background: rgba(255, 213, 42, 0.14);
       color: var(--text-primary);
       font-weight: 700;
     }
@@ -2530,8 +2720,8 @@
 
     .layout-aisle-toggle.is-active {
       width: 24px;
-      background: rgba(213, 250, 56, 0.14);
-      border: 1px solid rgba(213, 250, 56, 0.55);
+      background: rgba(255, 213, 42, 0.14);
+      border: 1px solid rgba(255, 213, 42, 0.55);
       color: var(--color-acid);
       font-weight: 700;
     }
@@ -2557,7 +2747,7 @@
       width: 2px;
       height: 60%;
       border-radius: 2px;
-      background: rgba(213, 250, 56, 0.22);
+      background: rgba(255, 213, 42, 0.22);
     }
 
     .layout-aisle-mini {
@@ -2594,7 +2784,7 @@
 
     .layout-cell.is-available {
       background: var(--bg-surface-2);
-      border-color: rgba(213, 250, 56, 0.35);
+      border-color: rgba(255, 213, 42, 0.35);
       color: var(--text-primary);
     }
 
@@ -2792,8 +2982,8 @@
     }
 
     .role-badge-staff {
-      background: rgba(213, 250, 56, 0.13);
-      border-color: rgba(213, 250, 56, 0.42);
+      background: rgba(255, 213, 42, 0.13);
+      border-color: rgba(255, 213, 42, 0.42);
       color: var(--color-acid);
     }
 
@@ -2827,8 +3017,8 @@
     }
 
     .perm-check-card.is-checked {
-      border-color: rgba(213, 250, 56, 0.5);
-      background: rgba(213, 250, 56, 0.07);
+      border-color: rgba(255, 213, 42, 0.5);
+      background: rgba(255, 213, 42, 0.07);
     }
 
     .perm-check-card.is-disabled {
@@ -2885,8 +3075,8 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--color-acid);
-      background: rgba(213, 250, 56, 0.1);
-      border: 1px solid rgba(213, 250, 56, 0.3);
+      background: rgba(255, 213, 42, 0.1);
+      border: 1px solid rgba(255, 213, 42, 0.3);
       margin-top: 4px;
     }
 
@@ -3005,8 +3195,8 @@
     }
 
     .admin-workspace-shell .admin-tab-btn[aria-selected="true"] {
-      background: rgba(213, 250, 56, 0.14);
-      border-color: rgba(213, 250, 56, 0.45);
+      background: rgba(255, 213, 42, 0.14);
+      border-color: rgba(255, 213, 42, 0.45);
       color: var(--color-acid);
     }
 
@@ -3976,11 +4166,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="#/" class="brand-link" aria-label="نگاتیو — صفحه اصلی">
-          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="28" height="28" rx="6" stroke="#F6F3E9" stroke-width="1.8" />
-            <rect x="5" y="5" width="10" height="22" rx="3" fill="#FF4035" />
-            <rect x="19" y="9" width="5" height="14" rx="2" fill="#F6F3E9" />
-          </svg>
+          <img src="./assets/logo-negative-light.svg" class="brand-logo" alt="نگاتیو" width="145" height="55" />
         </a>
 
         <nav class="nav-desktop" aria-label="ناوبری اصلی">
@@ -4016,11 +4202,15 @@
     <!-- E. Compact Social Media & Footer -->
     <footer class="site-footer">
       <div class="container footer-layout">
-        <div>
-          <div class="brand-wordmark">
-            <span class="brand-fa" id="footer-brand-fa">نگاتیو</span>
-            <span class="brand-en ltr" id="footer-brand-en">NEGATIVE</span>
+        <div class="footer-brand-stack">
+          <div class="footer-brand-row">
+            <img src="./assets/logo-negative-light.svg" class="footer-brand-logo" alt="" width="145" height="55" aria-hidden="true" />
+            <div class="brand-wordmark">
+              <span class="brand-fa" id="footer-brand-fa">نگاتیو</span>
+              <span class="brand-en ltr" id="footer-brand-en">NEGATIVE</span>
+            </div>
           </div>
+          <p class="footer-motto">گفت‌وگو درباره‌ی آنچه نـ می‌بینیم · <span class="ltr">Negative.ir</span></p>
           <p class="footer-note" id="footer-note-text" style="display:none;"></p>
         </div>
         <ul class="footer-social-list" id="footer-social-list" aria-label="شبکه‌های اجتماعی"></ul>
@@ -5769,6 +5959,12 @@
                   ${phase === "all" ? `<h2 class="section-heading" style="margin-bottom: var(--sp-6);">${escapeHtml(sc.programsPage.upcomingHeading)}</h2>` : ""}
                   ${upcoming.length ? `<div class="programs-uniform-grid">${upcoming.map(renderProgramUnit).join("")}</div>` : `
                     <div class="empty-state">
+                      <svg class="empty-state-icon" viewBox="0 0 50 50" fill="currentColor" aria-hidden="true">
+                        <circle cx="20" cy="10" r="10"/>
+                        <circle cx="40" cy="10" r="10"/>
+                        <path d="M10 20 H50 V42 A8 8 0 0 1 42 50 H10 Z"/>
+                        <polygon points="0,20 10,35 0,50"/>
+                      </svg>
                       <h3 class="empty-state-title">${escapeHtml(sc.programsPage.emptyUpcomingTitle)}</h3>
                       <p class="empty-state-desc">${escapeHtml(sc.programsPage.emptyUpcomingDesc)}</p>
                       <button type="button" class="btn btn-primary btn-sm" id="reset-filters-btn" style="margin-top: var(--sp-2);">بازنشانی فیلترها</button>
@@ -5782,6 +5978,10 @@
                   ${phase === "all" ? `<h2 class="section-heading" style="margin-bottom: var(--sp-6); color: var(--text-secondary);">${escapeHtml(sc.programsPage.pastHeading)}</h2>` : ""}
                   ${past.length ? `<div class="programs-uniform-grid">${past.map(renderProgramUnit).join("")}</div>` : `
                     <div class="empty-state">
+                      <svg class="empty-state-icon" viewBox="0 0 40 50" fill="currentColor" aria-hidden="true">
+                        <polygon points="0,10 20,0 20,5 40,0 40,10 0,20"/>
+                        <path d="M0 20 H32 A8 8 0 0 1 40 28 V50 H0 Z"/>
+                      </svg>
                       <h3 class="empty-state-title">${escapeHtml(sc.programsPage.emptyPastTitle)}</h3>
                       <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-past-btn" style="margin-top: var(--sp-2);">نمایش همه رویدادها</button>
                     </div>
@@ -5841,7 +6041,13 @@
           <section class="detail-group-discussion" aria-labelledby="discussion-heading">
             <div class="container discussion-two-col">
               <div>
-                <div class="discussion-kicker">${escapeHtml(sc.programDetail.discussionKicker)}</div>
+                <div class="discussion-kicker">
+                  <svg class="discussion-kicker-icon" viewBox="0 0 40 50" fill="currentColor" aria-hidden="true">
+                    <polygon points="0,10 20,0 20,5 40,0 40,10 0,20"/>
+                    <path d="M0 20 H32 A8 8 0 0 1 40 28 V50 H0 Z"/>
+                  </svg>
+                  <span>${escapeHtml(sc.programDetail.discussionKicker)}</span>
+                </div>
                 <h2 id="discussion-heading" class="sr-only">محور گفتگو و مهمانان</h2>
                 <blockquote class="discussion-quote">«${escapeHtml(prog.discussion.theme || "")}»</blockquote>
               </div>
@@ -6067,7 +6273,7 @@
           ` : ""}
 
           ${state.user && !state.user.profileCompleted ? `
-            <div class="coupon-status-msg coupon-status-info" role="status" style="border-color: rgba(213, 250, 56, 0.4);">
+            <div class="coupon-status-msg coupon-status-info" role="status" style="border-color: rgba(255, 213, 42, 0.4);">
               <span>برای خرید بلیط، ابتدا نام و نام خانوادگی خود را در پروفایل تکمیل کنید.</span>
             </div>
           ` : ""}
@@ -6093,7 +6299,16 @@
           <section class="page-section">
             <div class="container">
               <h1 style="font-size: var(--text-h1); font-weight: 900; margin-bottom: var(--sp-3);">${escapeHtml(sc.socialPage.heading)}</h1>
-              ${sc.socialPage.description ? `<p style="color: var(--text-secondary); max-width: 56ch; margin-bottom: var(--sp-8);">${escapeHtml(sc.socialPage.description)}</p>` : ""}
+              ${sc.socialPage.description ? `<p style="color: var(--text-secondary); max-width: 56ch; margin-bottom: var(--sp-6);">${escapeHtml(sc.socialPage.description)}</p>` : ""}
+              <div class="brand-signature-strip" aria-hidden="true">
+                <div class="brand-signature-info">
+                  <div class="brand-signature-domain ltr">Negative.ir</div>
+                  <div class="brand-signature-motto">گفت‌وگو درباره‌ی<br/>آنچه نـ می‌بینیم</div>
+                </div>
+                <div class="brand-signature-visual">
+                  <img src="./assets/logo-negative-dark.svg" alt="" width="145" height="55" />
+                </div>
+              </div>
               ${validSocials.length ? `
                 <ul class="social-list">
                   ${validSocials.map(item => `
@@ -6140,17 +6355,13 @@
                 <div class="auth-ambient-halo" aria-hidden="true"></div>
                 <div class="auth-matte-box">
                   <div class="auth-header-block">
-                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                      <rect x="2" y="2" width="28" height="28" rx="6" stroke="#F6F3E9" stroke-width="1.8" />
-                      <rect x="5" y="5" width="10" height="22" rx="3" fill="#FF4035" />
-                      <rect x="19" y="9" width="5" height="14" rx="2" fill="#F6F3E9" />
-                    </svg>
+                    <img src="./assets/logo-negative-light.svg" class="auth-brand-logo" alt="نگاتیو" width="145" height="55" />
                     <h1 style="font-size: var(--text-h2); font-weight: 900;">${headingText}</h1>
                   </div>
                   ${mode === "auth" ? `<p class="auth-helper-note">${escapeHtml(sc.authPage.helperNote)}</p>` : ""}
                   ${mode === "recover" ? `<p class="auth-helper-note">${escapeHtml(sc.authPage.recoverNote)}</p>` : ""}
                   ${mode === "recover_confirm" ? `<p class="auth-helper-note">${escapeHtml(sc.authPage.recoverConfirmNote)}</p>` : ""}
-                  ${pending ? `<div class="feedback-box feedback-info" role="status" style="border-color: rgba(213, 250, 56, 0.45);">صندلی‌های <span class="ltr" style="font-weight:700;">${escapeHtml(pending.seatCodes.join(", "))}</span>${pending.couponCode ? ` و کد <strong class="ltr">${escapeHtml(pending.couponCode)}</strong>` : ""} حفظ شده‌اند.</div>` : ""}
+                  ${pending ? `<div class="feedback-box feedback-info" role="status" style="border-color: rgba(255, 213, 42, 0.45);">صندلی‌های <span class="ltr" style="font-weight:700;">${escapeHtml(pending.seatCodes.join(", "))}</span>${pending.couponCode ? ` و کد <strong class="ltr">${escapeHtml(pending.couponCode)}</strong>` : ""} حفظ شده‌اند.</div>` : ""}
                   ${state.authFeedback ? `<div class="feedback-box ${state.authFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="alert">${escapeHtml(state.authFeedback.message)}</div>` : ""}
                   <form id="auth-form" class="form-stack" novalidate>
                     <div class="field-group">

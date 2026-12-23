@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 110" fill="none" role="img" aria-label="لوگوی نگاتیو">
+  <defs>
+    <mask id="neg-mask-dark">
+      <rect width="290" height="110" fill="#fff"/>
+      <!-- 14 Top sprocket holes (exact 29x11 grid, r=0.3u) -->
+      <rect x="10"  y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="30"  y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="50"  y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="70"  y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="90"  y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="110" y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="130" y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="150" y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="170" y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="190" y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="210" y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="230" y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="250" y="10" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="270" y="10" width="10" height="10" rx="3" fill="#000"/>
+      <!-- 14 Bottom sprocket holes -->
+      <rect x="10"  y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="30"  y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="50"  y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="70"  y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="90"  y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="110" y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="130" y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="150" y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="170" y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="190" y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="210" y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="230" y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="250" y="90" width="10" height="10" rx="3" fill="#000"/>
+      <rect x="270" y="90" width="10" height="10" rx="3" fill="#000"/>
+      <!-- و (x=1..5, y=3..8, r=0.8u) -->
+      <path d="M10 38 A8 8 0 0 1 18 30 H50 V60 H10 Z" fill="#000"/>
+      <polygon points="10,70 50,60 50,70 10,80" fill="#000"/>
+      <!-- ی (x=6..10, y=3..8) -->
+      <rect x="60" y="30" width="40" height="30" fill="#000"/>
+      <circle cx="70" cy="70" r="10" fill="#000"/>
+      <circle cx="90" cy="70" r="10" fill="#000"/>
+      <!-- ت (x=11..15, y=3..8, r=0.8u) -->
+      <circle cx="120" cy="40" r="10" fill="#000"/>
+      <circle cx="140" cy="40" r="10" fill="#000"/>
+      <path d="M110 50 H150 V72 A8 8 0 0 1 142 80 H110 Z" fill="#000"/>
+      <!-- ا (x=16..18, y=3..8, r=0.8u) -->
+      <path d="M160 38 A8 8 0 0 1 168 30 H180 V80 H160 Z" fill="#000"/>
+      <!-- گ (x=19..23, y=3..8, r=0.8u) -->
+      <polygon points="190,40 210,30 210,35 230,30 230,40 190,50" fill="#000"/>
+      <path d="M190 50 H222 A8 8 0 0 1 230 58 V80 H190 Z" fill="#000"/>
+      <!-- ن (x=24..28, y=3..8, r=0.8u) -->
+      <circle cx="270" cy="40" r="10" fill="#000"/>
+      <path d="M240 50 H280 V72 A8 8 0 0 1 272 80 H240 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="290" height="110" fill="#171717" mask="url(#neg-mask-dark)"/>
+</svg>

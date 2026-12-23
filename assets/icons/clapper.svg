@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50" fill="#FFD52A">
+  <polygon points="0,10 20,0 20,5 40,0 40,10 0,20"/>
+  <path d="M0 20 H32 A8 8 0 0 1 40 28 V50 H0 Z"/>
+</svg>
