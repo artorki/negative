@@ -2110,7 +2110,7 @@
     .site-footer {
       position: relative;
       margin-top: auto;
-      padding-block: var(--sp-6);
+      padding: calc(28px + var(--sp-5)) 0 var(--sp-6);
       border-top: 1px solid var(--edge-subtle);
       background-color: var(--color-black);
       color: var(--color-silver);
@@ -2124,17 +2124,18 @@
       top: 0;
       right: 0;
       left: 0;
-      height: 10px;
-      opacity: 0.22;
+      height: 28px;
+      background-color: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid rgba(246, 243, 233, 0.06);
       pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='10' viewBox='0 0 36 10'%3E%3Crect x='10' y='3' width='16' height='7' rx='2.5' fill='%23B9B9B9'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect x='9' y='9' width='10' height='10' rx='3' fill='%23B9B9B9' fill-opacity='0.18'/%3E%3C/svg%3E");
       background-repeat: repeat-x;
-      background-position: top center;
+      background-position: center;
     }
 
     @media (min-width: 768px) {
       .site-footer {
-        padding-block: var(--sp-8);
+        padding: calc(28px + var(--sp-6)) 0 var(--sp-8);
       }
     }
 
