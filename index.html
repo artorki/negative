@@ -2573,7 +2573,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: var(--sp-3);
-      align-items: end;
+      align-items: start;
     }
 
     .layout-presets-bar {
@@ -2811,6 +2811,189 @@
     .layout-cell-mark {
       font-size: 0.55rem;
       line-height: 1;
+    }
+
+    .layout-lock-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.3;
+    }
+
+    .layout-lock-toggle input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--color-acid);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .layout-lock-toggle.is-locked {
+      color: var(--color-acid);
+      font-weight: 700;
+    }
+
+    .layout-combos-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: var(--radius-control);
+      background: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+    }
+
+    .layout-combos-bar .layout-chip-btn {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 0.76rem;
+    }
+
+    .layout-combos-bar .layout-chip-btn .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .layout-rows-panel {
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-control);
+      background: var(--bg-surface-1);
+      overflow: hidden;
+    }
+
+    .layout-rows-panel > summary {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    .layout-rows-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .layout-rows-panel > summary:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .layout-rows-summary-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .layout-rows-panel-body {
+      padding: 12px;
+      border-top: 1px solid var(--edge-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .layout-rows-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .layout-rows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+    }
+
+    .layout-row-count-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--edge-subtle);
+    }
+
+    .layout-row-count-card label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .layout-row-count-card .row-letter {
+      font-family: var(--font-en);
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .layout-row-count-card .row-reserved-dot {
+      color: #FF8A83;
+      font-size: 0.65rem;
+    }
+
+    .layout-row-count-input {
+      width: 54px;
+      min-height: 30px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--edge-medium);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .layout-row-count-input:focus {
+      outline: 2px solid var(--color-acid);
+      outline-offset: 1px;
+      border-color: var(--color-acid);
+    }
+
+    .layout-stat-pill.is-mismatch {
+      background: rgba(255, 64, 53, 0.14);
+      border-color: rgba(255, 64, 53, 0.45);
+      color: #FFB2AD;
+      font-weight: 700;
+    }
+
+    .layout-notice-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-control);
+      background: rgba(255, 213, 42, 0.08);
+      border: 1px solid rgba(255, 213, 42, 0.35);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 639px) {
+      .layout-rows-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     /* ==========================================================================
@@ -4204,13 +4387,12 @@
       <div class="container footer-layout">
         <div class="footer-brand-stack">
           <div class="footer-brand-row">
-            <img src="./assets/logo-negative-light.svg" class="footer-brand-logo" alt="" width="145" height="55" aria-hidden="true" />
             <div class="brand-wordmark">
               <span class="brand-fa" id="footer-brand-fa">نگاتیو</span>
               <span class="brand-en ltr" id="footer-brand-en">NEGATIVE</span>
             </div>
           </div>
-          <p class="footer-motto">گفت‌وگو درباره‌ی آنچه نـ می‌بینیم · <span class="ltr">Negative.ir</span></p>
+          <p class="footer-motto">گفت‌وگو درباره‌ی آنچه نـ می‌بینیم</p>
           <p class="footer-note" id="footer-note-text" style="display:none;"></p>
         </div>
         <ul class="footer-social-list" id="footer-social-list" aria-label="شبکه‌های اجتماعی"></ul>
@@ -4561,6 +4743,7 @@
       adminProgramDraft: null,
       adminProgramError: null,
       adminLayoutTool: "available",
+      adminLayoutMeta: {},
       adminLayoutModal: null,
       adminDeleteModal: null,
       adminDiscountFilter: { status: "all", method: "all" },
@@ -5404,56 +5587,460 @@
       chrome: ["nav", "footer", "seo"]
     };
 
-    function buildAutoLayoutForSeatCount(targetCount, baseLayout = null, reservedCodes = []) {
-      let count = Math.max(1, Math.min(MAX_HALL_CELLS, Math.round(Number(normalizeDigits(targetCount)) || 40)));
-      // Keep enough cells to accommodate any reserved seats
-      let minCols = 1, minRows = 1;
-      (reservedCodes || []).forEach(code => {
-        const m = String(code).toUpperCase().match(/^([A-Z]+)(\d+)$/);
+    function getLayoutMeta(scope, layout, reservedCodes = []) {
+      if (!state.adminLayoutMeta) state.adminLayoutMeta = {};
+      if (!state.adminLayoutMeta[scope]) {
+        const stats = computeLayoutStats(layout, reservedCodes);
+        state.adminLayoutMeta[scope] = {
+          targetSeatCount: Math.max(1, stats.totalSeats),
+          lockTotal: false,
+          rowsPanelOpen: false
+        };
+      }
+      return state.adminLayoutMeta[scope];
+    }
+
+    function resetLayoutMeta(scope, layout, reservedCodes = [], lockTotal = false) {
+      if (!state.adminLayoutMeta) state.adminLayoutMeta = {};
+      const stats = computeLayoutStats(layout, reservedCodes);
+      state.adminLayoutMeta[scope] = {
+        targetSeatCount: Math.max(1, stats.totalSeats),
+        lockTotal: Boolean(lockTotal),
+        rowsPanelOpen: false
+      };
+      return state.adminLayoutMeta[scope];
+    }
+
+    function getReservedBounds(reservedCodes = []) {
+      const reservedSet = new Set();
+      const reservedByRow = {};
+      let minRows = 1;
+      let minCols = 1;
+      (reservedCodes || []).forEach(raw => {
+        const code = String(raw || "").toUpperCase();
+        if (!code) return;
+        reservedSet.add(code);
+        const m = code.match(/^([A-Z]+)(\d+)$/);
         if (m) {
-          const rIdx = ROW_ALPHABET.indexOf(m[1]);
+          const rLabel = m[1];
+          const colNum = Number(m[2]) || 1;
+          const rIdx = ROW_ALPHABET.indexOf(rLabel);
           if (rIdx >= 0) minRows = Math.max(minRows, rIdx + 1);
-          minCols = Math.max(minCols, Number(m[2]) || 1);
+          minCols = Math.max(minCols, colNum);
+          if (!reservedByRow[rLabel]) reservedByRow[rLabel] = [];
+          reservedByRow[rLabel].push(colNum);
         }
       });
-      count = Math.max(count, reservedCodes.length || 0);
-      let cols = count <= 12 ? Math.min(6, count)
-        : count <= 24 ? 6
-        : count <= 48 ? 8
-        : count <= 80 ? 10
-        : count <= 130 ? 12
-        : 14;
-      cols = Math.max(minCols, Math.min(MAX_HALL_COLS, cols));
-      let rowCount = Math.max(minRows, Math.ceil(count / cols));
-      if (rowCount > MAX_HALL_ROWS) {
-        rowCount = MAX_HALL_ROWS;
-        cols = Math.max(minCols, Math.min(MAX_HALL_COLS, Math.ceil(count / rowCount)));
+      return { minRows, minCols, reservedSet, reservedByRow };
+    }
+
+    function getRowSeatCounts(layout) {
+      const emptySet = new Set((layout?.empty || []).map(c => String(c).toUpperCase()));
+      const cols = Math.max(1, Number(layout?.cols) || 1);
+      return (layout?.rows || []).map(r => {
+        let cnt = 0;
+        for (let c = 1; c <= cols; c++) {
+          if (!emptySet.has((r + c).toUpperCase())) cnt++;
+        }
+        return cnt;
+      });
+    }
+
+    function formatLayoutShapeLabel(layout) {
+      const counts = getRowSeatCounts(layout);
+      if (!counts.length) return `${layout.rows.length}×${layout.cols}`;
+      const allEqual = counts.every(n => n === counts[0]);
+      if (allEqual) return `${counts.length}×${counts[0]}`;
+      if (counts.length <= 5) return counts.join("+");
+      return `${counts.length}×${layout.cols}`;
+    }
+
+    function computeBalancedDimsForSeatCount(targetCount, reservedCodes = []) {
+      const bounds = getReservedBounds(reservedCodes);
+      const count = Math.max(bounds.reservedSet.size || 1, Math.min(MAX_HALL_CELLS, Math.round(Number(normalizeDigits(targetCount)) || 40)));
+      let best = null;
+      let bestScore = Infinity;
+      const requireMulti = count >= 4;
+      for (let r = bounds.minRows; r <= MAX_HALL_ROWS; r++) {
+        const c = Math.max(bounds.minCols, Math.ceil(count / r));
+        if (c > MAX_HALL_COLS || r * c > MAX_HALL_CELLS || r * c < count) continue;
+        const empty = r * c - count;
+        const diff = Math.abs(c - r);
+        const wideBias = c >= r ? 0 : 0.25;
+        const stripPenalty = (requireMulti && (r === 1 || c === 1)) ? 1000 : 0;
+        const ratio = Math.max(r / c, c / r);
+        const ratioPenalty = ratio > 3 ? (ratio - 3) * 10 : 0;
+        const score = stripPenalty + empty * 25 + diff * 1.5 + ratioPenalty + wideBias;
+        if (score < bestScore) {
+          bestScore = score;
+          best = { rows: r, cols: c };
+        }
       }
+      if (!best) {
+        const r = Math.max(bounds.minRows, Math.min(MAX_HALL_ROWS, Math.ceil(Math.sqrt(count))));
+        const c = Math.max(bounds.minCols, Math.min(MAX_HALL_COLS, Math.ceil(count / r)));
+        return { rows: r, cols: c, count };
+      }
+      return { rows: best.rows, cols: best.cols, count };
+    }
+
+    function resolveAislesForResize(baseLayout, nextCols, preserveAisles = true) {
+      const prevAisles = Array.isArray(baseLayout?.aisles) ? baseLayout.aisles.map(Number).filter(n => Number.isFinite(n)) : [];
+      if (!preserveAisles) return nextCols >= 6 ? [Math.floor(nextCols / 2)] : [];
+      if (prevAisles.length === 0) return [];
+      const prevCols = Number(baseLayout?.cols) || 0;
+      if (prevAisles.length === 1 && prevCols > 0 && prevAisles[0] === Math.floor(prevCols / 2)) {
+        return nextCols >= 6 ? [Math.floor(nextCols / 2)] : [];
+      }
+      return prevAisles.filter(a => a >= 1 && a < nextCols).sort((a, b) => a - b);
+    }
+
+    function buildGridWithExactCount(rowCount, cols, targetCount, baseLayout = null, reservedCodes = [], options = {}) {
+      const bounds = getReservedBounds(reservedCodes);
+      const rCount = Math.round(Number(normalizeDigits(rowCount)) || 1);
+      const cCount = Math.round(Number(normalizeDigits(cols)) || 1);
+      const count = Math.round(Number(normalizeDigits(targetCount)) || 1);
+
+      if (rCount < 1 || rCount > MAX_HALL_ROWS) {
+        return { ok: false, error: `تعداد ردیف‌ها باید بین ۱ تا ${toPersianDigits(MAX_HALL_ROWS)} باشد.` };
+      }
+      if (cCount < 1 || cCount > MAX_HALL_COLS) {
+        return { ok: false, error: `تعداد ستون‌ها باید بین ۱ تا ${toPersianDigits(MAX_HALL_COLS)} باشد.` };
+      }
+      if (rCount * cCount > MAX_HALL_CELLS) {
+        return { ok: false, error: `حداکثر ظرفیت شبکه سالن ${toPersianDigits(MAX_HALL_CELLS)} جایگاه است (انتخاب شما: ${toPersianDigits(rCount * cCount)}).` };
+      }
+      if (rCount * cCount < count) {
+        return { ok: false, error: `ابعاد ${toPersianDigits(rCount)}×${toPersianDigits(cCount)} تنها برای ${toPersianDigits(rCount * cCount)} صندلی جا دارد و برای ${toPersianDigits(count)} صندلی کافی نیست.` };
+      }
+
       const rows = [];
-      for (let i = 0; i < rowCount; i++) rows.push(ROW_ALPHABET[i]);
-      const reservedSet = new Set((reservedCodes || []).map(c => String(c).toUpperCase()));
+      for (let i = 0; i < rCount; i++) rows.push(ROW_ALPHABET[i]);
+      const valid = new Set();
+      rows.forEach(r => { for (let c = 1; c <= cCount; c++) valid.add(r + c); });
+      const missingReserved = (reservedCodes || []).filter(code => !valid.has(String(code).toUpperCase()));
+      if (missingReserved.length > 0) {
+        return { ok: false, error: `نمی‌توان ابعاد را طوری تغییر داد که صندلی‌های رزروشده (${missingReserved.join("، ")}) حذف شوند.` };
+      }
+
       const empty = [];
-      const toRemove = Math.max(0, rows.length * cols - count);
-      // Remove trailing cells from the bottom-right while never removing reserved seats
+      const toRemove = Math.max(0, rCount * cCount - count);
       let removed = 0;
       for (let r = rows.length - 1; r >= 0 && removed < toRemove; r--) {
-        for (let c = cols; c >= 1 && removed < toRemove; c--) {
+        for (let c = cCount; c >= 1 && removed < toRemove; c--) {
           const code = rows[r] + c;
-          if (!reservedSet.has(code)) {
+          if (!bounds.reservedSet.has(code)) {
             empty.push(code);
             removed++;
           }
         }
       }
-      const aisles = cols >= 6 ? [Math.floor(cols / 2)] : [];
+      const emptySet = new Set(empty);
+      const prevUnavail = Array.isArray(baseLayout?.unavailable) ? baseLayout.unavailable : [];
+      const unavailable = prevUnavail
+        .map(c => String(c).toUpperCase())
+        .filter(c => valid.has(c) && !emptySet.has(c) && !bounds.reservedSet.has(c));
+
+      return {
+        ok: true,
+        layout: {
+          rows,
+          cols: cCount,
+          aisles: resolveAislesForResize(baseLayout, cCount, options.preserveAisles !== false),
+          empty,
+          unavailable,
+          screenLabel: (baseLayout && baseLayout.screenLabel) || DEFAULT_SCREEN_LABEL
+        }
+      };
+    }
+
+    function buildAutoLayoutForSeatCount(targetCount, baseLayout = null, reservedCodes = []) {
+      const bounds = getReservedBounds(reservedCodes);
+      const raw = Math.round(Number(normalizeDigits(targetCount)) || 40);
+      const count = Math.max(bounds.reservedSet.size || 1, Math.min(MAX_HALL_CELLS, raw));
+      const dims = computeBalancedDimsForSeatCount(count, reservedCodes);
+      const res = buildGridWithExactCount(dims.rows, dims.cols, count, baseLayout, reservedCodes, { preserveAisles: true });
+      if (res.ok) return res.layout;
+      // Fallback to safe bounding box
+      const rows = [];
+      for (let i = 0; i < dims.rows; i++) rows.push(ROW_ALPHABET[i]);
       return {
         rows,
-        cols,
-        aisles,
-        empty,
+        cols: dims.cols,
+        aisles: dims.cols >= 6 ? [Math.floor(dims.cols / 2)] : [],
+        empty: [],
         unavailable: [],
         screenLabel: (baseLayout && baseLayout.screenLabel) || DEFAULT_SCREEN_LABEL
       };
+    }
+
+    function relayoutKeepingSeatCount(targetCount, baseLayout, fixedDim, fixedValue, reservedCodes = []) {
+      const bounds = getReservedBounds(reservedCodes);
+      const count = Math.max(bounds.reservedSet.size || 1, Math.min(MAX_HALL_CELLS, Math.round(Number(normalizeDigits(targetCount)) || 1)));
+      const fixed = Math.round(Number(normalizeDigits(fixedValue)) || 0);
+      if (fixedDim === "rows") {
+        if (fixed < 1 || fixed > MAX_HALL_ROWS) {
+          return { ok: false, error: `تعداد ردیف‌ها باید بین ۱ تا ${toPersianDigits(MAX_HALL_ROWS)} باشد.` };
+        }
+        if (fixed < bounds.minRows) {
+          return { ok: false, error: `به‌دلیل وجود صندلی رزروشده، تعداد ردیف‌ها نمی‌تواند کمتر از ${toPersianDigits(bounds.minRows)} باشد.` };
+        }
+        const cols = Math.max(bounds.minCols, Math.ceil(count / fixed));
+        if (cols > MAX_HALL_COLS) {
+          return { ok: false, error: `برای ${toPersianDigits(count)} صندلی در ${toPersianDigits(fixed)} ردیف به ${toPersianDigits(cols)} ستون نیاز است (حداکثر ${toPersianDigits(MAX_HALL_COLS)} ستون).` };
+        }
+        return buildGridWithExactCount(fixed, cols, count, baseLayout, reservedCodes, { preserveAisles: true });
+      }
+      if (fixed < 1 || fixed > MAX_HALL_COLS) {
+        return { ok: false, error: `تعداد ستون‌ها باید بین ۱ تا ${toPersianDigits(MAX_HALL_COLS)} باشد.` };
+      }
+      if (fixed < bounds.minCols) {
+        return { ok: false, error: `به‌دلیل وجود صندلی رزروشده، تعداد ستون‌ها نمی‌تواند کمتر از ${toPersianDigits(bounds.minCols)} باشد.` };
+      }
+      const rows = Math.max(bounds.minRows, Math.ceil(count / fixed));
+      if (rows > MAX_HALL_ROWS) {
+        return { ok: false, error: `برای ${toPersianDigits(count)} صندلی در ${toPersianDigits(fixed)} ستون به ${toPersianDigits(rows)} ردیف نیاز است (حداکثر ${toPersianDigits(MAX_HALL_ROWS)} ردیف).` };
+      }
+      return buildGridWithExactCount(rows, fixed, count, baseLayout, reservedCodes, { preserveAisles: true });
+    }
+
+    function getSeatLayoutCombos(targetCount, currentLayout, reservedCodes = []) {
+      const bounds = getReservedBounds(reservedCodes);
+      const count = Math.max(1, Math.min(MAX_HALL_CELLS, Math.round(Number(normalizeDigits(targetCount)) || 1)));
+      if (count < (bounds.reservedSet.size || 0)) return [];
+
+      const byKey = new Map();
+      const addCandidate = (r, c, isExact) => {
+        if (r < bounds.minRows || r > MAX_HALL_ROWS || c < bounds.minCols || c > MAX_HALL_COLS) return;
+        if (r * c < count || r * c > MAX_HALL_CELLS) return;
+        const empty = r * c - count;
+        if (empty >= c) return; // Would leave an entire row empty
+        const key = `${r}x${c}`;
+        if (byKey.has(key)) return;
+        const counts = [];
+        let rem = count;
+        for (let i = 0; i < r; i++) {
+          const take = Math.min(c, rem);
+          counts.push(take);
+          rem -= take;
+        }
+        const label = isExact ? `${toPersianDigits(r)}×${toPersianDigits(c)}` : `${counts.map(toPersianDigits).join("+")}`;
+        const title = isExact
+          ? `${toPersianDigits(r)} ردیف ${toPersianDigits(c)} تایی (${toPersianDigits(count)} صندلی)`
+          : `${toPersianDigits(r)} ردیف × حداکثر ${toPersianDigits(c)} ستون (${counts.map(toPersianDigits).join(" + ")})`;
+        byKey.set(key, { rows: r, cols: c, isExact, empty, counts, label, title });
+      };
+
+      // 1) All exact rectangular factorizations
+      const exactList = [];
+      for (let r = bounds.minRows; r <= MAX_HALL_ROWS; r++) {
+        if (count % r !== 0) continue;
+        const c = count / r;
+        if (c < bounds.minCols || c > MAX_HALL_COLS || r * c > MAX_HALL_CELLS) continue;
+        if (count > 12 && (r === 1 || c === 1)) continue;
+        exactList.push({ r, c });
+      }
+      if (exactList.length === 0 && count >= 1 && count <= MAX_HALL_COLS && bounds.minRows <= 1) {
+        addCandidate(1, count, true);
+      } else {
+        exactList.forEach(({ r, c }) => addCandidate(r, c, true));
+      }
+
+      // 2) Useful non-rectangular (partial last row) layouts
+      const nearCandidates = [];
+      const preferredWidths = [6, 8, 10, 12];
+      const maxNonExact = exactList.length >= 4 ? 2 : (exactList.length >= 2 ? 3 : 4);
+      const seenNear = new Set();
+
+      const pushNear = (r, c, priority) => {
+        if (r < Math.max(2, bounds.minRows) || r > MAX_HALL_ROWS) return;
+        if (c < Math.max(2, bounds.minCols) || c > MAX_HALL_COLS) return;
+        if (r * c <= count || r * c > MAX_HALL_CELLS) return;
+        const empty = r * c - count;
+        if (empty >= c) return;
+        const rem = count - (r - 1) * c;
+        if (rem < 2 && count > 6) return;
+        const key = `${r}x${c}`;
+        if (byKey.has(key) || seenNear.has(key)) return;
+        seenNear.add(key);
+        nearCandidates.push({ r, c, empty, diff: Math.abs(c - r), priority });
+      };
+
+      preferredWidths.forEach(c => {
+        const r = Math.ceil(count / c);
+        pushNear(r, c, 0);
+      });
+      for (let r = Math.max(2, bounds.minRows); r <= Math.min(MAX_HALL_ROWS, count); r++) {
+        const c = Math.ceil(count / r);
+        pushNear(r, c, 1);
+      }
+      nearCandidates
+        .sort((a, b) => (a.priority - b.priority) || (a.empty - b.empty) || (a.diff - b.diff))
+        .slice(0, maxNonExact)
+        .forEach(n => addCandidate(n.r, n.c, false));
+
+      const curCounts = getRowSeatCounts(currentLayout);
+      const curRows = currentLayout.rows.length;
+      const curCols = currentLayout.cols;
+      return Array.from(byKey.values())
+        .sort((a, b) => (a.rows - b.rows) || (a.cols - b.cols))
+        .map(item => {
+          const isActive = curRows === item.rows
+            && curCols === item.cols
+            && curCounts.length === item.counts.length
+            && curCounts.every((v, i) => v === item.counts[i]);
+          return { ...item, isActive };
+        });
+    }
+
+    function setRowSeatCount(layout, rowIndex, nextRowCount, reservedCodes = []) {
+      const next = cloneSeatLayout(layout);
+      if (rowIndex < 0 || rowIndex >= next.rows.length) {
+        return { ok: false, error: "ردیف انتخاب‌شده معتبر نیست." };
+      }
+      const rowLabel = next.rows[rowIndex];
+      const bounds = getReservedBounds(reservedCodes);
+      const reservedInRow = bounds.reservedByRow[rowLabel] || [];
+      const target = Math.max(0, Math.round(Number(normalizeDigits(nextRowCount))));
+      if (isNaN(target)) return { ok: false, error: "عدد وارد‌شده برای ردیف معتبر نیست." };
+      if (target > MAX_HALL_COLS) {
+        return { ok: false, error: `حداکثر تعداد صندلی در هر ردیف ${toPersianDigits(MAX_HALL_COLS)} است.` };
+      }
+      if (target < reservedInRow.length) {
+        return { ok: false, error: `ردیف ${rowLabel} دارای ${toPersianDigits(reservedInRow.length)} صندلی رزروشده است و نمی‌تواند کمتر از آن شود.` };
+      }
+
+      const oldCols = next.cols;
+      const newCols = Math.max(oldCols, target, bounds.minCols);
+      if (next.rows.length * newCols > MAX_HALL_CELLS) {
+        return { ok: false, error: `حداکثر ظرفیت شبکه سالن ${toPersianDigits(MAX_HALL_CELLS)} جایگاه است (انتخاب شما: ${toPersianDigits(next.rows.length * newCols)}).` };
+      }
+
+      const emptySet = new Set(next.empty.map(c => String(c).toUpperCase()));
+      const unavailSet = new Set(next.unavailable.map(c => String(c).toUpperCase()));
+
+      // If expanding cols, keep OTHER rows unchanged by marking new columns empty in them
+      if (newCols > oldCols) {
+        next.rows.forEach((r, idx) => {
+          if (idx === rowIndex) return;
+          for (let c = oldCols + 1; c <= newCols; c++) {
+            emptySet.add((r + c).toUpperCase());
+          }
+        });
+      }
+
+      // Count current seats in this row within 1..newCols (newly added cols start as active for this row only if target > oldCols)
+      const activeCols = [];
+      const emptyCols = [];
+      for (let c = 1; c <= newCols; c++) {
+        const code = (rowLabel + c).toUpperCase();
+        if (emptySet.has(code)) emptyCols.push(c);
+        else activeCols.push(c);
+      }
+
+      if (target < activeCols.length) {
+        let toDrop = activeCols.length - target;
+        for (let i = activeCols.length - 1; i >= 0 && toDrop > 0; i--) {
+          const c = activeCols[i];
+          const code = (rowLabel + c).toUpperCase();
+          if (!bounds.reservedSet.has(code)) {
+            emptySet.add(code);
+            unavailSet.delete(code);
+            toDrop--;
+          }
+        }
+      } else if (target > activeCols.length) {
+        let toAdd = target - activeCols.length;
+        for (let i = 0; i < emptyCols.length && toAdd > 0; i++) {
+          const c = emptyCols[i];
+          const code = (rowLabel + c).toUpperCase();
+          emptySet.delete(code);
+          toAdd--;
+        }
+      }
+
+      // Shrink trailing completely-empty columns so grid dimensions remain accurate
+      let maxOccupiedCol = Math.max(1, bounds.minCols);
+      for (let c = newCols; c >= 1; c--) {
+        const hasSeat = next.rows.some(r => !emptySet.has((r + c).toUpperCase()));
+        if (hasSeat) {
+          maxOccupiedCol = Math.max(maxOccupiedCol, c);
+          break;
+        }
+      }
+
+      const finalCols = Math.max(1, Math.min(MAX_HALL_COLS, maxOccupiedCol));
+      const valid = new Set();
+      next.rows.forEach(r => { for (let c = 1; c <= finalCols; c++) valid.add((r + c).toUpperCase()); });
+      next.cols = finalCols;
+      next.empty = Array.from(emptySet).filter(c => valid.has(c));
+      next.unavailable = Array.from(unavailSet).filter(c => valid.has(c) && !emptySet.has(c));
+      next.aisles = resolveAislesForResize({ aisles: next.aisles, cols: oldCols }, finalCols, true);
+
+      // Ensure at least 1 seat remains across the entire hall
+      const stats = computeLayoutStats(next, reservedCodes);
+      if (stats.totalSeats < 1) {
+        return { ok: false, error: "حداقل یک صندلی باید در چیدمان سالن باقی بماند." };
+      }
+      return { ok: true, layout: next };
+    }
+
+    function equalizeLayoutRows(layout, reservedCodes = []) {
+      const stats = computeLayoutStats(layout, reservedCodes);
+      const rCount = Math.max(1, layout.rows.length);
+      const bounds = getReservedBounds(reservedCodes);
+      const cols = Math.max(bounds.minCols, Math.ceil(stats.totalSeats / rCount));
+      if (cols > MAX_HALL_COLS) {
+        return { ok: false, error: `برای یکسان‌سازی در ${toPersianDigits(rCount)} ردیف به ${toPersianDigits(cols)} ستون نیاز است (حداکثر ${toPersianDigits(MAX_HALL_COLS)}).` };
+      }
+      return buildGridWithExactCount(rCount, cols, stats.totalSeats, layout, reservedCodes, { preserveAisles: true });
+    }
+
+    function addRowToLayout(layout, meta, reservedCodes = []) {
+      const next = cloneSeatLayout(layout);
+      if (next.rows.length >= MAX_HALL_ROWS) {
+        return { ok: false, error: `حداکثر تعداد ردیف‌ها ${toPersianDigits(MAX_HALL_ROWS)} است.` };
+      }
+      const nextLabel = ROW_ALPHABET.split("").find(ch => !next.rows.includes(ch));
+      if (!nextLabel) {
+        return { ok: false, error: "برچسب جدید برای ردیف در دسترس نیست." };
+      }
+      if ((next.rows.length + 1) * next.cols > MAX_HALL_CELLS) {
+        return { ok: false, error: `افزودن ردیف جدید از حداکثر ظرفیت شبکه (${toPersianDigits(MAX_HALL_CELLS)}) بیشتر می‌شود.` };
+      }
+      const stats = computeLayoutStats(next, reservedCodes);
+      const prevCounts = getRowSeatCounts(next);
+      const lastCount = prevCounts.length ? prevCounts[prevCounts.length - 1] : next.cols;
+      let seatsInNewRow = Math.max(0, Math.min(next.cols, lastCount));
+      if (meta && meta.lockTotal) {
+        const remaining = Math.max(0, meta.targetSeatCount - stats.totalSeats);
+        seatsInNewRow = Math.min(next.cols, remaining);
+      }
+      next.rows.push(nextLabel);
+      const emptySet = new Set(next.empty.map(c => String(c).toUpperCase()));
+      for (let c = seatsInNewRow + 1; c <= next.cols; c++) {
+        emptySet.add((nextLabel + c).toUpperCase());
+      }
+      next.empty = Array.from(emptySet);
+      return { ok: true, layout: next };
+    }
+
+    function removeLastRowFromLayout(layout, reservedCodes = []) {
+      const next = cloneSeatLayout(layout);
+      if (next.rows.length <= 1) {
+        return { ok: false, error: "حداقل یک ردیف باید در سالن وجود داشته باشد." };
+      }
+      const lastRow = next.rows[next.rows.length - 1];
+      const bounds = getReservedBounds(reservedCodes);
+      if ((bounds.reservedByRow[lastRow] || []).length > 0) {
+        return { ok: false, error: `ردیف ${lastRow} دارای صندلی رزروشده است و قابل حذف نیست.` };
+      }
+      next.rows.pop();
+      const valid = new Set();
+      next.rows.forEach(r => { for (let c = 1; c <= next.cols; c++) valid.add((r + c).toUpperCase()); });
+      next.empty = next.empty.filter(c => valid.has(String(c).toUpperCase()));
+      next.unavailable = next.unavailable.filter(c => valid.has(String(c).toUpperCase()));
+      return { ok: true, layout: next };
     }
 
     function resizeSeatLayout(layout, nextRowCount, nextColCount, reservedCodes = []) {
@@ -5508,6 +6095,32 @@
       const tool = state.adminLayoutTool || "available";
       const rowCount = layout.rows.length;
       const cols = layout.cols;
+      const meta = getLayoutMeta(scope, layout, reservedCodes);
+      const bounds = getReservedBounds(reservedCodes);
+      const rowCounts = getRowSeatCounts(layout);
+      const shapeLabel = formatLayoutShapeLabel(layout);
+      const isMismatch = meta.lockTotal && stats.totalSeats !== meta.targetSeatCount;
+      const countInputVal = meta.lockTotal ? meta.targetSeatCount : stats.totalSeats;
+      const comboTargetCount = meta.lockTotal ? meta.targetSeatCount : stats.totalSeats;
+      const combos = getSeatLayoutCombos(comboTargetCount, layout, reservedCodes);
+      const diff = stats.totalSeats - meta.targetSeatCount;
+      const mismatchNotice = isMismatch
+        ? `<div class="layout-notice-box" role="status">تعداد صندلی‌های فعلی چیدمان (<strong>${toPersianDigits(stats.totalSeats)}</strong>) با مجموع قفل‌شده (<strong>${toPersianDigits(meta.targetSeatCount)}</strong>) برابر نیست (${diff > 0 ? `${toPersianDigits(diff)} صندلی بیشتر` : `${toPersianDigits(Math.abs(diff))} صندلی کمتر`}). می‌توانید از بخش «تنظیم تعداد صندلی هر ردیف» یا کلیک روی نقشه آن را دقیق کنید.</div>`
+        : "";
+      const rowCardsHtml = layout.rows.map((r, idx) => {
+        const cnt = rowCounts[idx] || 0;
+        const rReserved = (bounds.reservedByRow[r] || []).length;
+        return `
+          <div class="layout-row-count-card">
+            <label for="le-row-cnt-${scope}-${r}">
+              <span>ردیف</span>
+              <span class="row-letter">${escapeHtml(r)}</span>
+              ${rReserved > 0 ? `<span class="row-reserved-dot" title="${toPersianDigits(rReserved)} صندلی رزروشده">●</span>` : ""}
+            </label>
+            <input id="le-row-cnt-${scope}-${r}" type="number" min="${rReserved}" max="${MAX_HALL_COLS}" class="layout-row-count-input" value="${cnt}" data-layout-scope="${scope}" data-layout-row-index="${idx}" aria-label="تعداد صندلی ردیف ${escapeHtml(r)}" />
+          </div>
+        `;
+      }).join("");
 
       const headerCells = [];
       for (let c = 1; c <= cols; c++) {
@@ -5548,20 +6161,25 @@
           <div class="layout-editor-head">
             <div>
               <div class="layout-editor-title">تعداد و چیدمان صندلی‌های سالن</div>
-              <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">برای تغییر شکل سالن، ردیف/ستون یا عدد کل صندلی‌ها را تغییر دهید و روی جایگاه‌ها کلیک کنید.</p>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">تعداد کل صندلی‌ها را وارد کنید، یکی از ترکیب‌های پیشنهادی را برگزینید یا تعداد صندلی هر ردیف را دستی تنظیم کنید.</p>
             </div>
             <div class="layout-stats-row">
               <span class="layout-stat-pill is-accent">قابل رزرو: ${toPersianDigits(stats.activeCount)}</span>
               ${stats.reservedCount > 0 ? `<span class="layout-stat-pill is-warn">رزروشده: ${toPersianDigits(stats.reservedCount)}</span>` : ""}
               <span class="layout-stat-pill">غیرفعال: ${toPersianDigits(stats.unavailableCount)}</span>
-              <span class="layout-stat-pill">مجموع صندلی: ${toPersianDigits(stats.totalSeats)}</span>
+              <span class="layout-stat-pill${isMismatch ? " is-mismatch" : ""}">مجموع صندلی: ${toPersianDigits(stats.totalSeats)}${isMismatch ? ` از ${toPersianDigits(meta.targetSeatCount)}` : ""}</span>
+              <span class="layout-stat-pill">شکل: <span class="ltr">${escapeHtml(shapeLabel)}</span></span>
             </div>
           </div>
 
           <div class="layout-controls-grid">
             <div class="field-group">
               <label for="le-count-${scope}" class="field-label">تعداد کل صندلی‌ها</label>
-              <input id="le-count-${scope}" type="number" min="1" max="${MAX_HALL_CELLS}" class="field-input ltr" value="${stats.totalSeats}" data-layout-count="${scope}" />
+              <input id="le-count-${scope}" type="number" min="1" max="${MAX_HALL_CELLS}" class="field-input ltr" value="${countInputVal}" data-layout-count="${scope}" />
+              <label class="layout-lock-toggle ${meta.lockTotal ? "is-locked" : ""}">
+                <input type="checkbox" data-layout-lock="${scope}" ${meta.lockTotal ? "checked" : ""} />
+                <span>ثابت نگه داشتن مجموع (${toPersianDigits(meta.targetSeatCount)})</span>
+              </label>
             </div>
             <div class="field-group">
               <label for="le-rows-${scope}" class="field-label">تعداد ردیف‌ها</label>
@@ -5577,6 +6195,35 @@
             </div>
           </div>
 
+          ${combos.length > 0 ? `
+            <div class="layout-combos-bar" role="group" aria-label="ترکیب‌های پیشنهادی چیدمان">
+              <span class="layout-presets-label">ترکیب‌های ${toPersianDigits(comboTargetCount)} صندلی:</span>
+              ${combos.map(c => `<button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-combo-rows="${c.rows}" data-layout-combo-cols="${c.cols}" data-layout-combo-count="${comboTargetCount}" aria-pressed="${c.isActive}" title="${escapeHtml(c.title)}"><span class="ltr">${escapeHtml(c.label)}</span></button>`).join("")}
+            </div>
+          ` : ""}
+
+          <details class="layout-rows-panel" data-layout-rows-panel="${scope}" ${meta.rowsPanelOpen ? "open" : ""}>
+            <summary>
+              <span>تنظیم دستی تعداد صندلی هر ردیف (چیدمان دلخواه / نامنظم)</span>
+              <span class="layout-rows-summary-meta">
+                <span>${toPersianDigits(rowCount)} ردیف</span>
+                <span aria-hidden="true">•</span>
+                <span class="ltr">${escapeHtml(shapeLabel)}</span>
+              </span>
+            </summary>
+            <div class="layout-rows-panel-body">
+              <div class="layout-rows-actions">
+                <div class="layout-tools-group">
+                  <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-action="add-row" ${rowCount >= MAX_HALL_ROWS ? "disabled" : ""}>+ افزودن ردیف</button>
+                  <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-action="remove-row" ${rowCount <= 1 ? "disabled" : ""}>− حذف ردیف آخر</button>
+                  <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-action="equalize-rows">یکسان‌سازی ردیف‌ها</button>
+                </div>
+                <span style="font-size:0.75rem; color:var(--text-muted);">مثال: برای ۲۰ صندلی می‌توانید ردیف A=8، ردیف B=8 و ردیف C=4 قرار دهید.</span>
+              </div>
+              <div class="layout-rows-grid">${rowCardsHtml}</div>
+            </div>
+          </details>
+
           <div class="layout-presets-bar">
             <span class="layout-presets-label">الگوهای آماده:</span>
             <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="standard" aria-pressed="${isStandard}">استاندارد ۵×۸ (۴۰)</button>
@@ -5585,6 +6232,8 @@
             <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="theater" aria-pressed="${isTheater}">دو راهرو ۶×۱۰ (۶۰)</button>
             <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="no_aisle" aria-pressed="${layout.aisles.length === 0}">بدون راهرو</button>
           </div>
+
+          ${mismatchNotice}
 
           <div class="layout-toolbar">
             <div class="layout-tools-group" role="group" aria-label="ابزار چیدمان صندلی">
@@ -8152,6 +8801,7 @@
         state.adminShowProgramForm = !state.adminShowProgramForm;
         if (state.adminShowProgramForm && !state.adminProgramDraft) {
           state.adminProgramDraft = getDefaultProgramDraft();
+          resetLayoutMeta("create", state.adminProgramDraft.seatLayout, [], false);
         }
         state.adminProgramError = null;
         render();
@@ -8162,6 +8812,7 @@
         state.adminShowProgramForm = false;
         state.adminProgramError = null;
         state.adminProgramDraft = null;
+        if (state.adminLayoutMeta) delete state.adminLayoutMeta.create;
         render();
       });
 
@@ -8284,6 +8935,7 @@
             state.adminShowProgramForm = false;
             state.adminProgramDraft = null;
             state.adminProgramError = null;
+            if (state.adminLayoutMeta) delete state.adminLayoutMeta.create;
             showToast(`رویداد جدید با ${toPersianDigits(createdSeats)} صندلی در Google Sheets ثبت شد.`);
             if (res.program) upsertProgramInState(res.program);
             else await loadBootstrap({ silent: true, includeAdmin: false });
@@ -8320,6 +8972,7 @@
           error: null,
           saving: false
         };
+        resetLayoutMeta("modal", state.adminLayoutModal.seatLayout, reservedCodes, false);
         updateAdminModalRoot();
       }));
 
@@ -8912,6 +9565,7 @@
         };
       }
       if (!state.adminProgramDraft) state.adminProgramDraft = getDefaultProgramDraft();
+      const meta = getLayoutMeta("create", state.adminProgramDraft.seatLayout, []);
       return {
         layout: state.adminProgramDraft.seatLayout,
         setLayout: (next) => {
@@ -8928,10 +9582,9 @@
           }
         },
         reservedCodes: [],
-        error: null,
+        error: meta.error || null,
         setError: (msg) => {
-          if (msg) showToast(msg);
-          state.adminProgramError = msg;
+          meta.error = msg || null;
         }
       };
     }
@@ -8945,7 +9598,7 @@
       const tmp = document.createElement("div");
       tmp.innerHTML = renderSeatLayoutEditor(target.layout, scope, {
         reservedCodes: target.reservedCodes,
-        error: scope === "modal" ? target.error : null
+        error: target.error
       }).trim();
       const nextEl = tmp.firstElementChild;
       if (nextEl) {
@@ -8963,20 +9616,60 @@
       const countInp = root.querySelector(`[data-layout-count="${scope}"]`);
       if (countInp) countInp.addEventListener("change", (e) => {
         const target = getLayoutTarget(scope);
-        const nextLayout = buildAutoLayoutForSeatCount(e.target.value, target.layout, target.reservedCodes);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        const bounds = getReservedBounds(target.reservedCodes);
+        const rawStr = normalizeDigits(e.target.value).trim();
+        const rawNum = Number(rawStr);
+        if (!rawStr || !Number.isFinite(rawNum) || rawNum < 1) {
+          target.setError(`تعداد صندلی‌ها باید عددی بین ۱ تا ${toPersianDigits(MAX_HALL_CELLS)} باشد.`);
+          updateLayoutEditorInPlace(scope);
+          return;
+        }
+        const count = Math.round(rawNum);
+        if (count > MAX_HALL_CELLS) {
+          target.setError(`حداکثر ظرفیت سالن ${toPersianDigits(MAX_HALL_CELLS)} صندلی است.`);
+          updateLayoutEditorInPlace(scope);
+          return;
+        }
+        if (count < bounds.reservedSet.size) {
+          target.setError(`به‌دلیل وجود ${toPersianDigits(bounds.reservedSet.size)} صندلی رزروشده، تعداد کل صندلی‌ها نمی‌تواند کمتر از آن باشد.`);
+          updateLayoutEditorInPlace(scope);
+          return;
+        }
+        const nextLayout = buildAutoLayoutForSeatCount(count, target.layout, target.reservedCodes);
+        meta.targetSeatCount = count;
+        meta.lockTotal = true;
         target.setError(null);
         target.setLayout(nextLayout);
+        updateLayoutEditorInPlace(scope);
+      });
+
+      const lockChk = root.querySelector(`[data-layout-lock="${scope}"]`);
+      if (lockChk) lockChk.addEventListener("change", (e) => {
+        const target = getLayoutTarget(scope);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        meta.lockTotal = Boolean(e.target.checked);
+        const stats = computeLayoutStats(target.layout, target.reservedCodes);
+        if (meta.lockTotal) meta.targetSeatCount = Math.max(1, stats.totalSeats);
+        else meta.targetSeatCount = Math.max(1, stats.totalSeats);
+        target.setError(null);
         updateLayoutEditorInPlace(scope);
       });
 
       const rowsInp = root.querySelector(`[data-layout-rows="${scope}"]`);
       if (rowsInp) rowsInp.addEventListener("change", (e) => {
         const target = getLayoutTarget(scope);
-        const res = resizeSeatLayout(target.layout, e.target.value, target.layout.cols, target.reservedCodes);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        const res = meta.lockTotal
+          ? relayoutKeepingSeatCount(meta.targetSeatCount, target.layout, "rows", e.target.value, target.reservedCodes)
+          : resizeSeatLayout(target.layout, e.target.value, target.layout.cols, target.reservedCodes);
         if (!res.ok) {
           target.setError(res.error);
           updateLayoutEditorInPlace(scope);
           return;
+        }
+        if (!meta.lockTotal) {
+          meta.targetSeatCount = Math.max(1, computeLayoutStats(res.layout, target.reservedCodes).totalSeats);
         }
         target.setError(null);
         target.setLayout(res.layout);
@@ -8986,11 +9679,17 @@
       const colsInp = root.querySelector(`[data-layout-cols="${scope}"]`);
       if (colsInp) colsInp.addEventListener("change", (e) => {
         const target = getLayoutTarget(scope);
-        const res = resizeSeatLayout(target.layout, target.layout.rows.length, e.target.value, target.reservedCodes);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        const res = meta.lockTotal
+          ? relayoutKeepingSeatCount(meta.targetSeatCount, target.layout, "cols", e.target.value, target.reservedCodes)
+          : resizeSeatLayout(target.layout, target.layout.rows.length, e.target.value, target.reservedCodes);
         if (!res.ok) {
           target.setError(res.error);
           updateLayoutEditorInPlace(scope);
           return;
+        }
+        if (!meta.lockTotal) {
+          meta.targetSeatCount = Math.max(1, computeLayoutStats(res.layout, target.reservedCodes).totalSeats);
         }
         target.setError(null);
         target.setLayout(res.layout);
@@ -9005,13 +9704,116 @@
         if (lbl) lbl.textContent = e.target.value.trim() || getDefaultScreenLabel();
       });
 
-      root.querySelectorAll(`[data-layout-preset]`).forEach(btn => btn.addEventListener("click", () => {
+      root.querySelectorAll(`[data-layout-combo-rows]`).forEach(btn => btn.addEventListener("click", () => {
         const target = getLayoutTarget(scope);
-        const res = applyLayoutPreset(btn.getAttribute("data-layout-preset"), target.layout, target.reservedCodes);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        const r = Number(btn.getAttribute("data-layout-combo-rows"));
+        const c = Number(btn.getAttribute("data-layout-combo-cols"));
+        const cnt = Number(btn.getAttribute("data-layout-combo-count"));
+        const res = buildGridWithExactCount(r, c, cnt, target.layout, target.reservedCodes, { preserveAisles: true });
         if (!res.ok) {
           target.setError(res.error);
           updateLayoutEditorInPlace(scope);
           return;
+        }
+        meta.targetSeatCount = cnt;
+        target.setError(null);
+        target.setLayout(res.layout);
+        updateLayoutEditorInPlace(scope);
+      }));
+
+      const rowsPanel = root.querySelector(`[data-layout-rows-panel="${scope}"]`);
+      if (rowsPanel) rowsPanel.addEventListener("toggle", () => {
+        const target = getLayoutTarget(scope);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        meta.rowsPanelOpen = Boolean(rowsPanel.open);
+      });
+
+      root.querySelectorAll(`[data-layout-row-index]`).forEach(inp => inp.addEventListener("change", (e) => {
+        const target = getLayoutTarget(scope);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        meta.rowsPanelOpen = true;
+        const rowIndex = Number(inp.getAttribute("data-layout-row-index"));
+        const res = setRowSeatCount(target.layout, rowIndex, e.target.value, target.reservedCodes);
+        if (!res.ok) {
+          target.setError(res.error);
+          updateLayoutEditorInPlace(scope);
+          return;
+        }
+        if (!meta.lockTotal) {
+          meta.targetSeatCount = Math.max(1, computeLayoutStats(res.layout, target.reservedCodes).totalSeats);
+        }
+        target.setError(null);
+        target.setLayout(res.layout);
+        updateLayoutEditorInPlace(scope);
+      }));
+
+      root.querySelectorAll(`[data-layout-action="add-row"]`).forEach(btn => btn.addEventListener("click", () => {
+        const target = getLayoutTarget(scope);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        meta.rowsPanelOpen = true;
+        const res = addRowToLayout(target.layout, meta, target.reservedCodes);
+        if (!res.ok) {
+          target.setError(res.error);
+          updateLayoutEditorInPlace(scope);
+          return;
+        }
+        if (!meta.lockTotal) {
+          meta.targetSeatCount = Math.max(1, computeLayoutStats(res.layout, target.reservedCodes).totalSeats);
+        }
+        target.setError(null);
+        target.setLayout(res.layout);
+        updateLayoutEditorInPlace(scope);
+      }));
+
+      root.querySelectorAll(`[data-layout-action="remove-row"]`).forEach(btn => btn.addEventListener("click", () => {
+        const target = getLayoutTarget(scope);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        meta.rowsPanelOpen = true;
+        const res = removeLastRowFromLayout(target.layout, target.reservedCodes);
+        if (!res.ok) {
+          target.setError(res.error);
+          updateLayoutEditorInPlace(scope);
+          return;
+        }
+        if (!meta.lockTotal) {
+          meta.targetSeatCount = Math.max(1, computeLayoutStats(res.layout, target.reservedCodes).totalSeats);
+        }
+        target.setError(null);
+        target.setLayout(res.layout);
+        updateLayoutEditorInPlace(scope);
+      }));
+
+      root.querySelectorAll(`[data-layout-action="equalize-rows"]`).forEach(btn => btn.addEventListener("click", () => {
+        const target = getLayoutTarget(scope);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        meta.rowsPanelOpen = true;
+        const res = equalizeLayoutRows(target.layout, target.reservedCodes);
+        if (!res.ok) {
+          target.setError(res.error);
+          updateLayoutEditorInPlace(scope);
+          return;
+        }
+        if (!meta.lockTotal) {
+          meta.targetSeatCount = Math.max(1, computeLayoutStats(res.layout, target.reservedCodes).totalSeats);
+        }
+        target.setError(null);
+        target.setLayout(res.layout);
+        updateLayoutEditorInPlace(scope);
+      }));
+
+      root.querySelectorAll(`[data-layout-preset]`).forEach(btn => btn.addEventListener("click", () => {
+        const target = getLayoutTarget(scope);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
+        const presetKey = btn.getAttribute("data-layout-preset");
+        const res = applyLayoutPreset(presetKey, target.layout, target.reservedCodes);
+        if (!res.ok) {
+          target.setError(res.error);
+          updateLayoutEditorInPlace(scope);
+          return;
+        }
+        if (presetKey !== "no_aisle") {
+          meta.targetSeatCount = Math.max(1, computeLayoutStats(res.layout, target.reservedCodes).totalSeats);
         }
         target.setError(null);
         target.setLayout(res.layout);
@@ -9025,9 +9827,13 @@
 
       root.querySelectorAll(`[data-layout-action="enable-all"]`).forEach(btn => btn.addEventListener("click", () => {
         const target = getLayoutTarget(scope);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
         const next = cloneSeatLayout(target.layout);
         next.empty = [];
         next.unavailable = [];
+        if (!meta.lockTotal) {
+          meta.targetSeatCount = Math.max(1, computeLayoutStats(next, target.reservedCodes).totalSeats);
+        }
         target.setError(null);
         target.setLayout(next);
         updateLayoutEditorInPlace(scope);
@@ -9046,6 +9852,7 @@
 
       root.querySelectorAll(`[data-layout-cell]`).forEach(btn => btn.addEventListener("click", () => {
         const target = getLayoutTarget(scope);
+        const meta = getLayoutMeta(scope, target.layout, target.reservedCodes);
         const code = String(btn.getAttribute("data-layout-cell")).toUpperCase();
         if (target.reservedCodes.includes(code)) return;
         const tool = state.adminLayoutTool || "available";
@@ -9066,6 +9873,9 @@
         }
         next.empty = Array.from(emptySet);
         next.unavailable = Array.from(unavailSet);
+        if (!meta.lockTotal) {
+          meta.targetSeatCount = Math.max(1, computeLayoutStats(next, target.reservedCodes).totalSeats);
+        }
         target.setError(null);
         target.setLayout(next);
         updateLayoutEditorInPlace(scope);
@@ -9403,6 +10213,7 @@
         const closeModal = () => {
           if (state.adminLayoutModal?.saving) return;
           state.adminLayoutModal = null;
+          if (state.adminLayoutMeta) delete state.adminLayoutMeta.modal;
           updateAdminModalRoot();
         };
         document.getElementById("close-layout-modal-btn")?.addEventListener("click", closeModal);
@@ -9431,6 +10242,7 @@
             delete state.selectedSeatsByProgram[m.programId];
             delete state.pricingByProgram[m.programId];
             state.adminLayoutModal = null;
+            if (state.adminLayoutMeta) delete state.adminLayoutMeta.modal;
             updateAdminModalRoot();
             if (res.program) {
               upsertProgramInState(res.program);
@@ -9783,6 +10595,7 @@
             updateAdminModalRoot();
           } else if (state.adminLayoutModal && !state.adminLayoutModal.saving) {
             state.adminLayoutModal = null;
+            if (state.adminLayoutMeta) delete state.adminLayoutMeta.modal;
             updateAdminModalRoot();
           } else if (state.adminDeleteModal && !state.adminDeleteModal.deleting) {
             state.adminDeleteModal = null;
