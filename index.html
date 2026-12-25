@@ -1586,12 +1586,20 @@
       box-shadow: 0 0 18px rgba(255, 213, 42, 0.22);
     }
 
-    .seat-btn.is-reserved {
+    .seat-btn.is-reserved,
+    .seat-btn.is-sold {
       background-color: #1C1C1F;
       border-color: #2A2A2E;
       color: #6E6E74;
       cursor: not-allowed;
       background-image: repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(246, 243, 233, 0.04) 5px, rgba(246, 243, 233, 0.04) 10px);
+    }
+
+    .seat-btn.is-pending {
+      background-color: rgba(255, 184, 46, 0.14);
+      border-color: rgba(255, 184, 46, 0.55);
+      color: #FFD67A;
+      cursor: not-allowed;
     }
 
     .seat-btn.is-unavailable { background-color: transparent; border: 1px dashed #3F3F44; color: #5C5C62; cursor: not-allowed; }
@@ -1615,9 +1623,159 @@
     }
     .swatch-available { background: var(--bg-surface-2); border: 1px solid var(--edge-medium); }
     .swatch-selected { background: var(--color-acid); color: var(--color-black); }
-    .swatch-reserved { background: #1C1C1F; border: 1px solid #2A2A2E; color: #8A8A90; }
+    .swatch-pending { background: rgba(255, 184, 46, 0.16); border: 1px solid rgba(255, 184, 46, 0.55); color: #FFD67A; }
+    .swatch-reserved,
+    .swatch-sold { background: #1C1C1F; border: 1px solid #2A2A2E; color: #8A8A90; }
     .swatch-unavailable { border: 1px dashed #55555B; color: #7C7C82; }
     .swatch-held { background: rgba(255, 64, 53, 0.16); border: 1px solid rgba(255, 64, 53, 0.55); color: #FFB2AD; }
+
+    /* Card-to-card payment & receipt upload box */
+    .payment-card-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      padding: var(--sp-4);
+      border-radius: var(--radius-control);
+      background: linear-gradient(155deg, rgba(255, 213, 42, 0.06) 0%, rgba(24, 24, 26, 0.92) 58%);
+      border: 1px solid rgba(255, 213, 42, 0.28);
+    }
+
+    .payment-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .payment-card-number-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--edge-medium);
+    }
+
+    .payment-card-number {
+      font-family: var(--font-en);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-acid);
+      direction: ltr;
+      unicode-bidi: isolate;
+      word-break: break-all;
+    }
+
+    .payment-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px var(--sp-3);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .payment-card-note {
+      font-size: 0.76rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .receipt-upload-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: var(--sp-4) var(--sp-3);
+      border-radius: var(--radius-control);
+      border: 1.5px dashed var(--edge-strong);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-cinema), background-color var(--dur-micro) var(--ease-cinema), color var(--dur-micro) var(--ease-cinema);
+    }
+    .receipt-upload-label:hover {
+      border-color: var(--color-acid);
+      background: rgba(255, 213, 42, 0.05);
+      color: var(--text-primary);
+    }
+    .receipt-upload-label strong {
+      color: var(--color-acid);
+      font-size: 0.84rem;
+    }
+    .receipt-file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .receipt-preview-card {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: 10px;
+      border-radius: var(--radius-control);
+      background: var(--bg-canvas);
+      border: 1px solid rgba(255, 213, 42, 0.35);
+    }
+    .receipt-preview-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--edge-subtle);
+      flex-shrink: 0;
+      background: var(--bg-surface-2);
+    }
+    .receipt-preview-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .receipt-preview-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      direction: ltr;
+      text-align: right;
+    }
+    .receipt-preview-meta {
+      font-size: 0.72rem;
+      color: var(--color-acid);
+    }
+    .receipt-actions-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-approve-sm {
+      background: rgba(54, 199, 114, 0.14);
+      border: 1px solid rgba(54, 199, 114, 0.48);
+      color: #7BE3A5;
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.78rem;
+    }
+    .btn-approve-sm:hover:not(:disabled) {
+      background: #2FB868;
+      color: #0B160F;
+    }
 
     .seat-summary-panel {
       display: flex;
@@ -2448,11 +2606,18 @@
     }
 
     .res-status-confirmed {
-      background: rgba(255, 213, 42, 0.13);
-      border: 1px solid rgba(255, 213, 42, 0.4);
-      color: var(--color-acid);
+      background: rgba(54, 199, 114, 0.13);
+      border: 1px solid rgba(54, 199, 114, 0.42);
+      color: #7BE3A5;
     }
 
+    .res-status-pending {
+      background: rgba(255, 184, 46, 0.14);
+      border: 1px solid rgba(255, 184, 46, 0.45);
+      color: #FFD67A;
+    }
+
+    .res-status-rejected,
     .res-status-cancelled {
       background: rgba(255, 64, 53, 0.12);
       border: 1px solid rgba(255, 64, 53, 0.35);
@@ -4492,6 +4657,12 @@
         brandFa: "نگاتیو",
         brandEn: "NEGATIVE",
         note: ""
+      },
+      payment: {
+        cardNumber: "",
+        cardHolder: "",
+        bankName: "",
+        note: "لطفاً دقیقاً مبلغ نهایی را به شماره کارت بالا واریز کرده و تصویر واضح رسید پرداخت را همین‌جا آپلود کنید. پس از بررسی و تأیید ادمین، ثبت‌نام شما نهایی و صندلی‌ها به نام شما قطعی می‌شوند."
       }
     };
 
@@ -4720,11 +4891,21 @@
       adminResFilter: "all",
       // UI state
       selectedSeatsByProgram: {},
+      receiptByProgram: {},
+      receiptErrorByProgram: {},
       couponByProgram: {},
       couponRemovedNoticeByProgram: {},
       pricingByProgram: {},
       pricingLoading: false,
       pendingReservation: null,
+      adminTelegramSettings: {
+        botTokenConfigured: false,
+        telegramAdminChatIds: "",
+        authorizedChatCount: 0,
+        linkedAdmins: []
+      },
+      adminTelegramDraft: "",
+      adminTelegramFeedback: null,
       filters: { phase: "upcoming", status: "all", eventType: "all" },
       seatZoom: 1,
       seatError: null,
@@ -4819,10 +5000,10 @@
     function removeProgramInState(pid) {
       state.programs = (state.programs || []).filter(p => p.id !== pid);
       if (Array.isArray(state.reservations)) {
-        state.reservations = state.reservations.map(r => r.programId === pid && r.status === "confirmed" ? { ...r, status: "cancelled" } : r);
+        state.reservations = state.reservations.map(r => r.programId === pid && (r.status === "confirmed" || r.status === "pending_approval") ? { ...r, status: "cancelled" } : r);
       }
       if (Array.isArray(state.adminReservations)) {
-        state.adminReservations = state.adminReservations.map(r => r.programId === pid && r.status === "confirmed" ? { ...r, status: "cancelled" } : r);
+        state.adminReservations = state.adminReservations.map(r => r.programId === pid && (r.status === "confirmed" || r.status === "pending_approval") ? { ...r, status: "cancelled" } : r);
       }
       if (Array.isArray(state.adminDiscounts)) {
         state.adminDiscounts = state.adminDiscounts.map(d => ({
@@ -4861,6 +5042,10 @@
         state.socials = res.socials;
         if (!state.adminSocialsDraft) state.adminSocialsDraft = cloneDeep(res.socials);
         renderFooterSocial();
+      }
+      if (res.telegramSettings) {
+        state.adminTelegramSettings = res.telegramSettings;
+        state.adminTelegramDraft = String(res.telegramSettings.telegramAdminChatIds || "");
       }
       state.adminLoaded = true;
       savePublicCache();
@@ -5584,8 +5769,116 @@
       hero: ["hero", "home"],
       pages: ["programsPage", "programDetail"],
       auth: ["socialPage", "authPage"],
-      chrome: ["nav", "footer", "seo"]
+      chrome: ["nav", "footer", "seo"],
+      payment: ["payment"]
     };
+
+    function formatCardNumberDisplay(raw) {
+      const digits = normalizeDigits(raw || "").replace(/\D/g, "");
+      if (digits.length === 16) return digits.replace(/(\d{4})(?=\d)/g, "$1-");
+      return String(raw || "").trim();
+    }
+
+    function isSeatSoldState(st) {
+      return st === "sold" || st === "reserved";
+    }
+
+    function copyTextToClipboard(text, okMsg = "کپی شد.") {
+      const val = String(text || "").trim();
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(okMsg)).catch(() => fallbackCopy(val, okMsg));
+      } else {
+        fallbackCopy(val, okMsg);
+      }
+    }
+
+    function fallbackCopy(val, okMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(okMsg);
+      } catch (_) {
+        showToast("امکان کپی خودکار وجود نداشت؛ لطفاً دستی کپی کنید.");
+      }
+    }
+
+    function compressReceiptImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error("فایلی انتخاب نشده است."));
+        const allowed = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+        const fileType = String(file.type || "").toLowerCase();
+        if (!allowed.includes(fileType) && !fileType.startsWith("image/")) {
+          return reject(new Error("لطفاً یک تصویر معتبر (JPG، PNG یا WebP) انتخاب کنید."));
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          return reject(new Error("حجم فایل انتخابی نباید بیشتر از ۱۰ مگابایت باشد."));
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("خطا در خواندن فایل تصویر."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("فایل انتخاب‌شده به عنوان تصویر قابل نمایش نیست."));
+          img.onload = () => {
+            const MAX_DIM = 1400;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (!w || !h) return reject(new Error("ابعاد تصویر نامعتبر است."));
+            if (w > MAX_DIM || h > MAX_DIM) {
+              if (w >= h) { h = Math.round((h * MAX_DIM) / w); w = MAX_DIM; }
+              else { w = Math.round((w * MAX_DIM) / h); h = MAX_DIM; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
+            const base64 = dataUrl.split(",")[1] || "";
+            const approxKb = Math.max(1, Math.round((base64.length * 0.75) / 1024));
+            if (base64.length > 5200000) {
+              return reject(new Error("حجم تصویر پس از فشرده‌سازی همچنان زیاد است."));
+            }
+            resolve({
+              dataUrl,
+              base64,
+              mimeType: "image/jpeg",
+              fileName: file.name || "receipt.jpg",
+              sizeKb: approxKb
+            });
+          };
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getReservationStatusBadgeHtml(r) {
+      const st = String(r.status || "confirmed");
+      if (st === "pending_approval") return `<span class="res-status-pill res-status-pending">◷ در انتظار تأیید</span>`;
+      if (st === "rejected") return `<span class="res-status-pill res-status-rejected">✕ رد شده</span>`;
+      if (st === "cancelled") return `<span class="res-status-pill res-status-cancelled">✕ لغو شده</span>`;
+      if (r.paymentStatus === "free_reservation") return `<span class="res-status-pill res-status-confirmed">✓ تکمیل (رایگان)</span>`;
+      return `<span class="res-status-pill res-status-confirmed">✓ تأیید و تکمیل</span>`;
+    }
+
+    function getTelegramDeliveryPillHtml(r) {
+      const ds = String(r.telegramDeliveryStatus || "");
+      if (!ds || ds === "not_required") return "";
+      if (ds === "sent") return `<span style="font-size:0.7rem; color:#7BE3A5;">تلگرام: ارسال شد</span>`;
+      if (ds === "partial") return `<span style="font-size:0.7rem; color:#FFD67A;">تلگرام: ارسال ناقص</span>`;
+      if (ds === "not_configured") return `<span style="font-size:0.7rem; color:#FFD67A;">تلگرام: تنظیم نشده</span>`;
+      if (ds === "failed") return `<span style="font-size:0.7rem; color:#FF8A83;">تلگرام: خطای ارسال</span>`;
+      return "";
+    }
 
     function getLayoutMeta(scope, layout, reservedCodes = []) {
       if (!state.adminLayoutMeta) state.adminLayoutMeta = {};
@@ -6650,7 +6943,7 @@
         return `<section class="page-section"><div class="container"><h1 style="font-size: var(--text-h1); font-weight: 900;">رویداد یافت نشد</h1><a href="#/programs" class="btn btn-primary" style="margin-top:var(--sp-4);">بازگشت به رویدادها</a></div></section>`;
       }
       const selected = state.selectedSeatsByProgram[prog.id] || [];
-      const userExistingReservation = state.user ? state.reservations.find(r => r.programId === prog.id && r.status !== "cancelled") : null;
+      const userExistingReservation = state.user ? state.reservations.find(r => r.programId === prog.id && (r.status === "confirmed" || r.status === "pending_approval")) : null;
       const canReserve = STATUS_META[prog.status]?.canReserve;
 
       return `
@@ -6748,15 +7041,16 @@
     }
 
     function renderConfirmedReservationBox(res) {
+      const isPending = res.status === "pending_approval";
       const priceSummary = res.finalAmount === 0
         ? `<span class="free-badge">✓ رزرو رایگان (۰ تومان)</span>`
         : `مبلغ نهایی: <strong>${formatToman(res.finalAmount)}</strong>` +
           (res.discountAmount > 0 ? ` <span style="color: var(--color-acid);">(تخفیف: ${formatToman(res.discountAmount)})</span>` : "");
       return `
-        <div class="feedback-box feedback-success" role="status" style="margin-bottom: var(--sp-6);">
+        <div class="feedback-box ${isPending ? "feedback-info" : "feedback-success"}" role="status" style="margin-bottom: var(--sp-6); ${isPending ? "border-color: rgba(255, 184, 46, 0.5); background: rgba(255, 184, 46, 0.08);" : ""}">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--sp-4);">
             <div>
-              <strong>✓ ${res.paymentStatus === "free_reservation" ? "رزرو رایگان شما ثبت شد" : "رزرو شما با موفقیت ثبت شد"}</strong>
+              <strong>${isPending ? "◷ رسید پرداخت ثبت شد — در انتظار تأیید ادمین" : (res.paymentStatus === "free_reservation" ? "✓ رزرو رایگان شما تکمیل شد" : "✓ ثبت‌نام و پرداخت شما تأیید شد")}</strong>
               <p style="margin-top: 4px; color: var(--text-primary);">
                 کد پیگیری: <span class="ltr" style="font-weight:700;">${escapeHtml(res.code)}</span>
                 &nbsp;|&nbsp;
@@ -6764,6 +7058,7 @@
                 &nbsp;|&nbsp;
                 ${priceSummary}
               </p>
+              ${isPending ? `<p style="margin-top: 6px; font-size:0.82rem; color:#FFD67A;">تا زمان تأیید ادمین، صندلی‌های شما به عنوان «رزرو» نگهداری می‌شوند و پس از تأیید به نام شما نهایی و فروخته شده ثبت خواهند شد.</p>` : ""}
             </div>
             <button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(res.code)}">لغو رزرو و آزادسازی صندلی</button>
           </div>
@@ -6788,7 +7083,8 @@
         const disabled = seat.state !== "available" || Boolean(userExistingReservation);
         let cls = "seat-btn", mark = "";
         if (isSel) { cls += " is-selected"; mark = "✓"; }
-        else if (seat.state === "reserved") { cls += " is-reserved"; mark = "■"; }
+        else if (seat.state === "pending") { cls += " is-pending"; mark = "◷"; }
+        else if (isSeatSoldState(seat.state)) { cls += " is-sold"; mark = "■"; }
         else if (seat.state === "unavailable") { cls += " is-unavailable"; mark = "✕"; }
         else if (seat.state === "held") { cls += " is-held"; mark = "◷"; }
         return `<button type="button" class="${cls}" data-seat-code="${seat.code}" data-program-id="${prog.id}" aria-pressed="${isSel}" ${disabled ? "disabled" : ""}><span>${seat.code}</span>${mark ? `<span class="seat-state-mark" aria-hidden="true">${mark}</span>` : ""}</button>`;
@@ -6830,7 +7126,8 @@
         <div class="seat-legend">
           <span class="legend-item"><span class="legend-swatch swatch-available"></span>آزاد</span>
           <span class="legend-item"><span class="legend-swatch swatch-selected">✓</span>انتخاب شما</span>
-          <span class="legend-item"><span class="legend-swatch swatch-reserved">■</span>رزرو شده</span>
+          <span class="legend-item"><span class="legend-swatch swatch-pending">◷</span>رزرو (در انتظار تأیید)</span>
+          <span class="legend-item"><span class="legend-swatch swatch-sold">■</span>فروخته شده</span>
           <span class="legend-item"><span class="legend-swatch swatch-unavailable">✕</span>غیرقابل رزرو</span>
         </div>
       `;
@@ -6919,6 +7216,59 @@
                 : isFree ? `<span class="free-badge">✓ رایگان (۰ تومان)</span>`
                 : `<span class="final-price-val">${formatToman(finalAmount)}</span>`}
             </div>
+
+            ${(!isFree && !userExistingReservation) ? (() => {
+              const payCfg = (getSiteContent().payment) || DEFAULT_SITE_CONTENT.payment;
+              const rawCard = String(payCfg.cardNumber || "").trim();
+              const formattedCard = formatCardNumberDisplay(rawCard);
+              const cleanCardDigits = normalizeDigits(rawCard).replace(/\D/g, "") || rawCard;
+              const receipt = state.receiptByProgram[prog.id] || null;
+              const receiptErr = state.receiptErrorByProgram[prog.id] || null;
+              return `
+                <div class="payment-card-box" aria-label="اطلاعات کارت‌به‌کارت و آپلود رسید پرداخت">
+                  <div class="payment-card-header">
+                    <span>پرداخت کارت‌به‌کارت</span>
+                    ${payCfg.bankName ? `<span style="font-size:0.75rem; color:var(--text-secondary); font-weight:500;">${escapeHtml(payCfg.bankName)}</span>` : ""}
+                  </div>
+                  ${formattedCard ? `
+                    <div class="payment-card-number-row">
+                      <span class="payment-card-number" id="payment-card-num-text">${escapeHtml(formattedCard)}</span>
+                      <button type="button" class="btn btn-secondary btn-sm" id="copy-card-number-btn" data-card-num="${escapeHtml(cleanCardDigits)}" style="min-height:34px; padding:0 10px; font-size:0.75rem;">کپی شماره</button>
+                    </div>
+                  ` : `
+                    <div class="feedback-box feedback-error" style="padding:10px; font-size:0.78rem;">
+                      شماره کارت پرداخت هنوز توسط مدیر تنظیم نشده است. لطفاً پس از هماهنگی، رسید را آپلود کنید.
+                    </div>
+                  `}
+                  ${payCfg.cardHolder ? `<div class="payment-card-meta"><span>به نام:</span><strong style="color:var(--text-primary);">${escapeHtml(payCfg.cardHolder)}</strong></div>` : ""}
+                  <div class="payment-card-meta"><span>مبلغ قابل واریز:</span><strong style="color:var(--color-acid);">${formatToman(finalAmount)}</strong></div>
+                  ${payCfg.note ? `<p class="payment-card-note">${escapeHtml(payCfg.note)}</p>` : ""}
+
+                  <div class="field-group" style="gap:6px; margin-top:2px;">
+                    <span class="field-label" style="font-size:0.8rem;">تصویر رسید پرداخت *</span>
+                    ${receipt ? `
+                      <div class="receipt-preview-card">
+                        <img src="${receipt.dataUrl}" alt="پیش‌نمایش رسید پرداخت" class="receipt-preview-thumb" />
+                        <div class="receipt-preview-info">
+                          <span class="receipt-preview-name">${escapeHtml(receipt.fileName)}</span>
+                          <span class="receipt-preview-meta">✓ آماده ارسال (${toPersianDigits(receipt.sizeKb)} کیلوبایت)</span>
+                        </div>
+                        <div class="receipt-actions-inline">
+                          <button type="button" class="btn btn-danger btn-sm" id="remove-receipt-btn" data-program-id="${prog.id}" style="min-height:34px; padding:0 10px; font-size:0.74rem;">حذف</button>
+                        </div>
+                      </div>
+                    ` : `
+                      <label class="receipt-upload-label" for="receipt-file-input">
+                        <strong>+ انتخاب یا آپلود عکس رسید پرداخت</strong>
+                        <span>فرمت‌های مجاز: JPG، PNG یا WebP</span>
+                        <input type="file" id="receipt-file-input" class="receipt-file-input" data-program-id="${prog.id}" accept="image/*" />
+                      </label>
+                    `}
+                    ${receiptErr ? `<div class="coupon-status-msg coupon-status-err" role="alert">✕ ${escapeHtml(receiptErr)}</div>` : ""}
+                  </div>
+                </div>
+              `;
+            })() : ""}
           ` : ""}
 
           ${state.user && !state.user.profileCompleted ? `
@@ -6929,7 +7279,7 @@
 
           <div style="display:flex; flex-direction:column; gap:var(--sp-2); margin-top: var(--sp-2);">
             <button type="button" class="btn btn-primary" id="confirm-reservation-btn" data-program-id="${prog.id}" ${selected.length === 0 || state.busy || state.pricingLoading || Boolean(userExistingReservation) ? "disabled" : ""}>
-              ${state.busy ? "در حال ثبت در سرور..." : !state.user ? "ادامه و ورود برای ثبت رزرو" : !state.user.profileCompleted ? "تکمیل پروفایل و ادامه رزرو" : isFree ? "ثبت نهایی رزرو رایگان" : "ثبت نهایی رزرو"}
+              ${state.busy ? "در حال ثبت و ارسال رسید..." : !state.user ? "ادامه و ورود برای ثبت رزرو" : !state.user.profileCompleted ? "تکمیل پروفایل و ادامه رزرو" : isFree ? "ثبت نهایی رزرو رایگان" : "ثبت رزرو و ارسال رسید پرداخت"}
             </button>
             ${selected.length ? `<button type="button" class="btn btn-secondary btn-sm" id="clear-selection-btn" data-program-id="${prog.id}">لغو انتخاب‌ها</button>` : ""}
           </div>
@@ -7056,14 +7406,20 @@
       const isIncomplete = !u.profileCompleted;
       const pending = state.pendingReservation;
       const allReservations = Array.isArray(state.reservations) ? state.reservations : [];
+      const pendingReservations = allReservations.filter(r => r.status === "pending_approval");
       const confirmedReservations = allReservations.filter(r => (r.status || "confirmed") === "confirmed");
+      const rejectedReservations = allReservations.filter(r => r.status === "rejected");
       const cancelledReservations = allReservations.filter(r => r.status === "cancelled");
       const hFilter = state.historyFilter || "all";
-      const visibleReservations = hFilter === "confirmed"
-        ? confirmedReservations
-        : hFilter === "cancelled"
-          ? cancelledReservations
-          : allReservations;
+      const visibleReservations = hFilter === "pending_approval"
+        ? pendingReservations
+        : hFilter === "confirmed"
+          ? confirmedReservations
+          : hFilter === "rejected"
+            ? rejectedReservations
+            : hFilter === "cancelled"
+              ? cancelledReservations
+              : allReservations;
 
       return `
         <div class="view-reveal">
@@ -7173,10 +7529,18 @@
 
               <div style="margin-bottom: var(--sp-12);">
                 <div class="history-toolbar">
-                  <h2 class="section-heading">تاریخچه خرید و لغو بلیط‌ها</h2>
+                  <div>
+                    <h2 class="section-heading">ثبت‌نام‌ها و تاریخچه خرید بلیط</h2>
+                    <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
+                      مجموع ثبت‌نام‌های تکمیل‌شده: <strong style="color:var(--color-acid);">${toPersianDigits(confirmedReservations.length)}</strong>
+                      ${pendingReservations.length ? ` · در انتظار تأیید: <strong style="color:#FFD67A;">${toPersianDigits(pendingReservations.length)}</strong>` : ""}
+                    </p>
+                  </div>
                   <div class="tabs-group" role="group" aria-label="فیلتر تاریخچه بلیط‌ها">
                     <button type="button" class="filter-tab" data-history-filter="all" aria-pressed="${hFilter === "all"}">همه (${toPersianDigits(allReservations.length)})</button>
-                    <button type="button" class="filter-tab" data-history-filter="confirmed" aria-pressed="${hFilter === "confirmed"}">تأییدشده (${toPersianDigits(confirmedReservations.length)})</button>
+                    <button type="button" class="filter-tab" data-history-filter="pending_approval" aria-pressed="${hFilter === "pending_approval"}">در انتظار تأیید (${toPersianDigits(pendingReservations.length)})</button>
+                    <button type="button" class="filter-tab" data-history-filter="confirmed" aria-pressed="${hFilter === "confirmed"}">تکمیل‌شده (${toPersianDigits(confirmedReservations.length)})</button>
+                    <button type="button" class="filter-tab" data-history-filter="rejected" aria-pressed="${hFilter === "rejected"}">ردشده (${toPersianDigits(rejectedReservations.length)})</button>
                     <button type="button" class="filter-tab" data-history-filter="cancelled" aria-pressed="${hFilter === "cancelled"}">لغوشده (${toPersianDigits(cancelledReservations.length)})</button>
                   </div>
                 </div>
@@ -7186,26 +7550,38 @@
                       <thead><tr><th>کد پیگیری</th><th>رویداد</th><th>صندلی‌ها</th><th>مبلغ اولیه</th><th>تخفیف</th><th>مبلغ نهایی</th><th>وضعیت</th><th>تاریخ ثبت</th><th>عملیات</th></tr></thead>
                       <tbody>
                         ${visibleReservations.map(r => {
-                          const isCancelled = r.status === "cancelled";
-                          const statusBadge = isCancelled
-                            ? `<span class="res-status-pill res-status-cancelled">✕ لغو شده</span>`
-                            : r.paymentStatus === "free_reservation"
-                              ? `<span class="res-status-pill res-status-confirmed">✓ رایگان</span>`
-                              : `<span class="res-status-pill res-status-confirmed">✓ تأیید شده</span>`;
+                          const st = String(r.status || "confirmed");
+                          const isCancelled = st === "cancelled";
+                          const isRejected = st === "rejected";
+                          const isPending = st === "pending_approval";
+                          const isInactive = isCancelled || isRejected;
+                          const statusBadge = getReservationStatusBadgeHtml(r);
                           return `
-                            <tr class="${isCancelled ? "row-cancelled" : ""}">
-                              <td class="ltr" style="font-weight:700;">${escapeHtml(r.code)}</td>
+                            <tr class="${isInactive ? "row-cancelled" : ""}">
+                              <td class="ltr" style="font-weight:700;">
+                                ${escapeHtml(r.code)}
+                                ${r.hasReceipt ? `<div style="font-size:0.68rem; color:var(--text-muted); font-family:var(--font-fa); font-weight:400; margin-top:2px;">رسید ارسال شده</div>` : ""}
+                              </td>
                               <td>
                                 <a href="#/program/${r.programId}" style="text-decoration:underline; font-weight:700;">${escapeHtml(r.programTitle)}</a>
                                 ${r.dateFa ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(r.dateFa)}</div>` : ""}
                               </td>
-                              <td class="ltr" style="font-weight:700; color: ${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">${escapeHtml((r.seatCodes || []).join(", "))}</td>
+                              <td class="ltr" style="font-weight:700; color: ${isInactive ? "var(--text-muted)" : isPending ? "#FFD67A" : "var(--color-acid)"};">${escapeHtml((r.seatCodes || []).join(", "))}</td>
                               <td>${formatToman(r.subtotal)}</td>
-                              <td>${r.discountAmount > 0 ? `<strong style="color:${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">−${formatToman(r.discountAmount)}</strong>` : "—"}</td>
+                              <td>${r.discountAmount > 0 ? `<strong style="color:${isInactive ? "var(--text-muted)" : "var(--color-acid)"};">−${formatToman(r.discountAmount)}</strong>` : "—"}</td>
                               <td>${r.finalAmount === 0 ? `<span class="free-badge">رایگان</span>` : `<strong>${formatToman(r.finalAmount)}</strong>`}</td>
-                              <td>${statusBadge}</td>
+                              <td>
+                                ${statusBadge}
+                                ${r.reviewedAt && !isPending && st !== "cancelled" && r.paymentStatus !== "free_reservation" ? `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">${formatDateFa(r.reviewedAt)}</div>` : ""}
+                              </td>
                               <td style="font-size:0.78rem; color:var(--text-secondary); white-space:nowrap;">${formatDateFa(r.createdAt)}</td>
-                              <td>${isCancelled ? `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>` : `<button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button>`}</td>
+                              <td>
+                                ${(st === "confirmed" || isPending)
+                                  ? `<button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button>`
+                                  : isRejected
+                                    ? `<a href="#/program/${r.programId}" class="btn btn-secondary btn-sm">ثبت‌نام مجدد</a>`
+                                    : `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>`}
+                              </td>
                             </tr>
                           `;
                         }).join("")}
@@ -7336,7 +7712,7 @@
                 const seats = p.seats || [];
                 const activeHallCap = seats.filter(s => s.state !== "unavailable").length || 1;
                 const availCount = seats.filter(s => s.state === "available").length;
-                const reservedCount = seats.filter(s => s.state === "reserved").length;
+                const reservedCount = seats.filter(s => s.state === "pending" || isSeatSoldState(s.state)).length;
                 const totalSeats = seats.length;
                 const curMaxSeats = Number(p.policy?.maxSeatsPerUser) > 0 ? Number(p.policy.maxSeatsPerUser) : activeHallCap;
                 return `
@@ -7636,6 +8012,7 @@
         { id: "pages", label: "رویدادها و جزئیات" },
         { id: "auth", label: "شبکه‌ها و ورود" },
         { id: "chrome", label: "منو، فوتر و SEO" },
+        { id: "payment", label: "پرداخت و تلگرام" },
         { id: "socials", label: `لینک‌های اجتماعی (${toPersianDigits(socialsList.length)})` }
       ];
 
@@ -7772,6 +8149,56 @@
             </div>
           </div>
         `;
+      } else if (subTab === "payment") {
+        const canManageTg = hasPermission(state.user, "users_permissions");
+        const tgSet = state.adminTelegramSettings || {};
+        const linked = Array.isArray(tgSet.linkedAdmins) ? tgSet.linkedAdmins : [];
+        bodyHtml = `
+          <div class="cms-section-card">
+            <div class="cms-section-head">
+              <div>
+                <div class="cms-section-title">اطلاعات کارت‌به‌کارت پرداخت</div>
+                <div class="cms-section-desc">این اطلاعات در صفحه رزرو صندلی کنار بخش آپلود رسید پرداخت به کاربران نمایش داده می‌شود.</div>
+              </div>
+            </div>
+            <div class="admin-form-grid">
+              ${renderCmsField("payment", "cardNumber", "شماره کارت ۱۶ رقمی", { ltr: true, placeholder: "6037-9912-3456-7890" })}
+              ${renderCmsField("payment", "cardHolder", "نام صاحب کارت", { placeholder: "مثلاً نام و نام خانوادگی" })}
+              ${renderCmsField("payment", "bankName", "نام بانک", { placeholder: "مثلاً بانک ملی" })}
+              ${renderCmsField("payment", "note", "توضیح راهنمای واریز و آپلود رسید", { textarea: true, full: true })}
+            </div>
+          </div>
+          ${canManageTg ? `
+            <div class="cms-section-card">
+              <div class="cms-section-head">
+                <div>
+                  <div class="cms-section-title">اتصال ربات تلگرام ادمین‌ها</div>
+                  <div class="cms-section-desc">توکن ربات فقط در Script Properties (کلید <span class="ltr">TELEGRAM_BOT_TOKEN</span>) نگهداری می‌شود و در مرورگر نمایش داده نمی‌شود.</div>
+                </div>
+                <span class="res-status-pill ${tgSet.botTokenConfigured && tgSet.authorizedChatCount > 0 ? "res-status-confirmed" : "res-status-pending"}">
+                  ${tgSet.botTokenConfigured ? (tgSet.authorizedChatCount > 0 ? `✓ متصل (${toPersianDigits(tgSet.authorizedChatCount)} ادمین)` : "نیازمند شناسه چت ادمین") : "توکن ربات تنظیم نشده"}
+                </span>
+              </div>
+              <div class="field-group" style="margin-bottom: var(--sp-3);">
+                <label for="tg-admin-chat-ids-input" class="field-label">شناسه‌های چت تلگرام ادمین‌ها (جداشده با کاما)</label>
+                <input type="text" id="tg-admin-chat-ids-input" class="field-input ltr" value="${escapeHtml(state.adminTelegramDraft !== undefined ? state.adminTelegramDraft : (tgSet.telegramAdminChatIds || ""))}" placeholder="123456789, 987654321" />
+                <span style="font-size:0.75rem; color:var(--text-muted);">ادمین‌ها می‌توانند ربات را استارت بزنند و با دکمه ارسال شماره، به‌صورت خودکار متصل شوند یا شناسه عددی چت‌شان را اینجا وارد کنید.</span>
+              </div>
+              ${linked.length ? `
+                <div style="margin-bottom: var(--sp-3);">
+                  <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:6px;">شماره‌های ادمین متصل‌شده از طریق ربات:</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    ${linked.map(item => `<span class="group-pill"><span class="ltr">${escapeHtml(item.phone)}</span> → <span class="ltr">${escapeHtml(item.chatId)}</span>${item.name ? ` (${escapeHtml(item.name)})` : ""}</span>`).join("")}
+                  </div>
+                </div>
+              ` : ""}
+              ${state.adminTelegramFeedback ? `<div class="feedback-box ${state.adminTelegramFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status" style="margin-bottom: var(--sp-3);">${escapeHtml(state.adminTelegramFeedback.message)}</div>` : ""}
+              <div class="admin-form-actions" style="margin-top:0;">
+                <button type="button" class="btn btn-secondary btn-sm" id="save-telegram-settings-btn" ${state.busy ? "disabled" : ""}>ذخیره شناسه‌های چت تلگرام</button>
+              </div>
+            </div>
+          ` : ""}
+        `;
       } else if (subTab === "socials") {
         bodyHtml = `
           <div class="cms-section-card">
@@ -7875,14 +8302,15 @@
         return `<tr><td colspan="10" class="cell-empty">رزروی با این فیلتر یافت نشد.</td></tr>`;
       }
       return list.map(r => {
-        const isCancelled = r.status === "cancelled";
-        const statusBadge = isCancelled
-          ? `<span class="res-status-pill res-status-cancelled">✕ لغو شده</span>`
-          : r.paymentStatus === "free_reservation"
-            ? `<span class="res-status-pill res-status-confirmed">✓ رایگان</span>`
-            : `<span class="res-status-pill res-status-confirmed">✓ تأیید شده</span>`;
+        const st = String(r.status || "confirmed");
+        const isPending = st === "pending_approval";
+        const isCancelled = st === "cancelled";
+        const isRejected = st === "rejected";
+        const isInactive = isCancelled || isRejected;
+        const statusBadge = getReservationStatusBadgeHtml(r);
+        const tgPill = getTelegramDeliveryPillHtml(r);
         return `
-          <tr class="${isCancelled ? "row-cancelled" : ""}">
+          <tr class="${isInactive ? "row-cancelled" : ""}">
             <td class="cell-primary cell-nowrap" data-label="کد پیگیری">
               <div class="cell-primary-title ltr">${escapeHtml(r.code)}</div>
               <div class="cell-primary-meta">
@@ -7894,6 +8322,7 @@
               <div class="cell-val">
                 <strong>${escapeHtml(r.userName || "بدون نام")}</strong>
                 <div class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(r.userPhone || "—")}</div>
+                ${r.registrationCount > 0 ? `<div style="font-size:0.72rem; color:var(--text-muted);">دفعه ${toPersianDigits(r.registrationCount)}</div>` : ""}
               </div>
             </td>
             <td data-label="رویداد">
@@ -7903,17 +8332,26 @@
               </div>
             </td>
             <td class="cell-nowrap" data-label="صندلی‌ها">
-              <span class="cell-val ltr" style="font-weight:700; color:${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">${escapeHtml((r.seatCodes || []).join(", "))}</span>
+              <span class="cell-val ltr" style="font-weight:700; color:${isInactive ? "var(--text-muted)" : isPending ? "#FFD67A" : "var(--color-acid)"};">${escapeHtml((r.seatCodes || []).join(", "))}</span>
             </td>
             <td class="cell-nowrap" data-label="مبلغ اولیه"><span class="cell-val">${formatToman(r.subtotal)}</span></td>
-            <td class="cell-nowrap" data-label="تخفیف"><span class="cell-val">${r.discountAmount > 0 ? `<strong style="color:${isCancelled ? "var(--text-muted)" : "var(--color-acid)"};">−${formatToman(r.discountAmount)}</strong>` : "—"}</span></td>
+            <td class="cell-nowrap" data-label="تخفیف"><span class="cell-val">${r.discountAmount > 0 ? `<strong style="color:${isInactive ? "var(--text-muted)" : "var(--color-acid)"};">−${formatToman(r.discountAmount)}</strong>` : "—"}</span></td>
             <td class="cell-nowrap" data-label="مبلغ نهایی"><span class="cell-val">${r.finalAmount === 0 ? `<span class="free-badge">رایگان</span>` : `<strong>${formatToman(r.finalAmount)}</strong>`}</span></td>
-            <td class="cell-nowrap" data-label="وضعیت">${statusBadge}</td>
+            <td class="cell-nowrap" data-label="وضعیت">
+              ${statusBadge}
+              ${tgPill ? `<div style="margin-top:3px;">${tgPill}</div>` : ""}
+              ${r.reviewedBy && !isPending && r.paymentStatus !== "free_reservation" && !isCancelled ? `<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(r.reviewedBy)}</div>` : ""}
+            </td>
             <td class="cell-nowrap" data-label="تاریخ ثبت"><span class="cell-val" style="font-size:0.78rem; color:var(--text-secondary);">${formatDateFa(r.createdAt)}</span></td>
-            <td class="cell-actions${isCancelled ? " is-empty" : ""}" data-label="عملیات">
-              ${!isCancelled
-                ? `<div class="admin-row-actions"><button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button></div>`
-                : `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>`}
+            <td class="cell-actions${isInactive ? " is-empty" : ""}" data-label="عملیات">
+              ${isPending
+                ? `<div class="admin-row-actions">
+                    <button type="button" class="btn btn-approve-sm" data-approve-res="${escapeHtml(r.code)}" ${state.busy ? "disabled" : ""}>✓ تایید</button>
+                    <button type="button" class="btn btn-danger btn-sm" style="min-height:36px; padding:0 10px; font-size:0.78rem;" data-reject-res="${escapeHtml(r.code)}" ${state.busy ? "disabled" : ""}>✕ رد</button>
+                  </div>`
+                : st === "confirmed"
+                  ? `<div class="admin-row-actions"><button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button></div>`
+                  : `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>`}
             </td>
           </tr>
         `;
@@ -7922,24 +8360,25 @@
 
     function renderAdminReservationsTab() {
       const all = state.adminReservations || [];
+      const pending = all.filter(r => r.status === "pending_approval");
       const confirmed = all.filter(r => (r.status || "confirmed") === "confirmed");
+      const rejected = all.filter(r => r.status === "rejected");
       const cancelled = all.filter(r => r.status === "cancelled");
       const totalRevenue = confirmed.reduce((s, r) => s + (Number(r.finalAmount) || 0), 0);
-      const totalDiscount = confirmed.reduce((s, r) => s + (Number(r.discountAmount) || 0), 0);
       const filtered = getFilteredAdminReservations();
 
       return `
         <div class="admin-section-head">
           <div class="admin-section-head-text">
-            <h2 class="section-heading">مدیریت رزروهای کاربران</h2>
-            <p class="admin-section-desc">با لغو رزرو، صندلی‌ها بلافاصله آزاد و سهمیه تخفیف بازگردانده می‌شود.</p>
+            <h2 class="section-heading">مدیریت رزروها و تایید پرداخت‌ها</h2>
+            <p class="admin-section-desc">رسیدهای پرداخت به تلگرام ادمین‌ها ارسال می‌شوند و هم از تلگرام و هم از همین پنل قابل تایید یا رد هستند. با رد یا لغو، صندلی‌ها بلافاصله آزاد می‌شوند.</p>
           </div>
         </div>
         <div class="admin-stats-strip admin-stats-strip--4">
-          <div class="admin-stat-tile"><div class="admin-stat-label">رزروهای تأییدشده</div><div class="admin-stat-val">${toPersianDigits(confirmed.length)} مورد</div></div>
-          <div class="admin-stat-tile"><div class="admin-stat-label">رزروهای لغوشده</div><div class="admin-stat-val">${toPersianDigits(cancelled.length)} مورد</div></div>
-          <div class="admin-stat-tile"><div class="admin-stat-label">جمع مبلغ نهایی (تأییدشده)</div><div class="admin-stat-val" style="color:var(--color-acid);">${formatToman(totalRevenue)}</div></div>
-          <div class="admin-stat-tile"><div class="admin-stat-label">جمع تخفیف اعمال‌شده</div><div class="admin-stat-val">${formatToman(totalDiscount)}</div></div>
+          <div class="admin-stat-tile"><div class="admin-stat-label">در انتظار تأیید پرداخت</div><div class="admin-stat-val" style="color:#FFD67A;">${toPersianDigits(pending.length)} مورد</div></div>
+          <div class="admin-stat-tile"><div class="admin-stat-label">تأیید و تکمیل‌شده</div><div class="admin-stat-val" style="color:#7BE3A5;">${toPersianDigits(confirmed.length)} مورد</div></div>
+          <div class="admin-stat-tile"><div class="admin-stat-label">رد / لغو شده</div><div class="admin-stat-val">${toPersianDigits(rejected.length + cancelled.length)} مورد</div></div>
+          <div class="admin-stat-tile"><div class="admin-stat-label">جمع فروش تأییدشده</div><div class="admin-stat-val" style="color:var(--color-acid);">${formatToman(totalRevenue)}</div></div>
         </div>
         <div class="admin-toolbar">
           <div class="admin-toolbar-search">
@@ -7948,7 +8387,9 @@
           <div class="admin-toolbar-selects">
             <select id="admin-res-filter" class="filter-select" aria-label="فیلتر وضعیت رزرو">
               <option value="all" ${state.adminResFilter === "all" ? "selected" : ""}>همه وضعیت‌ها (${toPersianDigits(all.length)})</option>
-              <option value="confirmed" ${state.adminResFilter === "confirmed" ? "selected" : ""}>تأییدشده (${toPersianDigits(confirmed.length)})</option>
+              <option value="pending_approval" ${state.adminResFilter === "pending_approval" ? "selected" : ""}>در انتظار تأیید (${toPersianDigits(pending.length)})</option>
+              <option value="confirmed" ${state.adminResFilter === "confirmed" ? "selected" : ""}>تکمیل‌شده (${toPersianDigits(confirmed.length)})</option>
+              <option value="rejected" ${state.adminResFilter === "rejected" ? "selected" : ""}>ردشده (${toPersianDigits(rejected.length)})</option>
               <option value="cancelled" ${state.adminResFilter === "cancelled" ? "selected" : ""}>لغوشده (${toPersianDigits(cancelled.length)})</option>
             </select>
           </div>
@@ -8395,7 +8836,7 @@
       const prog = state.programs.find(p => p.id === progId);
       if (!prog) return;
       const selected = state.selectedSeatsByProgram[progId] || [];
-      const userExistingReservation = state.user ? state.reservations.find(r => r.programId === prog.id && r.status !== "cancelled") : null;
+      const userExistingReservation = state.user ? state.reservations.find(r => r.programId === prog.id && (r.status === "confirmed" || r.status === "pending_approval")) : null;
 
       // Update error slot without recreating seat buttons
       const errorSlot = document.getElementById("seat-error-slot");
@@ -8415,7 +8856,8 @@
         const disabled = seat.state !== "available" || Boolean(userExistingReservation);
         let cls = "seat-btn", mark = "";
         if (isSel) { cls += " is-selected"; mark = "✓"; }
-        else if (seat.state === "reserved") { cls += " is-reserved"; mark = "■"; }
+        else if (seat.state === "pending") { cls += " is-pending"; mark = "◷"; }
+        else if (isSeatSoldState(seat.state)) { cls += " is-sold"; mark = "■"; }
         else if (seat.state === "unavailable") { cls += " is-unavailable"; mark = "✕"; }
         else if (seat.state === "held") { cls += " is-held"; mark = "◷"; }
         if (btn.className !== cls) btn.className = cls;
@@ -8507,6 +8949,36 @@
 
       const confirmBtn = panel.querySelector("#confirm-reservation-btn");
       if (confirmBtn) confirmBtn.addEventListener("click", () => handleConfirmReservation(confirmBtn.getAttribute("data-program-id")));
+
+      const copyCardBtn = panel.querySelector("#copy-card-number-btn");
+      if (copyCardBtn) copyCardBtn.addEventListener("click", () => {
+        copyTextToClipboard(copyCardBtn.getAttribute("data-card-num") || "", "شماره کارت کپی شد.");
+      });
+
+      const receiptInput = panel.querySelector("#receipt-file-input");
+      if (receiptInput) receiptInput.addEventListener("change", async (e) => {
+        const pid = receiptInput.getAttribute("data-program-id");
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        state.receiptErrorByProgram[pid] = null;
+        try {
+          const compressed = await compressReceiptImageToBase64(file);
+          state.receiptByProgram[pid] = compressed;
+          showToast("تصویر رسید پرداخت آماده ارسال است.");
+        } catch (err) {
+          delete state.receiptByProgram[pid];
+          state.receiptErrorByProgram[pid] = err.message || "خطا در پردازش تصویر رسید.";
+        }
+        updateSeatBookingUI(pid);
+      });
+
+      const removeReceiptBtn = panel.querySelector("#remove-receipt-btn");
+      if (removeReceiptBtn) removeReceiptBtn.addEventListener("click", () => {
+        const pid = removeReceiptBtn.getAttribute("data-program-id");
+        delete state.receiptByProgram[pid];
+        state.receiptErrorByProgram[pid] = null;
+        updateSeatBookingUI(pid);
+      });
     }
 
     let homeSliderResizeHandler = null;
@@ -8773,6 +9245,9 @@
         state.adminSocialsDraft = null;
         state.adminContentFeedback = null;
         state.adminSocialsFeedback = null;
+        state.adminTelegramSettings = { botTokenConfigured: false, telegramAdminChatIds: "", authorizedChatCount: 0, linkedAdmins: [] };
+        state.adminTelegramDraft = "";
+        state.adminTelegramFeedback = null;
         state.adminEditProgramModal = null;
         state.adminPermissionModal = null;
         state.adminLayoutModal = null;
@@ -8962,7 +9437,7 @@
         const prog = state.programs.find(p => p.id === pid);
         if (!prog) return;
         const reservedCodes = (prog.seats || [])
-          .filter(s => s.state === "reserved" || s.state === "held")
+          .filter(s => s.state === "reserved" || s.state === "sold" || s.state === "pending" || s.state === "held")
           .map(s => String(s.code).toUpperCase());
         state.adminLayoutModal = {
           programId: prog.id,
@@ -8980,7 +9455,7 @@
         const pid = btn.getAttribute("data-delete-program");
         const prog = state.programs.find(p => p.id === pid);
         if (!prog) return;
-        const reservedCount = (prog.seats || []).filter(s => s.state === "reserved").length;
+        const reservedCount = (prog.seats || []).filter(s => s.state === "pending" || isSeatSoldState(s.state)).length;
         state.adminDeleteModal = {
           programId: prog.id,
           titleFa: prog.film?.titleFa || prog.id,
@@ -9405,13 +9880,51 @@
         render();
       });
 
+      // Admin Telegram Settings binding
+      const tgInput = document.getElementById("tg-admin-chat-ids-input");
+      if (tgInput) tgInput.addEventListener("input", (e) => {
+        state.adminTelegramDraft = e.target.value;
+      });
+      document.getElementById("save-telegram-settings-btn")?.addEventListener("click", async () => {
+        state.busy = true;
+        state.adminTelegramFeedback = null;
+        render();
+        try {
+          const res = await gasPost("adminSaveTelegramSettings", {
+            telegramAdminChatIds: state.adminTelegramDraft !== undefined ? state.adminTelegramDraft : (document.getElementById("tg-admin-chat-ids-input")?.value || "")
+          });
+          if (!res.ok) throw new Error(res.error || "ذخیره تنظیمات تلگرام ناموفق بود.");
+          state.adminTelegramSettings = {
+            ...(state.adminTelegramSettings || {}),
+            telegramAdminChatIds: res.telegramAdminChatIds || "",
+            authorizedChatCount: Number(res.authorizedChatCount) || 0,
+            botTokenConfigured: state.adminTelegramSettings?.botTokenConfigured || false
+          };
+          state.adminTelegramDraft = res.telegramAdminChatIds || "";
+          state.adminTelegramFeedback = { type: "success", message: "شناسه‌های چت تلگرام ادمین‌ها با موفقیت ذخیره شدند." };
+          showToast("تنظیمات تلگرام ذخیره شد.");
+        } catch (err) {
+          state.adminTelegramFeedback = { type: "error", message: err.message || "خطا در ذخیره تنظیمات تلگرام." };
+        } finally {
+          state.busy = false;
+          render();
+        }
+      });
+
       // Admin Reservations bindings
+      const bindResRowActions = (rootEl) => {
+        if (!rootEl) return;
+        rootEl.querySelectorAll("[data-cancel-res]").forEach(btn => btn.addEventListener("click", () => handleCancelReservation(btn.getAttribute("data-cancel-res"))));
+        rootEl.querySelectorAll("[data-approve-res]").forEach(btn => btn.addEventListener("click", () => handleApproveReservation(btn.getAttribute("data-approve-res"))));
+        rootEl.querySelectorAll("[data-reject-res]").forEach(btn => btn.addEventListener("click", () => handleRejectReservation(btn.getAttribute("data-reject-res"))));
+      };
       const refreshResTable = () => {
         const tbody = document.getElementById("admin-res-tbody");
         if (!tbody) return;
         tbody.innerHTML = renderAdminReservationsTableBody(getFilteredAdminReservations());
-        tbody.querySelectorAll("[data-cancel-res]").forEach(btn => btn.addEventListener("click", () => handleCancelReservation(btn.getAttribute("data-cancel-res"))));
+        bindResRowActions(tbody);
       };
+      bindResRowActions(document.getElementById("admin-res-tbody"));
       document.getElementById("admin-res-search")?.addEventListener("input", (e) => {
         state.adminResSearch = e.target.value;
         refreshResTable();
@@ -10354,13 +10867,32 @@
         navigate("#/account");
         return;
       }
-      state.busy = true; state.seatError = null; render();
+      const prog = state.programs.find(p => p.id === progId);
+      const serverPricing = state.pricingByProgram[progId];
+      const estimatedFinal = serverPricing ? serverPricing.finalAmount : ((prog?.seatPrice !== undefined ? Number(prog.seatPrice) : 250000) * selected.length);
+      const needsReceipt = estimatedFinal > 0;
+      const receipt = state.receiptByProgram[progId] || null;
+      if (needsReceipt && !receipt) {
+        state.receiptErrorByProgram[progId] = "لطفاً پس از واریز مبلغ به شماره کارت، عکس رسید پرداخت را آپلود کنید.";
+        state.seatError = "آپلود عکس رسید پرداخت برای ثبت رزرو الزامی است.";
+        updateSeatBookingUI(progId);
+        document.getElementById("receipt-file-input")?.closest(".payment-card-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      state.busy = true; state.seatError = null; state.receiptErrorByProgram[progId] = null; render();
       try {
-        const res = await gasPost("reserveSeats", {
+        const payload = {
           programId: progId,
           seatCodes: selected,
           couponCode: state.couponByProgram[progId] || ""
-        });
+        };
+        if (needsReceipt && receipt) {
+          payload.receiptImageBase64 = receipt.base64;
+          payload.receiptMimeType = receipt.mimeType;
+          payload.receiptFileName = receipt.fileName;
+        }
+        const res = await gasPost("reserveSeats", payload);
         if (!res.ok) {
           if (res.code === "profile_incomplete") {
             state.pendingReservation = { programId: progId, seatCodes: [...selected], couponCode: state.couponByProgram[progId] || "" };
@@ -10371,27 +10903,71 @@
             navigate("#/account");
             return;
           }
+          if (res.code === "receipt_required" || res.code === "invalid_receipt" || res.code === "receipt_too_large") {
+            state.receiptErrorByProgram[progId] = res.error;
+          }
           state.seatError = res.error || "ثبت رزرو ناموفق بود.";
           if (res.conflicts) await refreshProgramSeats(progId);
           return;
         }
         state.selectedSeatsByProgram[progId] = [];
         state.couponByProgram[progId] = "";
+        delete state.receiptByProgram[progId];
+        delete state.receiptErrorByProgram[progId];
         delete state.pricingByProgram[progId];
         state.pendingReservation = null;
-        applySeatStatesInProgram(progId, res.seatCodes || selected, "reserved");
+        const committedSeatState = res.seatState || (res.paymentStatus === "free_reservation" ? "sold" : "pending");
+        applySeatStatesInProgram(progId, res.seatCodes || selected, committedSeatState);
         if (res.reservation) {
           state.reservations = [res.reservation, ...(state.reservations || [])];
           if (state.adminLoaded) state.adminReservations = [res.reservation, ...(state.adminReservations || [])];
         } else {
           loadBootstrap({ silent: true, includeAdmin: false });
         }
-        showToast(res.paymentStatus === "free_reservation" ? `رزرو رایگان با کد ${res.bookingCode} ثبت شد.` : `رزرو با کد ${res.bookingCode} ثبت شد.`);
+        if (res.paymentStatus === "free_reservation") {
+          showToast(`رزرو رایگان با کد ${res.bookingCode} ثبت و تکمیل شد.`);
+        } else if (res.telegramDeliveryStatus === "sent" || res.telegramDeliveryStatus === "partial") {
+          showToast(`رسید پرداخت برای ادمین ارسال شد. کد پیگیری: ${res.bookingCode}`);
+        } else {
+          showToast(`رزرو موقت ثبت شد (${res.bookingCode}) و در انتظار تأیید ادمین است.`);
+        }
       } catch (err) {
         state.seatError = err.message;
       } finally {
         state.busy = false; render();
       }
+    }
+
+    async function handleApproveReservation(bookingCode) {
+      state.busy = true; render();
+      try {
+        const res = await gasPost("adminApproveReservation", { bookingCode });
+        if (!res.ok) throw new Error(res.error || "تأیید پرداخت ناموفق بود.");
+        const patch = { status: "confirmed", paymentStatus: "paid", reviewedBy: res.reviewedBy || "", reviewedAt: res.reviewedAt || "", approvalSource: res.approvalSource || "admin_panel" };
+        state.adminReservations = (state.adminReservations || []).map(r => r.code === bookingCode ? { ...r, ...patch } : r);
+        state.reservations = (state.reservations || []).map(r => r.code === bookingCode ? { ...r, ...patch } : r);
+        if (res.programId && Array.isArray(res.seatCodes)) {
+          applySeatStatesInProgram(res.programId, res.seatCodes, "sold");
+        }
+        showToast(`پرداخت ${bookingCode} تأیید شد و صندلی‌ها فروخته شدند.`);
+      } catch (err) { showToast(err.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    async function handleRejectReservation(bookingCode) {
+      state.busy = true; render();
+      try {
+        const res = await gasPost("adminRejectReservation", { bookingCode });
+        if (!res.ok) throw new Error(res.error || "رد پرداخت ناموفق بود.");
+        const patch = { status: "rejected", paymentStatus: "rejected", reviewedBy: res.reviewedBy || "", reviewedAt: res.reviewedAt || "", approvalSource: res.approvalSource || "admin_panel" };
+        state.adminReservations = (state.adminReservations || []).map(r => r.code === bookingCode ? { ...r, ...patch } : r);
+        state.reservations = (state.reservations || []).map(r => r.code === bookingCode ? { ...r, ...patch } : r);
+        if (res.programId && Array.isArray(res.releasedSeats)) {
+          applySeatStatesInProgram(res.programId, res.releasedSeats, "available");
+        }
+        showToast(`پرداخت ${bookingCode} رد شد و صندلی‌ها دوباره آزاد شدند.`);
+      } catch (err) { showToast(err.message); }
+      finally { state.busy = false; render(); }
     }
 
     async function handleCancelReservation(bookingCode) {
