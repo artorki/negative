@@ -8661,49 +8661,79 @@
       const selUsers = (getRuleVal("specific_users") || []).join(", ");
       return `
         <form id="discount-editor-form" class="admin-panel-card" novalidate>
-          <h3 style="font-size: var(--text-h3); font-weight:800; margin-bottom: var(--sp-4);">${editing ? `ویرایش: ${escapeHtml(editing.title)}` : "تعریف تخفیف جدید"}</h3>
-          <div class="admin-form-grid">
-            <div class="field-group"><label class="field-label">عنوان تخفیف *</label><input id="df-title" class="field-input" required value="${escapeHtml(d.title)}" /></div>
-            <div class="field-group"><label class="field-label">توضیح کوتاه برای مخاطب</label><input id="df-desc" class="field-input" value="${escapeHtml(d.description || "")}" /></div>
-            <div class="field-group"><label class="field-label">روش اعمال</label><select id="df-method" class="field-input"><option value="manual_code" ${d.applicationMethod === "manual_code" ? "selected" : ""}>کد دستی</option><option value="automatic" ${d.applicationMethod === "automatic" ? "selected" : ""}>تخفیف خودکار</option></select></div>
-            <div class="field-group" id="df-code-wrap" style="${d.applicationMethod === "automatic" ? "display:none;" : ""}"><label class="field-label">کد تخفیف</label><input id="df-code" class="field-input ltr" value="${escapeHtml(d.code || "")}" /></div>
-            <div class="field-group"><label class="field-label">نوع</label><select id="df-type" class="field-input"><option value="percentage" ${d.discountType === "percentage" ? "selected" : ""}>درصدی (%)</option><option value="fixed" ${d.discountType === "fixed" ? "selected" : ""}>مبلغ ثابت (تومان)</option></select></div>
-            <div class="field-group"><label class="field-label">مقدار *</label><input id="df-value" type="number" min="0" class="field-input ltr" required value="${escapeHtml(d.discountValue)}" /></div>
-            <div class="field-group"><label class="field-label">حداکثر مبلغ تخفیف (تومان)</label><input id="df-max-disc" type="number" min="0" class="field-input ltr" value="${escapeHtml(d.maxDiscountAmount ?? "")}" /></div>
-            <div class="field-group"><label class="field-label">وضعیت</label><select id="df-status" class="field-input"><option value="active" ${d.status === "active" ? "selected" : ""}>فعال</option><option value="inactive" ${d.status === "inactive" ? "selected" : ""}>غیرفعال</option></select></div>
+          <div class="admin-block-head" style="margin-bottom: var(--sp-4);">
+            <div>
+              <h3 class="admin-block-title">${editing ? `ویرایش: ${escapeHtml(editing.title)}` : "تعریف تخفیف جدید"}</h3>
+              <p class="admin-block-desc">مشخصات اصلی، نحوه اعمال و محدودیت‌ها را در بخش‌های زیر تنظیم کنید.</p>
+            </div>
           </div>
 
-          <details class="progressive-section" ${d.programScopeType === "specific" ? "open" : ""}>
-            <summary>محدوده رویدادها (اختیاری) <span>▾</span></summary>
-            <select id="df-scope-type" class="field-input" style="max-width:260px; margin-bottom:var(--sp-3);"><option value="all" ${d.programScopeType === "all" ? "selected" : ""}>تمام رویدادها</option><option value="specific" ${d.programScopeType === "specific" ? "selected" : ""}>رویدادهای منتخب</option></select>
-            <div class="checkbox-grid">${state.programs.map(p => `<label class="checkbox-pill"><input type="checkbox" name="df-prog" value="${p.id}" ${(d.programIds || []).includes(p.id) ? "checked" : ""} /><span>${escapeHtml(p.film.titleFa)}</span></label>`).join("")}</div>
-          </details>
-
-          <details class="progressive-section" ${(d.rules || []).length ? "open" : ""}>
-            <summary>شرایط مخاطبان و رزرو (AND/OR) <span>▾</span></summary>
-            <div class="admin-form-grid" style="margin-bottom:var(--sp-3);">
-              <div class="field-group"><label class="field-label">منطق شرط‌ها</label><select id="df-logic" class="field-input"><option value="AND" ${d.conditionLogic === "AND" ? "selected" : ""}>AND (همه شرط‌ها)</option><option value="OR" ${d.conditionLogic === "OR" ? "selected" : ""}>OR (حداقل یک شرط)</option></select></div>
-              <div class="field-group"><label class="field-label">سیاست ترکیب</label><select id="df-stacking" class="field-input"><option value="best_only" ${d.stackingPolicy === "best_only" ? "selected" : ""}>بهترین تخفیف (پیش‌فرض)</option><option value="stackable" ${d.stackingPolicy === "stackable" ? "selected" : ""}>قابل ترکیب</option></select></div>
+          <div class="admin-form-section">
+            <div class="admin-form-section-head">
+              <div class="admin-form-section-title">۱. مشخصات اصلی و مقدار تخفیف</div>
+              <span class="admin-form-section-desc">عنوان، روش اعمال، نوع و سقف مبلغ</span>
             </div>
-            <div class="checkbox-grid" style="margin-bottom:var(--sp-3);">${state.adminGroups.map(g => `<label class="checkbox-pill"><input type="checkbox" name="df-group" value="${g.id}" ${selGroups.includes(g.id) ? "checked" : ""} /><span>${escapeHtml(g.name)}</span></label>`).join("")}</div>
             <div class="admin-form-grid">
-              <div class="field-group"><label class="field-label">شماره موبایل کاربران مشخص (با ویرگول)</label><input id="df-users" class="field-input ltr" placeholder="09123456789, 09351112233" value="${escapeHtml(selUsers)}" /></div>
-              <div class="field-group"><label class="field-label">حداقل رزرو قبلی</label><input id="df-min-prior" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_prior_reservations") || "")}" /></div>
-              <div class="field-group"><label class="field-label">حداقل تعداد صندلی</label><input id="df-min-seats" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_seats") || "")}" /></div>
-              <div class="field-group"><label class="field-label">حداقل مبلغ رزرو (تومان)</label><input id="df-min-sub" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_subtotal") || "")}" /></div>
+              <div class="field-group"><label for="df-title" class="field-label">عنوان تخفیف *</label><input id="df-title" class="field-input" required value="${escapeHtml(d.title)}" /></div>
+              <div class="field-group"><label for="df-status" class="field-label">وضعیت</label><select id="df-status" class="field-input"><option value="active" ${d.status === "active" ? "selected" : ""}>فعال</option><option value="inactive" ${d.status === "inactive" ? "selected" : ""}>غیرفعال</option></select></div>
+              <div class="field-group admin-field-full"><label for="df-desc" class="field-label">توضیح کوتاه برای مخاطب</label><input id="df-desc" class="field-input" value="${escapeHtml(d.description || "")}" /></div>
             </div>
-            <label class="checkbox-pill" style="margin-top:var(--sp-3);"><input type="checkbox" id="df-first-res" ${getRuleVal("first_reservation") ? "checked" : ""} /><span>فقط برای اولین رزرو کاربر</span></label>
-          </details>
-
-          <details class="progressive-section" ${(d.startsAt || d.expiresAt || d.maxTotalUses || d.maxUsesPerUser) ? "open" : ""}>
-            <summary>محدودیت زمانی و سقف استفاده (اختیاری) <span>▾</span></summary>
+            <div class="admin-form-subhead">روش اعمال و محاسبه</div>
             <div class="admin-form-grid">
-              <div class="field-group"><label class="field-label">تاریخ شروع</label><input id="df-starts" type="date" class="field-input ltr" value="${escapeHtml((d.startsAt || "").slice(0,10))}" /></div>
-              <div class="field-group"><label class="field-label">تاریخ انقضا</label><input id="df-expires" type="date" class="field-input ltr" value="${escapeHtml((d.expiresAt || "").slice(0,10))}" /></div>
-              <div class="field-group"><label class="field-label">حداکثر استفاده کلی</label><input id="df-max-total" type="number" min="1" class="field-input ltr" value="${escapeHtml(d.maxTotalUses ?? "")}" /></div>
-              <div class="field-group"><label class="field-label">حداکثر برای هر کاربر</label><input id="df-max-user" type="number" min="1" class="field-input ltr" value="${escapeHtml(d.maxUsesPerUser ?? "")}" /></div>
+              <div class="field-group"><label for="df-method" class="field-label">روش اعمال</label><select id="df-method" class="field-input"><option value="manual_code" ${d.applicationMethod === "manual_code" ? "selected" : ""}>کد دستی</option><option value="automatic" ${d.applicationMethod === "automatic" ? "selected" : ""}>تخفیف خودکار</option></select></div>
+              <div class="field-group" id="df-code-wrap" style="${d.applicationMethod === "automatic" ? "display:none;" : ""}"><label for="df-code" class="field-label">کد تخفیف</label><input id="df-code" class="field-input ltr" value="${escapeHtml(d.code || "")}" /></div>
+              <div class="field-group"><label for="df-type" class="field-label">نوع تخفیف</label><select id="df-type" class="field-input"><option value="percentage" ${d.discountType === "percentage" ? "selected" : ""}>درصدی (%)</option><option value="fixed" ${d.discountType === "fixed" ? "selected" : ""}>مبلغ ثابت (تومان)</option></select></div>
+              <div class="field-group"><label for="df-value" class="field-label">مقدار *</label><input id="df-value" type="number" min="0" class="field-input ltr" required value="${escapeHtml(d.discountValue)}" /></div>
+              <div class="field-group"><label for="df-max-disc" class="field-label">حداکثر مبلغ تخفیف (تومان)</label><input id="df-max-disc" type="number" min="0" class="field-input ltr" value="${escapeHtml(d.maxDiscountAmount ?? "")}" /></div>
             </div>
-          </details>
+          </div>
+
+          <div class="admin-form-section">
+            <div class="admin-form-section-head">
+              <div class="admin-form-section-title">۲. محدوده، شرایط و سقف مصرف</div>
+              <span class="admin-form-section-desc">تنظیمات اختیاری برای هدفمندسازی تخفیف</span>
+            </div>
+
+            <details class="progressive-section" ${d.programScopeType === "specific" ? "open" : ""}>
+              <summary>محدوده رویدادها (اختیاری) <span>▾</span></summary>
+              <div class="field-group" style="max-width:280px; margin-bottom:var(--sp-3);">
+                <label for="df-scope-type" class="field-label">شمول رویدادها</label>
+                <select id="df-scope-type" class="field-input"><option value="all" ${d.programScopeType === "all" ? "selected" : ""}>تمام رویدادها</option><option value="specific" ${d.programScopeType === "specific" ? "selected" : ""}>رویدادهای منتخب</option></select>
+              </div>
+              <div class="checkbox-grid">${state.programs.map(p => `<label class="checkbox-pill"><input type="checkbox" name="df-prog" value="${p.id}" ${(d.programIds || []).includes(p.id) ? "checked" : ""} /><span>${escapeHtml(p.film.titleFa)}</span></label>`).join("")}</div>
+            </details>
+
+            <details class="progressive-section" ${(d.rules || []).length ? "open" : ""}>
+              <summary>شرایط مخاطبان و رزرو (AND/OR) <span>▾</span></summary>
+              <div class="admin-form-subhead">منطق و ترکیب تخفیف‌ها</div>
+              <div class="admin-form-grid" style="margin-bottom:var(--sp-3);">
+                <div class="field-group"><label for="df-logic" class="field-label">منطق شرط‌ها</label><select id="df-logic" class="field-input"><option value="AND" ${d.conditionLogic === "AND" ? "selected" : ""}>AND (همه شرط‌ها)</option><option value="OR" ${d.conditionLogic === "OR" ? "selected" : ""}>OR (حداقل یک شرط)</option></select></div>
+                <div class="field-group"><label for="df-stacking" class="field-label">سیاست ترکیب</label><select id="df-stacking" class="field-input"><option value="best_only" ${d.stackingPolicy === "best_only" ? "selected" : ""}>بهترین تخفیف (پیش‌فرض)</option><option value="stackable" ${d.stackingPolicy === "stackable" ? "selected" : ""}>قابل ترکیب</option></select></div>
+              </div>
+              ${state.adminGroups.length ? `
+                <div class="admin-form-subhead">گروه‌های مخاطبان مجاز</div>
+                <div class="checkbox-grid" style="margin-bottom:var(--sp-3);">${state.adminGroups.map(g => `<label class="checkbox-pill"><input type="checkbox" name="df-group" value="${g.id}" ${selGroups.includes(g.id) ? "checked" : ""} /><span>${escapeHtml(g.name)}</span></label>`).join("")}</div>
+              ` : ""}
+              <div class="admin-form-subhead">محدودیت کاربران و حداقل‌های رزرو</div>
+              <div class="admin-form-grid">
+                <div class="field-group"><label for="df-users" class="field-label">شماره موبایل کاربران مشخص (با ویرگول)</label><input id="df-users" class="field-input ltr" placeholder="09123456789, 09351112233" value="${escapeHtml(selUsers)}" /></div>
+                <div class="field-group"><label for="df-min-prior" class="field-label">حداقل رزرو قبلی</label><input id="df-min-prior" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_prior_reservations") || "")}" /></div>
+                <div class="field-group"><label for="df-min-seats" class="field-label">حداقل تعداد صندلی</label><input id="df-min-seats" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_seats") || "")}" /></div>
+                <div class="field-group"><label for="df-min-sub" class="field-label">حداقل مبلغ رزرو (تومان)</label><input id="df-min-sub" type="number" min="0" class="field-input ltr" value="${escapeHtml(getRuleVal("min_subtotal") || "")}" /></div>
+              </div>
+              <label class="checkbox-pill" style="margin-top:var(--sp-3);"><input type="checkbox" id="df-first-res" ${getRuleVal("first_reservation") ? "checked" : ""} /><span>فقط برای اولین رزرو کاربر</span></label>
+            </details>
+
+            <details class="progressive-section" ${(d.startsAt || d.expiresAt || d.maxTotalUses || d.maxUsesPerUser) ? "open" : ""}>
+              <summary>محدودیت زمانی و سقف استفاده (اختیاری) <span>▾</span></summary>
+              <div class="admin-form-grid">
+                <div class="field-group"><label for="df-starts" class="field-label">تاریخ شروع</label><input id="df-starts" type="date" class="field-input ltr" value="${escapeHtml((d.startsAt || "").slice(0,10))}" /></div>
+                <div class="field-group"><label for="df-expires" class="field-label">تاریخ انقضا</label><input id="df-expires" type="date" class="field-input ltr" value="${escapeHtml((d.expiresAt || "").slice(0,10))}" /></div>
+                <div class="field-group"><label for="df-max-total" class="field-label">حداکثر استفاده کلی</label><input id="df-max-total" type="number" min="1" class="field-input ltr" value="${escapeHtml(d.maxTotalUses ?? "")}" /></div>
+                <div class="field-group"><label for="df-max-user" class="field-label">حداکثر برای هر کاربر</label><input id="df-max-user" type="number" min="1" class="field-input ltr" value="${escapeHtml(d.maxUsesPerUser ?? "")}" /></div>
+              </div>
+            </details>
+          </div>
 
           <div class="rule-preview-box"><strong>خلاصه شرایط پیش از ذخیره:</strong><div id="df-live-preview-text" style="margin-top:4px; color:var(--text-secondary);">${escapeHtml(summarizeDiscountRulesHuman(d))}</div></div>
           <div class="admin-form-actions">
@@ -8714,45 +8744,111 @@
       `;
     }
 
+    function getFilteredAdminGroupUsers() {
+      const q = normalizeDigits(state.adminGroupUserSearch || "").trim().toLowerCase();
+      return (state.adminUsers || []).filter(u => {
+        if (!q) return true;
+        const hay = `${u.name || ""} ${u.firstName || ""} ${u.lastName || ""} ${u.phone || ""} ${u.email || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderAdminGroupUsersTableBody(list) {
+      const hasGroups = state.adminGroups.length > 0;
+      if (!list.length) {
+        return `<tr><td colspan="4" class="cell-empty">${(state.adminUsers || []).length ? "کاربری با این جستجو یافت نشد." : "هنوز کاربری ثبت نشده است."}</td></tr>`;
+      }
+      return list.map(u => `
+        <tr>
+          <td class="cell-check" data-label="انتخاب">
+            <input type="checkbox" class="admin-check-input" data-bulk-user="${u.id}" aria-label="انتخاب ${escapeHtml(u.name || u.phone || "کاربر")}" ${state.adminBulkSelectedUsers.includes(u.id) ? "checked" : ""} />
+          </td>
+          <td class="cell-primary" data-label="کاربر">
+            <div class="cell-primary-title">${escapeHtml(u.name || "بدون نام")}</div>
+            <div class="cell-primary-meta">
+              <span class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(u.phone || u.email || "—")}</span>
+              ${u.role === "admin" ? `<span class="group-pill role-badge-admin" style="font-size:0.68rem;">مدیر</span>` : u.role === "staff" ? `<span class="group-pill role-badge-staff" style="font-size:0.68rem;">همکار</span>` : ""}
+              ${!u.profileCompleted ? `<span class="group-pill badge-incomplete" style="font-size:0.68rem;">ناقص</span>` : ""}
+            </div>
+          </td>
+          <td class="cell-stack" data-label="گروه‌های فعلی">
+            <div class="cell-val" style="display:flex; flex-wrap:wrap; gap:5px;">
+              ${(u.groupIds || []).length ? (u.groupIds || []).map(gid => `<span class="group-pill">${escapeHtml(getAdminGroupName(gid))}</span>`).join("") : `<span style="color:var(--text-muted); font-size:0.8rem;">بدون گروه</span>`}
+            </div>
+          </td>
+          <td class="cell-stack" data-label="تخصیص سریع">
+            <div class="admin-group-assign-grid">
+              ${hasGroups ? state.adminGroups.map(g => {
+                const has = (u.groupIds || []).includes(g.id);
+                return `<button type="button" class="btn ${has ? "btn-primary" : "btn-secondary"} btn-sm admin-group-toggle-btn" data-toggle-user-group="${u.id}|${g.id}">${has ? "✓ " : "+ "}${escapeHtml(g.name)}</button>`;
+              }).join("") : `<span style="color:var(--text-muted); font-size:0.8rem;">گروهی برای تخصیص وجود ندارد.</span>`}
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
     function renderAdminGroupsTab() {
       const hasGroups = state.adminGroups.length > 0;
       const selectedCount = state.adminBulkSelectedUsers.length;
+      const filteredUsers = getFilteredAdminGroupUsers();
       return `
         <div class="admin-section-head">
           <div class="admin-section-head-text">
             <h2 class="section-heading">مدیریت گروه‌های مخاطبان</h2>
-            <p class="admin-section-desc">گروه‌ها را تعریف کنید تا تخفیف‌های هدفمند را فقط به اعضای مشخصی اختصاص دهید.</p>
+            <p class="admin-section-desc">ابتدا گروه‌ها را تعریف کنید و سپس کاربران را به‌صورت تکی یا گروهی عضو نمایید تا تخفیف‌های هدفمند بسازید.</p>
           </div>
         </div>
-        <form id="add-group-form" class="admin-panel-card admin-inline-form">
-          <div class="field-group"><label for="new-group-name" class="field-label">نام گروه جدید *</label><input id="new-group-name" class="field-input" required placeholder="مثلاً اعضای ویژه" /></div>
-          <div class="field-group"><label for="new-group-desc" class="field-label">توضیح (اختیاری)</label><input id="new-group-desc" class="field-input" placeholder="توضیح کوتاه درباره معیار عضویت" /></div>
-          <button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>+ افزودن گروه</button>
-        </form>
-        <div class="admin-table-wrap">
-          <table class="admin-table admin-table--groups">
-            <thead><tr><th>نام گروه</th><th>توضیحات</th><th>اعضا</th><th>عملیات</th></tr></thead>
-            <tbody>
-              ${hasGroups ? state.adminGroups.map(g => `
-                <tr>
-                  <td class="cell-primary" data-label="نام گروه"><div class="cell-primary-title">${escapeHtml(g.name)}</div></td>
-                  <td class="cell-stack" data-label="توضیحات"><span class="cell-val" style="color:var(--text-secondary);">${escapeHtml(g.description || "—")}</span></td>
-                  <td class="cell-nowrap" data-label="اعضا"><span class="cell-val">${toPersianDigits(state.adminUsers.filter(u => (u.groupIds || []).includes(g.id)).length)} نفر</span></td>
-                  <td class="cell-actions" data-label="عملیات">
-                    <div class="admin-row-actions">
-                      <button type="button" class="btn btn-danger btn-sm" data-delete-group="${g.id}">حذف گروه</button>
-                    </div>
-                  </td>
-                </tr>
-              `).join("") : `<tr><td colspan="4" class="cell-empty">هنوز گروهی تعریف نشده است.</td></tr>`}
-            </tbody>
-          </table>
+
+        <div class="admin-block-card">
+          <div class="admin-block-head">
+            <div>
+              <h3 class="admin-block-title">۱. تعریف و مدیریت گروه‌ها</h3>
+              <p class="admin-block-desc">هر گروه می‌تواند در بخش تخفیف‌ها به‌عنوان شرط مخاطبان هدف استفاده شود.</p>
+            </div>
+            <span class="group-pill">${toPersianDigits(state.adminGroups.length)} گروه</span>
+          </div>
+          <form id="add-group-form" class="admin-panel-card admin-inline-form">
+            <div class="field-group"><label for="new-group-name" class="field-label">نام گروه جدید *</label><input id="new-group-name" class="field-input" required placeholder="مثلاً اعضای ویژه" /></div>
+            <div class="field-group"><label for="new-group-desc" class="field-label">توضیح (اختیاری)</label><input id="new-group-desc" class="field-input" placeholder="توضیح کوتاه درباره معیار عضویت" /></div>
+            <button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>+ افزودن گروه</button>
+          </form>
+          <div class="admin-table-wrap">
+            <table class="admin-table admin-table--groups">
+              <thead><tr><th>نام گروه</th><th>توضیحات</th><th>اعضا</th><th>عملیات</th></tr></thead>
+              <tbody>
+                ${hasGroups ? state.adminGroups.map(g => `
+                  <tr>
+                    <td class="cell-primary" data-label="نام گروه"><div class="cell-primary-title">${escapeHtml(g.name)}</div></td>
+                    <td class="cell-stack" data-label="توضیحات"><span class="cell-val" style="color:var(--text-secondary);">${escapeHtml(g.description || "—")}</span></td>
+                    <td class="cell-nowrap" data-label="اعضا"><span class="cell-val">${toPersianDigits(state.adminUsers.filter(u => (u.groupIds || []).includes(g.id)).length)} نفر</span></td>
+                    <td class="cell-actions" data-label="عملیات">
+                      <div class="admin-row-actions">
+                        <button type="button" class="btn btn-danger btn-sm" data-delete-group="${g.id}">حذف گروه</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join("") : `<tr><td colspan="4" class="cell-empty">هنوز گروهی تعریف نشده است.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="admin-divider-block">
-          <h3 class="admin-subsection-title">تخصیص گروه به کاربران</h3>
+        <div class="admin-block-card">
+          <div class="admin-block-head">
+            <div>
+              <h3 class="admin-block-title">۲. تخصیص گروه به کاربران</h3>
+              <p class="admin-block-desc">با جستجو، کاربران را پیدا کرده و به‌صورت سریع یا گروهی به گروه‌ها اضافه یا حذف کنید.</p>
+            </div>
+            <span class="group-pill" id="admin-bulk-count-pill">${toPersianDigits(selectedCount)} کاربر انتخاب‌شده</span>
+          </div>
+          <div class="admin-toolbar">
+            <div class="admin-toolbar-search">
+              <input type="search" id="admin-group-user-search" class="field-input" placeholder="جستجوی کاربر با نام یا شماره موبایل..." value="${escapeHtml(state.adminGroupUserSearch || "")}" />
+            </div>
+          </div>
           <div class="admin-panel-card admin-bulk-bar">
-            <span class="admin-bulk-label">عملیات گروهی (${toPersianDigits(selectedCount)} کاربر انتخاب‌شده):</span>
+            <span class="admin-bulk-label" id="admin-bulk-label">عملیات گروهی (${toPersianDigits(selectedCount)} کاربر انتخاب‌شده):</span>
             <div class="admin-bulk-controls">
               <select id="bulk-group-select" class="filter-select" aria-label="انتخاب گروه برای عملیات گروهی" ${!hasGroups ? "disabled" : ""}>
                 ${hasGroups
@@ -8766,35 +8862,8 @@
           <div class="admin-table-wrap">
             <table class="admin-table admin-table--group-users">
               <thead><tr><th>انتخاب</th><th>کاربر</th><th>گروه‌ها</th><th>تخصیص سریع</th></tr></thead>
-              <tbody>
-                ${state.adminUsers.length ? state.adminUsers.map(u => `
-                  <tr>
-                    <td class="cell-check" data-label="انتخاب">
-                      <input type="checkbox" class="admin-check-input" data-bulk-user="${u.id}" aria-label="انتخاب ${escapeHtml(u.name || u.phone || "کاربر")}" ${state.adminBulkSelectedUsers.includes(u.id) ? "checked" : ""} />
-                    </td>
-                    <td class="cell-primary" data-label="کاربر">
-                      <div class="cell-primary-title">${escapeHtml(u.name || "بدون نام")}</div>
-                      <div class="cell-primary-meta">
-                        <span class="ltr" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(u.phone || u.email || "—")}</span>
-                        ${u.role === "admin" ? `<span class="group-pill role-badge-admin" style="font-size:0.68rem;">مدیر</span>` : u.role === "staff" ? `<span class="group-pill role-badge-staff" style="font-size:0.68rem;">همکار</span>` : ""}
-                        ${!u.profileCompleted ? `<span class="group-pill badge-incomplete" style="font-size:0.68rem;">ناقص</span>` : ""}
-                      </div>
-                    </td>
-                    <td class="cell-stack" data-label="گروه‌های فعلی">
-                      <div class="cell-val" style="display:flex; flex-wrap:wrap; gap:5px;">
-                        ${(u.groupIds || []).length ? (u.groupIds || []).map(gid => `<span class="group-pill">${escapeHtml(getAdminGroupName(gid))}</span>`).join("") : `<span style="color:var(--text-muted); font-size:0.8rem;">بدون گروه</span>`}
-                      </div>
-                    </td>
-                    <td class="cell-stack" data-label="تخصیص سریع">
-                      <div class="admin-group-assign-grid">
-                        ${hasGroups ? state.adminGroups.map(g => {
-                          const has = (u.groupIds || []).includes(g.id);
-                          return `<button type="button" class="btn ${has ? "btn-primary" : "btn-secondary"} btn-sm admin-group-toggle-btn" data-toggle-user-group="${u.id}|${g.id}">${has ? "✓ " : "+ "}${escapeHtml(g.name)}</button>`;
-                        }).join("") : `<span style="color:var(--text-muted); font-size:0.8rem;">گروهی برای تخصیص وجود ندارد.</span>`}
-                      </div>
-                    </td>
-                  </tr>
-                `).join("") : `<tr><td colspan="4" class="cell-empty">هنوز کاربری ثبت نشده است.</td></tr>`}
+              <tbody id="admin-group-users-tbody">
+                ${renderAdminGroupUsersTableBody(filteredUsers)}
               </tbody>
             </table>
           </div>
@@ -8804,18 +8873,19 @@
 
     function renderAdminContentTab() {
       ensureContentDrafts();
-      const subTab = state.adminContentSubTab || "hero";
-      const contentDirty = isSiteContentDirty();
+      const rawSubTab = state.adminContentSubTab || "hero";
+      const subTab = (rawSubTab === "payment" || (!CMS_SUBTAB_SECTIONS[rawSubTab] && rawSubTab !== "socials")) ? "hero" : rawSubTab;
+      if (state.adminContentSubTab !== subTab) state.adminContentSubTab = subTab;
+      const contentDirty = isSiteContentEditorialDirty();
       const socialsDirty = isSocialsDirty();
       const socialsList = state.adminSocialsDraft || [];
 
       const subTabs = [
-        { id: "hero", label: "صفحه خانه و هیرو" },
-        { id: "pages", label: "رویدادها و جزئیات" },
-        { id: "auth", label: "شبکه‌ها و ورود" },
-        { id: "chrome", label: "منو، فوتر و SEO" },
-        { id: "payment", label: "پرداخت و تلگرام" },
-        { id: "socials", label: `لینک‌های اجتماعی (${toPersianDigits(socialsList.length)})` }
+        { id: "hero", label: "صفحه خانه و هیرو", dirty: isSiteContentSectionDirty("hero") || isSiteContentSectionDirty("home") },
+        { id: "pages", label: "رویدادها و جزئیات", dirty: isSiteContentSectionDirty("programsPage") || isSiteContentSectionDirty("programDetail") },
+        { id: "auth", label: "شبکه‌ها و ورود", dirty: isSiteContentSectionDirty("socialPage") || isSiteContentSectionDirty("authPage") },
+        { id: "chrome", label: "منو، فوتر و SEO", dirty: isSiteContentSectionDirty("nav") || isSiteContentSectionDirty("footer") || isSiteContentSectionDirty("seo") },
+        { id: "socials", label: `لینک‌های اجتماعی (${toPersianDigits(socialsList.length)})`, dirty: socialsDirty }
       ];
 
       let bodyHtml = "";
@@ -8951,56 +9021,6 @@
             </div>
           </div>
         `;
-      } else if (subTab === "payment") {
-        const canManageTg = hasPermission(state.user, "users_permissions");
-        const tgSet = state.adminTelegramSettings || {};
-        const linked = Array.isArray(tgSet.linkedAdmins) ? tgSet.linkedAdmins : [];
-        bodyHtml = `
-          <div class="cms-section-card">
-            <div class="cms-section-head">
-              <div>
-                <div class="cms-section-title">اطلاعات کارت‌به‌کارت پرداخت</div>
-                <div class="cms-section-desc">این اطلاعات در صفحه رزرو صندلی کنار بخش آپلود رسید پرداخت به کاربران نمایش داده می‌شود.</div>
-              </div>
-            </div>
-            <div class="admin-form-grid">
-              ${renderCmsField("payment", "cardNumber", "شماره کارت ۱۶ رقمی", { ltr: true, placeholder: "6037-9912-3456-7890" })}
-              ${renderCmsField("payment", "cardHolder", "نام صاحب کارت", { placeholder: "مثلاً نام و نام خانوادگی" })}
-              ${renderCmsField("payment", "bankName", "نام بانک", { placeholder: "مثلاً بانک ملی" })}
-              ${renderCmsField("payment", "note", "توضیح راهنمای واریز و آپلود رسید", { textarea: true, full: true })}
-            </div>
-          </div>
-          ${canManageTg ? `
-            <div class="cms-section-card">
-              <div class="cms-section-head">
-                <div>
-                  <div class="cms-section-title">اتصال ربات تلگرام ادمین‌ها</div>
-                  <div class="cms-section-desc">توکن ربات فقط در Script Properties (کلید <span class="ltr">TELEGRAM_BOT_TOKEN</span>) نگهداری می‌شود و در مرورگر نمایش داده نمی‌شود.</div>
-                </div>
-                <span class="res-status-pill ${tgSet.botTokenConfigured && tgSet.authorizedChatCount > 0 ? "res-status-confirmed" : "res-status-pending"}">
-                  ${tgSet.botTokenConfigured ? (tgSet.authorizedChatCount > 0 ? `✓ متصل (${toPersianDigits(tgSet.authorizedChatCount)} ادمین)` : "نیازمند شناسه چت ادمین") : "توکن ربات تنظیم نشده"}
-                </span>
-              </div>
-              <div class="field-group" style="margin-bottom: var(--sp-3);">
-                <label for="tg-admin-chat-ids-input" class="field-label">شناسه‌های چت تلگرام ادمین‌ها (جداشده با کاما)</label>
-                <input type="text" id="tg-admin-chat-ids-input" class="field-input ltr" value="${escapeHtml(state.adminTelegramDraft !== undefined ? state.adminTelegramDraft : (tgSet.telegramAdminChatIds || ""))}" placeholder="123456789, 987654321" />
-                <span style="font-size:0.75rem; color:var(--text-muted);">ادمین‌ها می‌توانند ربات را استارت بزنند و با دکمه ارسال شماره، به‌صورت خودکار متصل شوند یا شناسه عددی چت‌شان را اینجا وارد کنید.</span>
-              </div>
-              ${linked.length ? `
-                <div style="margin-bottom: var(--sp-3);">
-                  <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:6px;">شماره‌های ادمین متصل‌شده از طریق ربات:</div>
-                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                    ${linked.map(item => `<span class="group-pill"><span class="ltr">${escapeHtml(item.phone)}</span> → <span class="ltr">${escapeHtml(item.chatId)}</span>${item.name ? ` (${escapeHtml(item.name)})` : ""}</span>`).join("")}
-                  </div>
-                </div>
-              ` : ""}
-              ${state.adminTelegramFeedback ? `<div class="feedback-box ${state.adminTelegramFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status" style="margin-bottom: var(--sp-3);">${escapeHtml(state.adminTelegramFeedback.message)}</div>` : ""}
-              <div class="admin-form-actions" style="margin-top:0;">
-                <button type="button" class="btn btn-secondary btn-sm" id="save-telegram-settings-btn" ${state.busy ? "disabled" : ""}>ذخیره شناسه‌های چت تلگرام</button>
-              </div>
-            </div>
-          ` : ""}
-        `;
       } else if (subTab === "socials") {
         bodyHtml = `
           <div class="cms-section-card">
@@ -9045,7 +9065,7 @@
                         <label class="field-label">نشانی لینک (URL) *</label>
                         <input type="text" class="field-input ltr" data-social-field="url" data-social-idx="${idx}" value="${escapeHtml(item.url || "")}" placeholder="https://instagram.com/..." />
                       </div>
-                      <div class="field-group" style="grid-column: 1 / -1;">
+                      <div class="field-group admin-field-full">
                         <label class="field-label">توضیح کوتاه (اختیاری)</label>
                         <input type="text" class="field-input" data-social-field="note" data-social-idx="${idx}" value="${escapeHtml(item.note || "")}" placeholder="اطلاع‌رسانی اکران‌های جدید" />
                       </div>
@@ -9056,10 +9076,15 @@
             ` : `<p style="font-size:0.86rem; color:var(--text-muted);">هنوز لینکی ثبت نشده است. برای شروع روی «+ افزودن لینک جدید» کلیک کنید.</p>`}
           </div>
           ${state.adminSocialsFeedback ? `<div class="feedback-box ${state.adminSocialsFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status" style="margin-bottom: var(--sp-4);">${escapeHtml(state.adminSocialsFeedback.message)}</div>` : ""}
-          <div class="admin-form-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="save-socials-btn" ${state.busy ? "disabled" : ""}>${state.busy ? "در حال ذخیره..." : "ذخیره لینک‌های اجتماعی"}</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="discard-socials-btn" ${!socialsDirty || state.busy ? "disabled" : ""}>بازگردانی به نسخه ذخیره‌شده</button>
-            ${socialsDirty ? `<span class="group-pill badge-incomplete">تغییرات ذخیره‌نشده دارید</span>` : ""}
+          <div class="admin-sticky-actions${socialsDirty ? " is-dirty" : ""}" id="socials-sticky-bar">
+            <span class="admin-sticky-status${socialsDirty ? " is-dirty" : ""}" id="socials-sticky-status">
+              <span class="admin-sticky-status-dot" aria-hidden="true"></span>
+              <span>${socialsDirty ? "تغییرات ذخیره‌نشده در لینک‌های اجتماعی" : "همه لینک‌ها ذخیره شده‌اند"}</span>
+            </span>
+            <div class="admin-sticky-actions-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="discard-socials-btn" ${!socialsDirty || state.busy ? "disabled" : ""}>بازگردانی</button>
+              <button type="button" class="btn btn-primary btn-sm" id="save-socials-btn" ${state.busy ? "disabled" : ""}>${state.busy ? "در حال ذخیره..." : "ذخیره لینک‌های اجتماعی"}</button>
+            </div>
           </div>
         `;
       }
@@ -9069,20 +9094,101 @@
         <div class="admin-section-head">
           <div class="admin-section-head-text">
             <h2 class="section-heading">مدیریت محتوای سایت و لینک‌ها</h2>
-            <p class="admin-section-desc">تمام تغییرات پس از ذخیره در Google Sheets ثبت شده و بلافاصله برای تمامی بازدیدکنندگان نمایش داده می‌شوند.</p>
+            <p class="admin-section-desc">تمام تغییرات متنی و لینک‌های اجتماعی پس از ذخیره در Google Sheets ثبت می‌شوند. تنظیمات پرداخت و ربات تلگرام در بخش «پرداخت و تلگرام» جداگانه قرار دارند.</p>
           </div>
-          ${isTextSubtab && contentDirty ? `<div class="admin-head-actions"><span class="group-pill badge-incomplete">تغییرات ذخیره‌نشده</span></div>` : ""}
         </div>
         <div class="admin-subtabs" role="tablist" aria-label="بخش‌های محتوا">
-          ${subTabs.map(st => `<button type="button" role="tab" class="admin-subtab-btn" data-cms-subtab="${st.id}" aria-selected="${subTab === st.id}">${escapeHtml(st.label)}</button>`).join("")}
+          ${subTabs.map(st => `<button type="button" role="tab" class="admin-subtab-btn" data-cms-subtab="${st.id}" aria-selected="${subTab === st.id}">${escapeHtml(st.label)}${st.dirty ? ` <span class="admin-tab-badge is-dirty" style="display:inline-block; margin-right:6px; vertical-align:middle;" title="تغییرات ذخیره‌نشده"></span>` : ""}</button>`).join("")}
         </div>
         ${bodyHtml}
         ${isTextSubtab ? `
           ${state.adminContentFeedback ? `<div class="feedback-box ${state.adminContentFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status" style="margin-bottom: var(--sp-4);">${escapeHtml(state.adminContentFeedback.message)}</div>` : ""}
-          <div class="admin-form-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="save-site-content-btn" ${state.busy ? "disabled" : ""}>${state.busy ? "در حال ذخیره..." : "ذخیره محتوای سایت"}</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="discard-site-content-btn" ${!contentDirty || state.busy ? "disabled" : ""}>بازگردانی تغییرات</button>
-            <button type="button" class="btn btn-tertiary btn-sm" id="reset-cms-section-btn" ${state.busy ? "disabled" : ""}>بازنشانی این بخش به پیش‌فرض</button>
+          <div class="admin-sticky-actions${contentDirty ? " is-dirty" : ""}" id="cms-sticky-bar">
+            <span class="admin-sticky-status${contentDirty ? " is-dirty" : ""}" id="cms-sticky-status">
+              <span class="admin-sticky-status-dot" aria-hidden="true"></span>
+              <span>${contentDirty ? "تغییرات ذخیره‌نشده دارید" : "همه متن‌ها ذخیره شده‌اند"}</span>
+            </span>
+            <div class="admin-sticky-actions-group">
+              <button type="button" class="btn btn-tertiary btn-sm" id="reset-cms-section-btn" ${state.busy ? "disabled" : ""}>بازنشانی این بخش</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="discard-site-content-btn" ${!contentDirty || state.busy ? "disabled" : ""}>بازگردانی</button>
+              <button type="button" class="btn btn-primary btn-sm" id="save-site-content-btn" ${state.busy ? "disabled" : ""}>${state.busy ? "در حال ذخیره..." : "ذخیره محتوای سایت"}</button>
+            </div>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function renderAdminSettingsTab() {
+      ensureContentDrafts();
+      const canManagePayment = hasPermission(state.user, "content_manage");
+      const canManageTg = hasPermission(state.user, "users_permissions");
+      const paymentDirty = canManagePayment && isPaymentSettingsDirty();
+      const tgSet = state.adminTelegramSettings || {};
+      const tgDraftVal = state.adminTelegramDraft !== undefined ? state.adminTelegramDraft : (tgSet.telegramAdminChatIds || "");
+      const tgDirty = canManageTg && isTelegramDraftDirty();
+      const linked = Array.isArray(tgSet.linkedAdmins) ? tgSet.linkedAdmins : [];
+
+      return `
+        <div class="admin-section-head">
+          <div class="admin-section-head-text">
+            <h2 class="section-heading">تنظیمات پرداخت و ربات تلگرام</h2>
+            <p class="admin-section-desc">اطلاعات کارت‌به‌کارت نمایش‌داده‌شده در صفحه رزرو و اتصال ربات تلگرام برای دریافت و تأیید رسیدهای پرداخت.</p>
+          </div>
+        </div>
+
+        ${canManagePayment ? `
+          <div class="admin-block-card">
+            <div class="admin-block-head">
+              <div>
+                <h3 class="admin-block-title">اطلاعات کارت‌به‌کارت پرداخت</h3>
+                <p class="admin-block-desc">این اطلاعات در صفحه رزرو صندلی کنار بخش آپلود رسید پرداخت به کاربران نمایش داده می‌شود.</p>
+              </div>
+              ${paymentDirty ? `<span class="group-pill badge-incomplete" id="payment-dirty-pill">تغییرات ذخیره‌نشده</span>` : `<span class="group-pill" id="payment-dirty-pill" style="display:none;">تغییرات ذخیره‌نشده</span>`}
+            </div>
+            <div class="admin-form-grid">
+              ${renderCmsField("payment", "cardNumber", "شماره کارت ۱۶ رقمی", { ltr: true, placeholder: "6037-9912-3456-7890" })}
+              ${renderCmsField("payment", "cardHolder", "نام صاحب کارت", { placeholder: "مثلاً نام و نام خانوادگی" })}
+              ${renderCmsField("payment", "bankName", "نام بانک", { placeholder: "مثلاً بانک ملی" })}
+              ${renderCmsField("payment", "note", "توضیح راهنمای واریز و آپلود رسید", { textarea: true, full: true })}
+            </div>
+            ${state.adminPaymentFeedback ? `<div class="feedback-box ${state.adminPaymentFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status">${escapeHtml(state.adminPaymentFeedback.message)}</div>` : ""}
+            <div class="admin-form-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="save-payment-settings-btn" ${state.busy ? "disabled" : ""}>${state.busy ? "در حال ذخیره..." : "ذخیره اطلاعات پرداخت"}</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="discard-payment-settings-btn" ${!paymentDirty || state.busy ? "disabled" : ""}>بازگردانی</button>
+              <button type="button" class="btn btn-tertiary btn-sm" id="reset-payment-settings-btn" ${state.busy ? "disabled" : ""}>بازنشانی به پیش‌فرض</button>
+            </div>
+          </div>
+        ` : ""}
+
+        ${canManageTg ? `
+          <div class="admin-block-card">
+            <div class="admin-block-head">
+              <div>
+                <h3 class="admin-block-title">اتصال ربات تلگرام ادمین‌ها</h3>
+                <p class="admin-block-desc">توکن ربات فقط در Script Properties (کلید <span class="ltr">TELEGRAM_BOT_TOKEN</span>) نگهداری می‌شود و در مرورگر نمایش داده نمی‌شود.</p>
+              </div>
+              <span class="res-status-pill ${tgSet.botTokenConfigured && tgSet.authorizedChatCount > 0 ? "res-status-confirmed" : "res-status-pending"}">
+                ${tgSet.botTokenConfigured ? (tgSet.authorizedChatCount > 0 ? `✓ متصل (${toPersianDigits(tgSet.authorizedChatCount)} ادمین)` : "نیازمند شناسه چت ادمین") : "توکن ربات تنظیم نشده"}
+              </span>
+            </div>
+            <div class="field-group">
+              <label for="tg-admin-chat-ids-input" class="field-label">شناسه‌های چت تلگرام ادمین‌ها (جداشده با کاما)</label>
+              <input type="text" id="tg-admin-chat-ids-input" class="field-input ltr" value="${escapeHtml(tgDraftVal)}" placeholder="123456789, 987654321" />
+              <span class="admin-field-hint">ادمین‌ها می‌توانند ربات را استارت بزنند و با دکمه ارسال شماره، به‌صورت خودکار متصل شوند یا شناسه عددی چت‌شان را اینجا وارد کنید.</span>
+            </div>
+            ${linked.length ? `
+              <div>
+                <div class="admin-form-subhead">شماره‌های ادمین متصل‌شده از طریق ربات</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  ${linked.map(item => `<span class="group-pill"><span class="ltr">${escapeHtml(item.phone)}</span> → <span class="ltr">${escapeHtml(item.chatId)}</span>${item.name ? ` (${escapeHtml(item.name)})` : ""}</span>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+            ${state.adminTelegramFeedback ? `<div class="feedback-box ${state.adminTelegramFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status">${escapeHtml(state.adminTelegramFeedback.message)}</div>` : ""}
+            <div class="admin-form-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="save-telegram-settings-btn" ${state.busy ? "disabled" : ""}>${state.busy ? "در حال ذخیره..." : "ذخیره شناسه‌های چت تلگرام"}</button>
+              ${tgDirty ? `<span class="group-pill badge-incomplete" id="tg-dirty-pill">تغییرات ذخیره‌نشده</span>` : `<span class="group-pill" id="tg-dirty-pill" style="display:none;">تغییرات ذخیره‌نشده</span>`}
+            </div>
           </div>
         ` : ""}
       `;
@@ -9115,9 +9221,11 @@
           <tr class="${isInactive ? "row-cancelled" : ""}">
             <td class="cell-primary cell-nowrap" data-label="کد پیگیری">
               <div class="cell-primary-title ltr">${escapeHtml(r.code)}</div>
-              <div class="cell-primary-meta">
+              <div class="cell-primary-meta admin-only-mobile">
                 ${statusBadge}
+                ${tgPill ? tgPill : ""}
                 <span style="font-size:0.75rem; color:var(--text-muted);">${formatDateFa(r.createdAt)}</span>
+                ${r.reviewedBy && !isPending && r.paymentStatus !== "free_reservation" && !isCancelled ? `<span style="font-size:0.72rem; color:var(--text-muted);">(${escapeHtml(r.reviewedBy)})</span>` : ""}
               </div>
             </td>
             <td data-label="کاربر">
@@ -9139,12 +9247,14 @@
             <td class="cell-nowrap" data-label="مبلغ اولیه"><span class="cell-val">${formatToman(r.subtotal)}</span></td>
             <td class="cell-nowrap" data-label="تخفیف"><span class="cell-val">${r.discountAmount > 0 ? `<strong style="color:${isInactive ? "var(--text-muted)" : "var(--color-acid)"};">−${formatToman(r.discountAmount)}</strong>` : "—"}</span></td>
             <td class="cell-nowrap" data-label="مبلغ نهایی"><span class="cell-val">${r.finalAmount === 0 ? `<span class="free-badge">رایگان</span>` : `<strong>${formatToman(r.finalAmount)}</strong>`}</span></td>
-            <td class="cell-nowrap" data-label="وضعیت">
-              ${statusBadge}
-              ${tgPill ? `<div style="margin-top:3px;">${tgPill}</div>` : ""}
-              ${r.reviewedBy && !isPending && r.paymentStatus !== "free_reservation" && !isCancelled ? `<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(r.reviewedBy)}</div>` : ""}
+            <td class="cell-nowrap admin-only-desktop" data-label="وضعیت">
+              <div class="admin-status-stack">
+                ${statusBadge}
+                ${tgPill ? tgPill : ""}
+                ${r.reviewedBy && !isPending && r.paymentStatus !== "free_reservation" && !isCancelled ? `<div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(r.reviewedBy)}</div>` : ""}
+              </div>
             </td>
-            <td class="cell-nowrap" data-label="تاریخ ثبت"><span class="cell-val" style="font-size:0.78rem; color:var(--text-secondary);">${formatDateFa(r.createdAt)}</span></td>
+            <td class="cell-nowrap admin-only-desktop" data-label="تاریخ ثبت"><span class="cell-val" style="font-size:0.78rem; color:var(--text-secondary);">${formatDateFa(r.createdAt)}</span></td>
             <td class="cell-actions${isInactive ? " is-empty" : ""}" data-label="عملیات">
               ${isPending
                 ? `<div class="admin-row-actions">
@@ -9476,43 +9586,69 @@
                 <div class="modal-body">
                   <div class="form-stack">
                     ${m.error ? `<div class="feedback-box feedback-error" role="alert">${escapeHtml(m.error)}</div>` : ""}
-                    <div class="cms-section-card" style="margin-bottom:0;">
-                  <div class="cms-section-title">اطلاعات فیلم</div>
-                  <div class="admin-form-grid">
-                    <div class="field-group"><label for="ep-titleFa" class="field-label">عنوان فارسی فیلم *</label><input id="ep-titleFa" class="field-input" required value="${escapeHtml(m.titleFa)}" /></div>
-                    <div class="field-group"><label for="ep-titleEn" class="field-label">عنوان انگلیسی</label><input id="ep-titleEn" class="field-input ltr" value="${escapeHtml(m.titleEn)}" /></div>
-                    <div class="field-group"><label for="ep-director" class="field-label">کارگردان</label><input id="ep-director" class="field-input" value="${escapeHtml(m.director)}" /></div>
-                    <div class="field-group"><label for="ep-year" class="field-label">سال تولید</label><input id="ep-year" type="number" min="1880" max="2100" class="field-input ltr" value="${escapeHtml(m.year)}" /></div>
-                    <div class="field-group"><label for="ep-cast" class="field-label">بازیگران (با ویرگول)</label><input id="ep-cast" class="field-input" value="${escapeHtml(m.cast)}" /></div>
-                    <div class="field-group"><label for="ep-ratingValue" class="field-label">امتیاز فیلم</label><input id="ep-ratingValue" class="field-input ltr" value="${escapeHtml(m.ratingValue)}" /></div>
-                    <div class="field-group"><label for="ep-ratingSource" class="field-label">منبع امتیاز</label><input id="ep-ratingSource" class="field-input ltr" value="${escapeHtml(m.ratingSource)}" /></div>
-                    <div class="field-group" style="grid-column: 1 / -1;">
-                      <label for="ep-poster" class="field-label">نشانی پوستر فیلم</label>
-                      <input id="ep-poster" class="field-input ltr" value="${escapeHtml(m.poster)}" />
-                      <div class="cms-image-preview is-poster" id="ep-poster-preview"><img src="${escapeHtml(isSafeUrl(m.poster) && m.poster ? m.poster : "./assets/poster_perfect_days.webp")}" alt="پیش‌نمایش پوستر" onerror="this.style.opacity='0.25'" onload="this.style.opacity='1'" /></div>
+                    <div class="admin-form-section">
+                      <div class="admin-form-section-head">
+                        <div class="admin-form-section-title">۱. اطلاعات فیلم</div>
+                        <span class="admin-form-section-desc">مشخصات اصلی، پوستر و خلاصه داستان</span>
+                      </div>
+                      <div class="admin-form-grid">
+                        <div class="field-group"><label for="ep-titleFa" class="field-label">عنوان فارسی فیلم *</label><input id="ep-titleFa" class="field-input" required value="${escapeHtml(m.titleFa)}" /></div>
+                        <div class="field-group"><label for="ep-titleEn" class="field-label">عنوان انگلیسی</label><input id="ep-titleEn" class="field-input ltr" value="${escapeHtml(m.titleEn)}" /></div>
+                        <div class="field-group"><label for="ep-director" class="field-label">کارگردان</label><input id="ep-director" class="field-input" value="${escapeHtml(m.director)}" /></div>
+                        <div class="field-group"><label for="ep-year" class="field-label">سال تولید</label><input id="ep-year" type="number" min="1880" max="2100" class="field-input ltr" value="${escapeHtml(m.year)}" /></div>
+                        <div class="field-group"><label for="ep-cast" class="field-label">بازیگران (با ویرگول)</label><input id="ep-cast" class="field-input" value="${escapeHtml(m.cast)}" /></div>
+                        <div class="field-group"><label for="ep-ratingValue" class="field-label">امتیاز فیلم</label><input id="ep-ratingValue" class="field-input ltr" value="${escapeHtml(m.ratingValue)}" /></div>
+                        <div class="field-group"><label for="ep-ratingSource" class="field-label">منبع امتیاز</label><input id="ep-ratingSource" class="field-input ltr" value="${escapeHtml(m.ratingSource)}" /></div>
+                      </div>
+                      <div class="admin-form-subhead">پوستر و خلاصه داستان</div>
+                      <div class="admin-form-grid">
+                        <div class="field-group admin-field-full">
+                          <label for="ep-poster" class="field-label">نشانی پوستر فیلم</label>
+                          <input id="ep-poster" class="field-input ltr" value="${escapeHtml(m.poster)}" />
+                          <div class="cms-image-preview is-poster" id="ep-poster-preview"><img src="${escapeHtml(isSafeUrl(m.poster) && m.poster ? m.poster : "./assets/poster_perfect_days.webp")}" alt="پیش‌نمایش پوستر" onerror="this.style.opacity='0.25'" onload="this.style.opacity='1'" /></div>
+                        </div>
+                        <div class="field-group admin-field-full"><label for="ep-synopsis" class="field-label">خلاصه داستان</label><textarea id="ep-synopsis" class="field-input field-textarea">${escapeHtml(m.synopsis)}</textarea></div>
+                      </div>
                     </div>
-                    <div class="field-group" style="grid-column: 1 / -1;"><label for="ep-synopsis" class="field-label">خلاصه داستان</label><textarea id="ep-synopsis" class="field-input field-textarea">${escapeHtml(m.synopsis)}</textarea></div>
-                  </div>
-                </div>
-                <div class="cms-section-card" style="margin-bottom:0;">
-                  <div class="cms-section-title">زمان، مکان، وضعیت و قیمت</div>
-                  <div class="admin-form-grid">
-                    <div class="field-group"><label for="ep-issue" class="field-label">شماره رویداد</label><input id="ep-issue" class="field-input" value="${escapeHtml(m.issueNumber)}" /></div>
-                    <div class="field-group"><label for="ep-eventType" class="field-label">برچسب رویداد</label><select id="ep-eventType" class="field-input"><option value="discussion" ${m.eventType === "discussion" ? "selected" : ""}>گفت‌و‌گو</option><option value="screening" ${m.eventType === "screening" ? "selected" : ""}>تماشا</option></select></div>
-                    <div class="field-group"><label for="ep-phase" class="field-label">دسته زمانی</label><select id="ep-phase" class="field-input"><option value="upcoming" ${m.phase !== "past" ? "selected" : ""}>پیش‌رو</option><option value="past" ${m.phase === "past" ? "selected" : ""}>آرشیو / گذشته</option></select></div>
-                    <div class="field-group"><label for="ep-status" class="field-label">وضعیت</label><select id="ep-status" class="field-input">${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${m.status === k ? "selected" : ""}>${v.label}</option>`).join("")}</select></div>
-                    <div class="field-group"><label for="ep-dateFa" class="field-label">تاریخ برگزاری</label><input id="ep-dateFa" class="field-input" value="${escapeHtml(m.dateFa)}" /></div>
-                    <div class="field-group"><label for="ep-timeFa" class="field-label">ساعت برگزاری</label><input id="ep-timeFa" class="field-input" value="${escapeHtml(m.timeFa)}" /></div>
-                    <div class="field-group"><label for="ep-venueName" class="field-label">نام سالن / مکان</label><input id="ep-venueName" class="field-input" value="${escapeHtml(m.venueName)}" /></div>
-                    <div class="field-group"><label for="ep-address" class="field-label">نشانی سالن</label><input id="ep-address" class="field-input" value="${escapeHtml(m.address)}" /></div>
-                    <div class="field-group"><label for="ep-seatPrice" class="field-label">بهای هر صندلی (تومان)</label><input id="ep-seatPrice" type="number" min="0" class="field-input ltr" value="${escapeHtml(m.seatPrice)}" /></div>
-                    <div class="field-group"><label for="ep-maxSeats" class="field-label">سقف صندلی هر کاربر (ظرفیت سالن: ${toPersianDigits(m.activeHallCap)})</label><input id="ep-maxSeats" type="number" min="1" max="${Math.max(1, m.activeHallCap)}" class="field-input ltr" value="${escapeHtml(m.maxSeatsPerUser)}" /></div>
-                    <div class="field-group" style="grid-column: 1 / -1;"><label for="ep-policyNote" class="field-label">توضیح قوانین رزرو</label><input id="ep-policyNote" class="field-input" value="${escapeHtml(m.policyNote)}" /></div>
-                    <div class="field-group" style="grid-column: 1 / -1;"><label for="ep-theme" class="field-label">محور گفت‌و‌گو</label><textarea id="ep-theme" class="field-input field-textarea">${escapeHtml(m.theme)}</textarea></div>
-                    <div class="field-group" style="grid-column: 1 / -1;"><label class="checkbox-pill"><input type="checkbox" id="ep-featured" ${m.featured ? "checked" : ""} /><span>نمایش به‌عنوان رویداد ویژه در صفحه خانه</span></label></div>
-                  </div>
-                </div>
-                ${renderGuestsRepeater(m.guests || [], "edit")}
+
+                    <div class="admin-form-section">
+                      <div class="admin-form-section-head">
+                        <div class="admin-form-section-title">۲. زمان، مکان و نمایش در سایت</div>
+                        <span class="admin-form-section-desc">شماره، نوع رویداد، وضعیت انتشار و اطلاعات سالن</span>
+                      </div>
+                      <div class="admin-form-grid">
+                        <div class="field-group"><label for="ep-issue" class="field-label">شماره رویداد</label><input id="ep-issue" class="field-input" value="${escapeHtml(m.issueNumber)}" /></div>
+                        <div class="field-group"><label for="ep-eventType" class="field-label">برچسب رویداد</label><select id="ep-eventType" class="field-input"><option value="discussion" ${m.eventType === "discussion" ? "selected" : ""}>گفت‌و‌گو</option><option value="screening" ${m.eventType === "screening" ? "selected" : ""}>تماشا</option></select></div>
+                        <div class="field-group"><label for="ep-phase" class="field-label">دسته زمانی</label><select id="ep-phase" class="field-input"><option value="upcoming" ${m.phase !== "past" ? "selected" : ""}>پیش‌رو</option><option value="past" ${m.phase === "past" ? "selected" : ""}>آرشیو / گذشته</option></select></div>
+                        <div class="field-group"><label for="ep-status" class="field-label">وضعیت</label><select id="ep-status" class="field-input">${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${m.status === k ? "selected" : ""}>${v.label}</option>`).join("")}</select></div>
+                        <div class="field-group"><label for="ep-dateFa" class="field-label">تاریخ برگزاری</label><input id="ep-dateFa" class="field-input" value="${escapeHtml(m.dateFa)}" /></div>
+                        <div class="field-group"><label for="ep-timeFa" class="field-label">ساعت برگزاری</label><input id="ep-timeFa" class="field-input" value="${escapeHtml(m.timeFa)}" /></div>
+                        <div class="field-group"><label for="ep-venueName" class="field-label">نام سالن / مکان</label><input id="ep-venueName" class="field-input" value="${escapeHtml(m.venueName)}" /></div>
+                        <div class="field-group"><label for="ep-address" class="field-label">نشانی سالن</label><input id="ep-address" class="field-input" value="${escapeHtml(m.address)}" /></div>
+                        <div class="field-group admin-field-full"><label class="checkbox-pill"><input type="checkbox" id="ep-featured" ${m.featured ? "checked" : ""} /><span>نمایش به‌عنوان رویداد ویژه در صفحه خانه</span></label></div>
+                      </div>
+                    </div>
+
+                    <div class="admin-form-section">
+                      <div class="admin-form-section-head">
+                        <div class="admin-form-section-title">۳. قیمت‌گذاری و قوانین رزرو</div>
+                        <span class="admin-form-section-desc">مبلغ بلیط و سقف انتخاب صندلی هر کاربر</span>
+                      </div>
+                      <div class="admin-form-grid">
+                        <div class="field-group"><label for="ep-seatPrice" class="field-label">بهای هر صندلی (تومان)</label><input id="ep-seatPrice" type="number" min="0" class="field-input ltr" value="${escapeHtml(m.seatPrice)}" /><span class="admin-field-hint">برای رویداد رایگان عدد ۰ وارد کنید.</span></div>
+                        <div class="field-group"><label for="ep-maxSeats" class="field-label">سقف صندلی هر کاربر</label><input id="ep-maxSeats" type="number" min="1" max="${Math.max(1, m.activeHallCap)}" class="field-input ltr" value="${escapeHtml(m.maxSeatsPerUser)}" /><span class="admin-field-hint">ظرفیت فعال سالن: ${toPersianDigits(m.activeHallCap)} صندلی</span></div>
+                        <div class="field-group admin-field-full"><label for="ep-policyNote" class="field-label">توضیح قوانین رزرو</label><input id="ep-policyNote" class="field-input" value="${escapeHtml(m.policyNote)}" /></div>
+                      </div>
+                    </div>
+
+                    <div class="admin-form-section">
+                      <div class="admin-form-section-head">
+                        <div class="admin-form-section-title">۴. محور گفت‌و‌گو و مهمانان</div>
+                        <span class="admin-form-section-desc">موضوع نشست و معرفی مهمانان یا سخنرانان</span>
+                      </div>
+                      <div class="field-group"><label for="ep-theme" class="field-label">محور گفت‌و‌گو</label><textarea id="ep-theme" class="field-input field-textarea">${escapeHtml(m.theme)}</textarea></div>
+                      ${renderGuestsRepeater(m.guests || [], "edit")}
+                    </div>
                   </div>
                 </div>
                 <div class="modal-footer">
@@ -10095,7 +10231,20 @@
       document.getElementById("jump-to-admin-btn")?.addEventListener("click", () => {
         document.getElementById("admin-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
-      document.querySelectorAll("[data-admin-tab]").forEach(btn => btn.addEventListener("click", () => { state.adminTab = btn.getAttribute("data-admin-tab"); render(); }));
+      const switchAdminTab = (nextTab, shouldScroll = false) => {
+        if (!nextTab) return;
+        state.adminTab = nextTab;
+        render();
+        if (shouldScroll) {
+          document.getElementById("admin-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+      document.querySelectorAll("[data-admin-tab]").forEach(btn => btn.addEventListener("click", () => {
+        switchAdminTab(btn.getAttribute("data-admin-tab"), false);
+      }));
+      document.querySelectorAll("[data-admin-jump-tab]").forEach(btn => btn.addEventListener("click", () => {
+        switchAdminTab(btn.getAttribute("data-admin-jump-tab"), true);
+      }));
       const togProg = document.getElementById("toggle-program-form-btn");
       if (togProg) togProg.addEventListener("click", () => {
         state.adminShowProgramForm = !state.adminShowProgramForm;
@@ -10534,26 +10683,40 @@
         }
       };
 
-      document.querySelectorAll("[data-toggle-user-group]").forEach(btn => btn.addEventListener("click", async () => {
-        const [uid, gid] = btn.getAttribute("data-toggle-user-group").split("|");
-        btn.disabled = true;
-        try {
-          const res = await gasPost("adminAssignUserGroups", { userIds: [uid], groupIds: [gid], mode: "toggle" });
-          if (!res.ok) throw new Error(res.error || "خطا در تغییر عضویت گروه.");
-          applyLocalUserGroupChanges([uid], [gid], "toggle");
-          render();
-        } catch (err) {
-          btn.disabled = false;
-          showToast(err.message);
-        }
-      }));
-
-      document.querySelectorAll("[data-bulk-user]").forEach(cb => cb.addEventListener("change", () => {
-        const uid = cb.getAttribute("data-bulk-user");
-        if (cb.checked) { if (!state.adminBulkSelectedUsers.includes(uid)) state.adminBulkSelectedUsers.push(uid); }
-        else state.adminBulkSelectedUsers = state.adminBulkSelectedUsers.filter(x => x !== uid);
-        render();
-      }));
+      const bindGroupUserRows = (rootEl) => {
+        if (!rootEl) return;
+        rootEl.querySelectorAll("[data-toggle-user-group]").forEach(btn => btn.addEventListener("click", async () => {
+          const [uid, gid] = btn.getAttribute("data-toggle-user-group").split("|");
+          btn.disabled = true;
+          try {
+            const res = await gasPost("adminAssignUserGroups", { userIds: [uid], groupIds: [gid], mode: "toggle" });
+            if (!res.ok) throw new Error(res.error || "خطا در تغییر عضویت گروه.");
+            applyLocalUserGroupChanges([uid], [gid], "toggle");
+            render();
+          } catch (err) {
+            btn.disabled = false;
+            showToast(err.message);
+          }
+        }));
+        rootEl.querySelectorAll("[data-bulk-user]").forEach(cb => cb.addEventListener("change", () => {
+          const uid = cb.getAttribute("data-bulk-user");
+          if (cb.checked) { if (!state.adminBulkSelectedUsers.includes(uid)) state.adminBulkSelectedUsers.push(uid); }
+          else state.adminBulkSelectedUsers = state.adminBulkSelectedUsers.filter(x => x !== uid);
+          const cnt = state.adminBulkSelectedUsers.length;
+          const lbl = document.getElementById("admin-bulk-label");
+          if (lbl) lbl.textContent = `عملیات گروهی (${toPersianDigits(cnt)} کاربر انتخاب‌شده):`;
+          const pill = document.getElementById("admin-bulk-count-pill");
+          if (pill) pill.textContent = `${toPersianDigits(cnt)} کاربر انتخاب‌شده`;
+        }));
+      };
+      bindGroupUserRows(document.getElementById("admin-group-users-tbody"));
+      document.getElementById("admin-group-user-search")?.addEventListener("input", (e) => {
+        state.adminGroupUserSearch = e.target.value;
+        const tbody = document.getElementById("admin-group-users-tbody");
+        if (!tbody) return;
+        tbody.innerHTML = renderAdminGroupUsersTableBody(getFilteredAdminGroupUsers());
+        bindGroupUserRows(tbody);
+      });
 
       const runBulk = async (mode) => {
         const gid = document.getElementById("bulk-group-select")?.value;
@@ -10570,7 +10733,66 @@
       const bAdd = document.getElementById("bulk-add-group-btn"); if (bAdd) bAdd.addEventListener("click", () => runBulk("add"));
       const bRem = document.getElementById("bulk-remove-group-btn"); if (bRem) bRem.addEventListener("click", () => runBulk("remove"));
 
-      // Admin CMS Content & Socials bindings
+      // Admin CMS Content, Socials, Payment & Telegram bindings
+      const syncAdminDirtyIndicators = () => {
+        const edDirty = isSiteContentEditorialDirty();
+        const socDirty = isSocialsDirty();
+        const payDirty = isPaymentSettingsDirty();
+        const tgDirty = isTelegramDraftDirty();
+
+        const cmsBar = document.getElementById("cms-sticky-bar");
+        const cmsStatus = document.getElementById("cms-sticky-status");
+        const cmsDiscard = document.getElementById("discard-site-content-btn");
+        if (cmsBar) cmsBar.classList.toggle("is-dirty", edDirty);
+        if (cmsStatus) {
+          cmsStatus.classList.toggle("is-dirty", edDirty);
+          const span = cmsStatus.querySelector("span:last-child");
+          if (span) span.textContent = edDirty ? "تغییرات ذخیره‌نشده دارید" : "همه متن‌ها ذخیره شده‌اند";
+        }
+        if (cmsDiscard && !state.busy) cmsDiscard.disabled = !edDirty;
+
+        const socBar = document.getElementById("socials-sticky-bar");
+        const socStatus = document.getElementById("socials-sticky-status");
+        const socDiscard = document.getElementById("discard-socials-btn");
+        if (socBar) socBar.classList.toggle("is-dirty", socDirty);
+        if (socStatus) {
+          socStatus.classList.toggle("is-dirty", socDirty);
+          const span = socStatus.querySelector("span:last-child");
+          if (span) span.textContent = socDirty ? "تغییرات ذخیره‌نشده در لینک‌های اجتماعی" : "همه لینک‌ها ذخیره شده‌اند";
+        }
+        if (socDiscard && !state.busy) socDiscard.disabled = !socDirty;
+
+        const payPill = document.getElementById("payment-dirty-pill");
+        const payDiscard = document.getElementById("discard-payment-settings-btn");
+        if (payPill) {
+          payPill.style.display = payDirty ? "" : "none";
+          payPill.classList.toggle("badge-incomplete", payDirty);
+        }
+        if (payDiscard && !state.busy) payDiscard.disabled = !payDirty;
+
+        const tgPill = document.getElementById("tg-dirty-pill");
+        if (tgPill) {
+          tgPill.style.display = tgDirty ? "" : "none";
+          tgPill.classList.toggle("badge-incomplete", tgDirty);
+        }
+
+        const updateNavDirtyDot = (tabId, isDirty) => {
+          const tabBtn = document.querySelector(`.admin-tab-btn[data-admin-tab="${tabId}"]`);
+          if (!tabBtn) return;
+          let dot = tabBtn.querySelector(".admin-tab-badge.is-dirty");
+          if (isDirty && !dot) {
+            dot = document.createElement("span");
+            dot.className = "admin-tab-badge is-dirty";
+            dot.title = "تغییرات ذخیره‌نشده";
+            tabBtn.appendChild(dot);
+          } else if (!isDirty && dot) {
+            dot.remove();
+          }
+        };
+        updateNavDirtyDot("content", edDirty || socDirty);
+        updateNavDirtyDot("settings", (hasPermission(state.user, "content_manage") && payDirty) || (hasPermission(state.user, "users_permissions") && tgDirty));
+      };
+
       document.querySelectorAll("[data-cms-subtab]").forEach(btn => btn.addEventListener("click", () => {
         state.adminContentSubTab = btn.getAttribute("data-cms-subtab");
         state.adminContentFeedback = null;
@@ -10588,18 +10810,25 @@
           const url = el.value.trim();
           if (img) img.src = isSafeUrl(url) && url ? url : "./assets/hero.webp";
         }
+        syncAdminDirtyIndicators();
       }));
       document.getElementById("save-site-content-btn")?.addEventListener("click", async () => {
         ensureContentDrafts();
-        const payloadContent = sanitizeSiteContent(state.adminContentDraft);
+        const saved = cloneDeep(getSiteContent());
+        const draftSan = sanitizeSiteContent(state.adminContentDraft);
+        const payloadContent = sanitizeSiteContent({
+          ...draftSan,
+          payment: saved.payment
+        });
         state.busy = true;
         state.adminContentFeedback = null;
         render();
         try {
           const res = await gasPost("adminSaveSiteContent", { siteContent: payloadContent });
           if (!res.ok) throw new Error(res.error || "ذخیره محتوای سایت ناموفق بود.");
+          const preservedPaymentDraft = cloneDeep(state.adminContentDraft.payment || saved.payment);
           state.siteContent = sanitizeSiteContent(res.siteContent || payloadContent);
-          state.adminContentDraft = cloneDeep(state.siteContent);
+          state.adminContentDraft = { ...cloneDeep(state.siteContent), payment: preservedPaymentDraft };
           applySiteContentToChrome();
           savePublicCache();
           state.adminContentFeedback = { type: "success", message: "محتوای سایت با موفقیت ذخیره و منتشر شد." };
@@ -10613,7 +10842,9 @@
         }
       });
       document.getElementById("discard-site-content-btn")?.addEventListener("click", () => {
-        state.adminContentDraft = cloneDeep(getSiteContent());
+        ensureContentDrafts();
+        const preservedPaymentDraft = cloneDeep(state.adminContentDraft.payment || getSiteContent().payment);
+        state.adminContentDraft = { ...cloneDeep(getSiteContent()), payment: preservedPaymentDraft };
         state.adminContentFeedback = null;
         render();
       });
@@ -10626,6 +10857,50 @@
           }
         });
         state.adminContentFeedback = { type: "success", message: "مقادیر این بخش به پیش‌فرض بازنشانی شد. برای ثبت نهایی، دکمه «ذخیره محتوای سایت» را بزنید." };
+        render();
+      });
+      document.getElementById("save-payment-settings-btn")?.addEventListener("click", async () => {
+        ensureContentDrafts();
+        const saved = cloneDeep(getSiteContent());
+        const draftSan = sanitizeSiteContent(state.adminContentDraft);
+        const payloadContent = sanitizeSiteContent({
+          ...saved,
+          payment: draftSan.payment
+        });
+        const preservedEditorialDraft = {};
+        Object.keys(DEFAULT_SITE_CONTENT).filter(k => k !== "payment").forEach(k => {
+          preservedEditorialDraft[k] = cloneDeep(state.adminContentDraft[k] || saved[k]);
+        });
+        state.busy = true;
+        state.adminPaymentFeedback = null;
+        render();
+        try {
+          const res = await gasPost("adminSaveSiteContent", { siteContent: payloadContent });
+          if (!res.ok) throw new Error(res.error || "ذخیره اطلاعات پرداخت ناموفق بود.");
+          state.siteContent = sanitizeSiteContent(res.siteContent || payloadContent);
+          state.adminContentDraft = { ...preservedEditorialDraft, payment: cloneDeep(state.siteContent.payment) };
+          applySiteContentToChrome();
+          savePublicCache();
+          state.adminPaymentFeedback = { type: "success", message: "اطلاعات کارت‌به‌کارت با موفقیت ذخیره شد." };
+          showToast("اطلاعات پرداخت ذخیره شد.");
+        } catch (err) {
+          state.adminPaymentFeedback = { type: "error", message: err.message || "خطا در ذخیره اطلاعات پرداخت." };
+          showToast(state.adminPaymentFeedback.message);
+        } finally {
+          state.busy = false;
+          render();
+        }
+      });
+      document.getElementById("discard-payment-settings-btn")?.addEventListener("click", () => {
+        ensureContentDrafts();
+        state.adminContentDraft.payment = cloneDeep(getSiteContent().payment);
+        state.adminPaymentFeedback = null;
+        render();
+      });
+      document.getElementById("reset-payment-settings-btn")?.addEventListener("click", () => {
+        ensureContentDrafts();
+        state.adminContentDraft.payment = cloneDeep(DEFAULT_SITE_CONTENT.payment);
+        state.adminPaymentFeedback = { type: "success", message: "اطلاعات پرداخت به حالت پیش‌فرض بازنشانی شد. برای ثبت نهایی، دکمه «ذخیره اطلاعات پرداخت» را بزنید." };
         render();
       });
       document.getElementById("add-social-item-btn")?.addEventListener("click", () => {
@@ -10650,6 +10925,7 @@
               titleWrap.innerHTML = `<span style="display:inline-flex; align-items:center; color:var(--color-acid);">${getSocialIconSvg(cur)}</span><span>${escapeHtml(cur.name || `لینک ${toPersianDigits(idx + 1)}`)}</span>`;
             }
           }
+          syncAdminDirtyIndicators();
         });
       });
       document.querySelectorAll("[data-social-move]").forEach(btn => btn.addEventListener("click", () => {
@@ -10709,6 +10985,7 @@
       const tgInput = document.getElementById("tg-admin-chat-ids-input");
       if (tgInput) tgInput.addEventListener("input", (e) => {
         state.adminTelegramDraft = e.target.value;
+        syncAdminDirtyIndicators();
       });
       document.getElementById("save-telegram-settings-btn")?.addEventListener("click", async () => {
         state.busy = true;
