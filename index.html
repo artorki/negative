@@ -7,10 +7,18 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <title>نگاتیو | NEGATIVE — اکران و گفتگو درباره فیلم‌های روز جهان</title>
   <meta name="description" content="گروه فرهنگی و سینمایی نگاتیو (NEGATIVE): اکران و گفتگو درباره فیلم‌های روز جهان با حضور متخصصان روان‌پزشکی و جامعه‌شناسی." />
+  <link rel="canonical" href="https://filmclub.github.io/negative/" />
+  <link rel="apple-touch-icon" href="./assets/favicon.svg" />
   <meta property="og:title" content="نگاتیو | NEGATIVE — اکران و گفتگو درباره فیلم‌های روز جهان" />
   <meta property="og:description" content="دورهمی‌های صمیمی اکران فیلم‌های روز جهان و گفتگوی پس از نمایش با حضور متخصصان روان‌پزشکی و جامعه‌شناسی." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://filmclub.github.io/negative/" />
+  <meta property="og:image" content="https://filmclub.github.io/negative/assets/hero.webp" />
   <meta property="og:locale" content="fa_IR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="نگاتیو | NEGATIVE — اکران و گفتگو درباره فیلم‌های روز جهان" />
+  <meta name="twitter:description" content="دورهمی‌های صمیمی اکران فیلم‌های روز جهان و گفتگوی پس از نمایش با حضور متخصصان روان‌پزشکی و جامعه‌شناسی." />
+  <meta name="twitter:image" content="https://filmclub.github.io/negative/assets/hero.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://script.google.com" crossorigin />
@@ -111,6 +119,7 @@
     }
 
     html {
+      color-scheme: dark;
       font-size: 16px;
       scroll-behavior: smooth;
       background-color: var(--bg-canvas);
@@ -1178,14 +1187,23 @@
     }
 
     .filter-select {
+      height: 44px;
       min-height: 44px;
       padding: 0 14px;
       background-color: var(--bg-surface-1);
       border: 1px solid var(--edge-subtle);
       border-radius: var(--radius-control);
+      font-family: var(--font-fa);
       font-size: var(--text-caption);
+      line-height: 42px;
       color: var(--text-primary);
       cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .filter-select option {
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
     }
 
     .programs-divider-gap {
@@ -1195,11 +1213,17 @@
     }
 
     .empty-state {
+      grid-column: 1 / -1;
+      justify-self: center;
+      margin-inline: auto;
+      width: 100%;
       padding: var(--sp-8);
       border-radius: var(--radius-stage);
       background-color: var(--bg-surface-1);
       border: 1px solid var(--edge-subtle);
       display: grid;
+      justify-items: center;
+      text-align: center;
       gap: var(--sp-3);
       max-width: 520px;
     }
@@ -1542,7 +1566,8 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
-    .zoom-btn:hover { background: rgba(246, 243, 233, 0.08); }
+    .zoom-btn:hover:not(:disabled) { background: rgba(246, 243, 233, 0.08); }
+    .zoom-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .zoom-readout {
       min-width: 50px;
@@ -1555,6 +1580,7 @@
     }
 
     .seat-viewport {
+      direction: ltr;
       border: 1px solid var(--edge-subtle);
       border-radius: var(--radius-stage);
       background:
@@ -1567,6 +1593,13 @@
       box-shadow: var(--shadow-soft);
     }
 
+    .seat-scroll-hint {
+      margin-top: var(--sp-2);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
     .seat-stage {
       min-width: 500px;
       margin-inline: auto;
@@ -1576,7 +1609,7 @@
 
     .cinema-screen-wrap { width: 80%; margin: 0 auto var(--sp-8); text-align: center; }
     .cinema-screen-arc { width: 100%; height: 22px; display: block; filter: drop-shadow(0 6px 18px rgba(246, 243, 233, 0.42)); }
-    .cinema-screen-label { font-size: var(--text-label); color: var(--text-muted); margin-top: 2px; }
+    .cinema-screen-label { direction: rtl; font-size: var(--text-label); color: var(--text-muted); margin-top: 2px; }
 
     .seat-rows { display: flex; flex-direction: column; gap: 10px; align-items: center; }
     .seat-row { display: flex; align-items: center; gap: 8px; direction: ltr; }
@@ -1603,7 +1636,7 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
-      transition: background-color var(--dur-micro) var(--ease-cinema), border-color var(--dur-micro) var(--ease-cinema), transform var(--dur-micro) var(--ease-cinema);
+      transition: background-color var(--dur-micro) var(--ease-cinema), border-color var(--dur-micro) var(--ease-cinema), color var(--dur-micro) var(--ease-cinema), box-shadow var(--dur-micro) var(--ease-cinema), transform var(--dur-micro) var(--ease-cinema);
     }
 
     .seat-btn::after {
@@ -1630,6 +1663,15 @@
       color: var(--color-black);
       font-weight: 700;
       box-shadow: 0 0 18px rgba(255, 213, 42, 0.22);
+    }
+
+    .seat-btn.is-selected:hover:not(:disabled),
+    .seat-btn.is-selected:focus-visible {
+      background-color: var(--color-yellow-hover);
+      border-color: var(--color-warm-white);
+      color: var(--color-black);
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(255, 213, 42, 0.36);
     }
 
     .seat-btn.is-reserved,
@@ -1981,7 +2023,8 @@
     .auth-header-block {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      text-align: center;
       gap: var(--sp-3);
     }
 
@@ -3875,7 +3918,7 @@
     .admin-toolbar .filter-select {
       width: 100%;
       min-height: 44px;
-      background: var(--bg-surface-1);
+      background-color: var(--bg-surface-1);
     }
 
     .admin-toolbar--filters {
@@ -3974,7 +4017,7 @@
     .admin-bulk-controls .filter-select {
       grid-column: 1 / -1;
       width: 100%;
-      background: var(--bg-surface-1);
+      background-color: var(--bg-surface-1);
     }
 
     @media (min-width: 768px) {
@@ -5556,6 +5599,7 @@
     let lastRenderedViewKey = null;
     let pricingRequestId = 0;
     let pricingDebounceTimer = null;
+    let authRequestId = 0;
     let inFlightBootstrapPromise = null;
     let inFlightBootstrapIncludesAdmin = false;
     let inFlightAdminOverviewPromise = null;
@@ -5801,10 +5845,12 @@
           }
         }
         render();
+        showToast("وضعیت صندلی‌ها بروزرسانی شد.");
         if ((state.selectedSeatsByProgram[progId] || []).length) refreshPricingFromServer(progId, { immediate: true });
       } catch (err) {
         showToast(err.message || "خطا در بروزرسانی صندلی‌ها.");
-        if (btn) { btn.disabled = false; btn.textContent = "بروزرسانی زنده صندلی‌ها"; }
+        const curBtn = document.getElementById("refresh-seats-btn");
+        if (curBtn) { curBtn.disabled = false; curBtn.textContent = "بروزرسانی زنده صندلی‌ها"; }
       }
     }
 
@@ -7324,7 +7370,9 @@
         navAccount.style.display = "none";
         mobileAuth.setAttribute("href", "#/auth");
         mobileAuth.textContent = sc.nav.authLabel || "ورود / ثبت‌نام";
-        slot.innerHTML = `<a href="#/auth" class="btn btn-secondary btn-sm">${escapeHtml(sc.nav.authLabel || "ورود / ثبت‌نام")}</a>`;
+        slot.innerHTML = routeName === "auth"
+          ? ""
+          : `<a href="#/auth" class="btn btn-secondary btn-sm">${escapeHtml(sc.nav.authLabel || "ورود / ثبت‌نام")}</a>`;
       }
     }
 
@@ -7760,9 +7808,9 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2);">
             <button type="button" class="btn btn-secondary btn-sm" id="refresh-seats-btn">بروزرسانی زنده صندلی‌ها</button>
             <div class="zoom-controls" role="group" aria-label="بزرگ‌نمایی نقشه صندلی">
-              <button type="button" class="zoom-btn" id="zoom-out-btn" aria-label="کوچک‌نمایی">−</button>
+              <button type="button" class="zoom-btn" id="zoom-out-btn" aria-label="کوچک‌نمایی" ${state.seatZoom <= 0.701 ? "disabled" : ""}>−</button>
               <span class="zoom-readout" id="seat-zoom-readout">${Math.round(state.seatZoom * 100)}%</span>
-              <button type="button" class="zoom-btn" id="zoom-in-btn" aria-label="بزرگ‌نمایی">+</button>
+              <button type="button" class="zoom-btn" id="zoom-in-btn" aria-label="بزرگ‌نمایی" ${state.seatZoom >= 1.299 ? "disabled" : ""}>+</button>
             </div>
           </div>
         </div>
@@ -7785,6 +7833,7 @@
             </div>
           </div>
         </div>
+        <p class="seat-scroll-hint" id="seat-scroll-hint" hidden>← برای مشاهده همه صندلی‌ها، نقشه را به چپ و راست بکشید →</p>
         <div class="seat-legend">
           <span class="legend-item"><span class="legend-swatch swatch-available"></span>آزاد</span>
           <span class="legend-item"><span class="legend-swatch swatch-selected">✓</span>انتخاب شما</span>
@@ -7874,9 +7923,10 @@
             <div class="pricing-divider"></div>
             <div class="final-price-row">
               <span style="color: var(--text-secondary); font-weight:700;">مبلغ نهایی</span>
-              ${state.pricingLoading ? `<span style="color:var(--text-muted); font-size:0.86rem;">در حال استعلام...</span>`
-                : isFree ? `<span class="free-badge">✓ رایگان (۰ تومان)</span>`
-                : `<span class="final-price-val">${formatToman(finalAmount)}</span>`}
+              <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+                ${state.pricingLoading ? `<span style="color:var(--text-muted); font-size:0.75rem;">(در حال بروزرسانی...)</span>` : ""}
+                ${isFree ? `<span class="free-badge">✓ رایگان (۰ تومان)</span>` : `<span class="final-price-val" style="${state.pricingLoading ? "opacity:0.72;" : ""}">${formatToman(finalAmount)}</span>`}
+              </span>
             </div>
           ` : ""}
 
@@ -7961,8 +8011,9 @@
 
     function renderActionsAreaInner(prog, selected, userExistingReservation) {
       const { isFree } = getReservationPaymentState(prog, selected);
+      const hasCouponPending = Boolean(state.pricingLoading && (state.couponByProgram[prog.id] || "").trim());
       return `
-        <button type="button" class="btn btn-primary" id="confirm-reservation-btn" data-program-id="${prog.id}" ${selected.length === 0 || state.busy || state.pricingLoading || Boolean(userExistingReservation) ? "disabled" : ""}>
+        <button type="button" class="btn btn-primary" id="confirm-reservation-btn" data-program-id="${prog.id}" ${selected.length === 0 || state.busy || hasCouponPending || Boolean(userExistingReservation) ? "disabled" : ""}>
           ${state.busy ? "در حال ثبت و ارسال رسید..." : !state.user ? "ادامه و ورود برای ثبت رزرو" : !state.user.profileCompleted ? "تکمیل پروفایل و ادامه رزرو" : isFree ? "ثبت نهایی رزرو رایگان" : "ثبت رزرو و ارسال رسید پرداخت"}
         </button>
         ${selected.length ? `<button type="button" class="btn btn-secondary btn-sm" id="clear-selection-btn" data-program-id="${prog.id}">لغو انتخاب‌ها</button>` : ""}
@@ -7994,7 +8045,7 @@
               <div class="brand-signature-strip" aria-hidden="true">
                 <div class="brand-signature-info">
                   <div class="brand-signature-domain ltr">Negative.ir</div>
-                  <div class="brand-signature-motto">گفت‌وگو درباره‌ی<br/>آنچه نـ می‌بینیم</div>
+                  <div class="brand-signature-motto">گفت‌وگو درباره‌ی <br/>آنچه نـ می‌بینیم</div>
                 </div>
                 <div class="brand-signature-visual">
                   <img src="./assets/logo-negative-dark.svg" alt="" width="145" height="55" />
@@ -8069,7 +8120,7 @@
                       <div class="field-group">
                         <label for="auth-password" class="field-label">${mode === "recover_confirm" ? "رمز عبور جدید" : "رمز عبور"}</label>
                         <div class="password-input-wrap">
-                          <input type="password" id="auth-password" autocomplete="${mode === "recover_confirm" ? "new-password" : "current-password"}" class="field-input ltr" required minlength="8" placeholder="حداقل ۸ کاراکتر" />
+                          <input type="password" id="auth-password" autocomplete="${mode === "recover_confirm" ? "new-password" : "current-password"}" class="field-input ltr" required ${mode === "recover_confirm" ? `minlength="8" placeholder="حداقل ۸ کاراکتر"` : `placeholder="حداقل ۸ کاراکتر (برای ثبت‌نام جدید)"`} />
                           <button type="button" class="password-toggle-btn" data-toggle-pw="auth-password" aria-label="نمایش رمز عبور" aria-pressed="false">${EYE_ICON_OPEN}</button>
                         </div>
                       </div>
@@ -9767,7 +9818,24 @@
         main.firstElementChild.classList.remove("view-reveal");
       }
       bindViewEvents();
+      if (name === "program") syncSeatViewportScroll(isRouteTransition);
       updateAdminModalRoot();
+    }
+
+    function syncSeatViewportScroll(shouldCenter = false) {
+      const vp = document.querySelector(".seat-viewport");
+      const hint = document.getElementById("seat-scroll-hint");
+      if (!vp) return;
+      const isScrollable = vp.scrollWidth > vp.clientWidth + 4;
+      if (hint) hint.hidden = !isScrollable;
+      if (shouldCenter && isScrollable) {
+        requestAnimationFrame(() => {
+          const curVp = document.querySelector(".seat-viewport");
+          if (!curVp) return;
+          const maxScroll = curVp.scrollWidth - curVp.clientWidth;
+          if (maxScroll > 4) curVp.scrollLeft = Math.round(maxScroll / 2);
+        });
+      }
     }
 
     function updateSeatBookingUI(progId) {
@@ -10119,10 +10187,10 @@
       document.querySelectorAll("[data-filter-event-type]").forEach(btn => btn.addEventListener("click", () => { state.filters.eventType = btn.getAttribute("data-filter-event-type"); render(); }));
       const statusSel = document.getElementById("status-filter-select");
       if (statusSel) statusSel.addEventListener("change", (e) => { state.filters.status = e.target.value; render(); });
-      ["reset-filters-btn", "reset-filters-past-btn"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("click", () => { state.filters = { phase: "upcoming", status: "all", eventType: "all" }; render(); });
-      });
+      const resetUpcomingBtn = document.getElementById("reset-filters-btn");
+      if (resetUpcomingBtn) resetUpcomingBtn.addEventListener("click", () => { state.filters = { phase: "upcoming", status: "all", eventType: "all" }; render(); });
+      const resetPastBtn = document.getElementById("reset-filters-past-btn");
+      if (resetPastBtn) resetPastBtn.addEventListener("click", () => { state.filters = { phase: "all", status: "all", eventType: "all" }; render(); });
 
       const jumpToSeatsBtn = document.getElementById("jump-to-seats-btn");
       if (jumpToSeatsBtn) {
@@ -10139,8 +10207,13 @@
         state.seatZoom = nextZoom;
         const stage = document.getElementById("seat-stage");
         const readout = document.getElementById("seat-zoom-readout");
+        const zIn = document.getElementById("zoom-in-btn");
+        const zOut = document.getElementById("zoom-out-btn");
         if (stage) stage.style.transform = `scale(${state.seatZoom})`;
         if (readout) readout.textContent = `${Math.round(state.seatZoom * 100)}%`;
+        if (zOut) zOut.disabled = state.seatZoom <= 0.701;
+        if (zIn) zIn.disabled = state.seatZoom >= 1.299;
+        syncSeatViewportScroll(false);
       };
       const zoomIn = document.getElementById("zoom-in-btn");
       const zoomOut = document.getElementById("zoom-out-btn");
@@ -10152,7 +10225,9 @@
       document.querySelectorAll("[data-cancel-res]").forEach(btn => btn.addEventListener("click", () => handleCancelReservation(btn.getAttribute("data-cancel-res"))));
 
       document.querySelectorAll("[data-auth-mode]").forEach(btn => btn.addEventListener("click", () => {
+        authRequestId++;
         state.authMode = btn.getAttribute("data-auth-mode");
+        state.authLoading = false;
         state.authFeedback = null;
         render();
       }));
@@ -12175,20 +12250,39 @@
       const phone = normalizePhone(rawPhone);
       const password = document.getElementById("auth-password")?.value || "";
       const resetCode = normalizeDigits(document.getElementById("auth-reset-code")?.value || "").trim();
+      const mode = state.authMode || "auth";
 
       if (!isValidPhone(phone)) {
         state.authFeedback = { type: "error", message: "شماره موبایل معتبر نیست (مثال: 09123456789)." };
         render();
         return;
       }
+      if (mode === "auth" && !password) {
+        state.authFeedback = { type: "error", message: "وارد کردن رمز عبور الزامی است." };
+        render();
+        return;
+      }
+      if (mode === "recover_confirm") {
+        if (!resetCode || resetCode.length !== 6) {
+          state.authFeedback = { type: "error", message: "کد بازیابی ۶ رقمی را به‌درستی وارد کنید." };
+          render();
+          return;
+        }
+        if (password.length < 8) {
+          state.authFeedback = { type: "error", message: "رمز عبور جدید باید حداقل ۸ کاراکتر باشد." };
+          render();
+          return;
+        }
+      }
 
-      const mode = state.authMode || "auth";
+      const reqId = ++authRequestId;
       state.authLoading = true;
       state.authFeedback = null;
       render();
       try {
         if (mode === "recover") {
           const res = await gasPost("requestPasswordReset", { phone });
+          if (reqId !== authRequestId) return;
           state.recoverPhone = phone;
           state.authFeedback = { type: res.ok ? "success" : "error", message: res.message || res.error };
           if (res.ok) state.authMode = "recover_confirm";
@@ -12196,6 +12290,7 @@
         }
         if (mode === "recover_confirm") {
           const res = await gasPost("confirmPasswordReset", { phone, code: resetCode, newPassword: password });
+          if (reqId !== authRequestId) return;
           state.authFeedback = { type: res.ok ? "success" : "error", message: res.message || res.error };
           if (res.ok) state.authMode = "auth";
           return;
@@ -12206,6 +12301,7 @@
           includeBootstrap: true,
           includeAdmin: true
         });
+        if (reqId !== authRequestId) return;
         if (!res.ok) {
           state.authFeedback = { type: "error", message: res.error || "ورود ناموفق بود." };
           return;
@@ -12220,6 +12316,7 @@
           // Fallback if older Code.gs without inline bootstrap is still deployed
           await loadBootstrap({ silent: true, includeAdmin: hasAnyAdminPermission(state.user) });
         }
+        if (reqId !== authRequestId) return;
 
         if (!state.user.profileCompleted) {
           state.needsProfilePrompt = true;
@@ -12239,8 +12336,10 @@
           navigate(hasAnyAdminPermission(state.user) ? "#/account" : (state.previousRoute || "#/"));
         }
       } catch (err) {
+        if (reqId !== authRequestId) return;
         state.authFeedback = { type: "error", message: err.message };
       } finally {
+        if (reqId !== authRequestId) return;
         state.authLoading = false; render();
       }
     }
@@ -12254,15 +12353,8 @@
           menuBtn.setAttribute("aria-expanded", String(isOpen));
         });
       }
-      const replayBtn = document.getElementById("replay-intro-btn");
-      if (replayBtn) {
-        replayBtn.addEventListener("click", () => {
-          if (state.route.name !== "home") navigate("#/");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          setTimeout(() => triggerProjectorEntry(true), 120);
-        });
-      }
       window.addEventListener("hashchange", onRouteChange);
+      window.addEventListener("resize", () => syncSeatViewportScroll(false));
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           if (state.adminPermissionModal && !state.adminPermissionModal.saving) {
