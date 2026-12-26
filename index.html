@@ -1186,24 +1186,251 @@
       border-color: var(--color-warm-white);
     }
 
+    select,
+    select option,
+    select optgroup {
+      color-scheme: dark;
+    }
+
+    select option,
+    select optgroup {
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
+    }
+
     .filter-select {
       height: 44px;
       min-height: 44px;
-      padding: 0 14px;
+      padding: 0 14px 0 36px;
       background-color: var(--bg-surface-1);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A6A39B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 12px center;
+      background-size: 16px 16px;
       border: 1px solid var(--edge-subtle);
       border-radius: var(--radius-control);
       font-family: var(--font-fa);
       font-size: var(--text-caption);
-      line-height: 42px;
+      font-weight: 600;
+      line-height: 1.4;
       color: var(--text-primary);
       cursor: pointer;
       vertical-align: middle;
+      appearance: none;
+      -webkit-appearance: none;
+      color-scheme: dark;
+      transition: background-color var(--dur-micro) var(--ease-cinema), border-color var(--dur-micro) var(--ease-cinema), color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .filter-select:hover {
+      background-color: var(--bg-surface-2);
+      border-color: var(--edge-medium);
+    }
+
+    .filter-select:focus-visible {
+      outline: 2px solid var(--color-acid);
+      outline-offset: 2px;
+      border-color: var(--edge-strong);
     }
 
     .filter-select option {
       background-color: var(--bg-surface-2);
       color: var(--text-primary);
+    }
+
+    /* Theme-matched custom dropdown enhancement for .filter-select */
+    .filter-select-wrap {
+      position: relative;
+      display: inline-flex;
+      min-width: 170px;
+      max-width: 100%;
+    }
+
+    .filter-select-wrap.is-open {
+      z-index: 95;
+    }
+
+    .filter-select-wrap .filter-select-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .filter-select-trigger {
+      width: 100%;
+      height: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      background-color: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-control);
+      font-family: var(--font-fa);
+      font-size: var(--text-caption);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: right;
+      transition: background-color var(--dur-micro) var(--ease-cinema), border-color var(--dur-micro) var(--ease-cinema), color var(--dur-micro) var(--ease-cinema), box-shadow var(--dur-micro) var(--ease-cinema);
+    }
+
+    .filter-select-trigger:hover:not(:disabled) {
+      background-color: var(--bg-surface-2);
+      border-color: var(--edge-medium);
+    }
+
+    .filter-select-wrap.is-open .filter-select-trigger {
+      background-color: var(--bg-surface-2);
+      border-color: var(--edge-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .filter-select-trigger:focus-visible {
+      outline: 2px solid var(--color-acid);
+      outline-offset: 2px;
+      border-color: var(--edge-strong);
+    }
+
+    .filter-select-trigger:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .filter-select-label {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .filter-select-chevron {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      transition: transform var(--dur-micro) var(--ease-cinema), color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .filter-select-wrap.is-open .filter-select-chevron {
+      transform: rotate(180deg);
+      color: var(--text-primary);
+    }
+
+    .filter-select-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: auto;
+      z-index: 90;
+      min-width: 100%;
+      width: max-content;
+      max-width: min(320px, calc(100vw - 24px));
+      max-height: min(320px, calc(100vh - 24px));
+      overflow-y: auto;
+      padding: 6px;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--edge-medium);
+      border-radius: var(--radius-surface);
+      box-shadow: var(--shadow-ambient);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity var(--dur-micro) var(--ease-cinema), transform var(--dur-micro) var(--ease-cinema), visibility 0s linear var(--dur-micro);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(246, 243, 233, 0.18) transparent;
+    }
+
+    .filter-select-menu.is-align-left {
+      left: 0;
+      right: auto;
+    }
+
+    .filter-select-menu.is-dropup {
+      top: auto;
+      bottom: calc(100% + 6px);
+      transform: translateY(6px);
+    }
+
+    .filter-select-wrap.is-open .filter-select-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition: opacity var(--dur-micro) var(--ease-cinema), transform var(--dur-micro) var(--ease-cinema), visibility 0s linear 0s;
+    }
+
+    .filter-select-option {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: calc(var(--radius-control) - 2px);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-fa);
+      font-size: var(--text-caption);
+      font-weight: 500;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      text-align: right;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-cinema), color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .filter-select-option:hover,
+    .filter-select-option.is-active {
+      background-color: var(--bg-surface-3);
+      color: var(--text-primary);
+    }
+
+    .filter-select-option[aria-selected="true"] {
+      background-color: rgba(255, 213, 42, 0.14);
+      color: var(--color-acid);
+      font-weight: 700;
+    }
+
+    .filter-select-option[aria-selected="true"]:hover,
+    .filter-select-option[aria-selected="true"].is-active {
+      background-color: rgba(255, 213, 42, 0.2);
+      color: var(--color-acid);
+    }
+
+    .filter-select-option:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .filter-select-check {
+      flex: 0 0 auto;
+      width: 15px;
+      height: 15px;
+      opacity: 0;
+      color: var(--color-acid);
+    }
+
+    .filter-select-option[aria-selected="true"] .filter-select-check {
+      opacity: 1;
     }
 
     .programs-divider-gap {
@@ -1998,16 +2225,6 @@
       flex-direction: column;
       gap: var(--sp-6);
       overflow: hidden;
-    }
-
-    .auth-matte-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--color-yellow) 0%, var(--color-red) 100%);
     }
 
     .auth-brand-logo {
@@ -3915,9 +4132,15 @@
       gap: 10px;
     }
 
-    .admin-toolbar .filter-select {
+    .admin-toolbar .filter-select,
+    .admin-toolbar .filter-select-wrap {
       width: 100%;
       min-height: 44px;
+      min-width: 0;
+    }
+
+    .admin-toolbar .filter-select,
+    .admin-toolbar .filter-select-trigger {
       background-color: var(--bg-surface-1);
     }
 
@@ -3939,7 +4162,8 @@
         flex-wrap: nowrap;
       }
 
-      .admin-toolbar .filter-select {
+      .admin-toolbar .filter-select,
+      .admin-toolbar .filter-select-wrap {
         width: auto;
         min-width: 170px;
       }
@@ -4014,9 +4238,15 @@
       gap: 8px;
     }
 
-    .admin-bulk-controls .filter-select {
+    .admin-bulk-controls .filter-select,
+    .admin-bulk-controls .filter-select-wrap {
       grid-column: 1 / -1;
       width: 100%;
+      min-width: 0;
+    }
+
+    .admin-bulk-controls .filter-select,
+    .admin-bulk-controls .filter-select-trigger {
       background-color: var(--bg-surface-1);
     }
 
@@ -4033,7 +4263,8 @@
         gap: var(--sp-2);
       }
 
-      .admin-bulk-controls .filter-select {
+      .admin-bulk-controls .filter-select,
+      .admin-bulk-controls .filter-select-wrap {
         width: auto;
         min-width: 180px;
       }
@@ -4628,7 +4859,6 @@
        ========================================================================== */
     .admin-workspace-shell {
       position: relative;
-      border-top: 2px solid rgba(255, 213, 42, 0.55);
     }
 
     .admin-workspace-header {
@@ -10180,8 +10410,275 @@
       window.addEventListener("resize", homeSliderResizeHandler, { passive: true });
     }
 
+    let filterSelectGlobalBound = false;
+    let filterSelectUidCounter = 0;
+
+    function closeAllFilterSelects(exceptWrap = null) {
+      document.querySelectorAll(".filter-select-wrap.is-open").forEach(wrap => {
+        if (wrap === exceptWrap) return;
+        wrap.classList.remove("is-open");
+        const trigger = wrap.querySelector(".filter-select-trigger");
+        const menu = wrap.querySelector(".filter-select-menu");
+        if (trigger) {
+          trigger.setAttribute("aria-expanded", "false");
+          trigger.removeAttribute("aria-activedescendant");
+        }
+        if (menu) {
+          menu.querySelectorAll(".is-active").forEach(el => el.classList.remove("is-active"));
+        }
+      });
+    }
+
+    function enhanceFilterSelects() {
+      if (!filterSelectGlobalBound) {
+        filterSelectGlobalBound = true;
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".filter-select-wrap")) {
+            closeAllFilterSelects();
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            const openWrap = document.querySelector(".filter-select-wrap.is-open");
+            if (openWrap) {
+              closeAllFilterSelects();
+              openWrap.querySelector(".filter-select-trigger")?.focus();
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll("select.filter-select").forEach(select => {
+        if (select.dataset.enhanced === "true") return;
+        select.dataset.enhanced = "true";
+
+        const wrap = document.createElement("div");
+        wrap.className = "filter-select-wrap";
+        select.parentNode.insertBefore(wrap, select);
+        wrap.appendChild(select);
+        select.classList.add("filter-select-native");
+        select.setAttribute("tabindex", "-1");
+        select.setAttribute("aria-hidden", "true");
+
+        const uid = ++filterSelectUidCounter;
+        const menuId = `filter-select-menu-${uid}`;
+        const labelText = select.getAttribute("aria-label")
+          || (select.id && document.querySelector(`label[for="${select.id}"]`)?.textContent?.trim())
+          || "";
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "filter-select-trigger";
+        trigger.setAttribute("aria-haspopup", "listbox");
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.setAttribute("aria-controls", menuId);
+        if (labelText) trigger.setAttribute("aria-label", labelText);
+        trigger.disabled = select.disabled;
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "filter-select-label";
+
+        const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        chevron.setAttribute("viewBox", "0 0 24 24");
+        chevron.setAttribute("fill", "none");
+        chevron.setAttribute("stroke", "currentColor");
+        chevron.setAttribute("stroke-width", "2");
+        chevron.setAttribute("stroke-linecap", "round");
+        chevron.setAttribute("stroke-linejoin", "round");
+        chevron.setAttribute("aria-hidden", "true");
+        chevron.classList.add("filter-select-chevron");
+        const chevPath = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        chevPath.setAttribute("points", "6 9 12 15 18 9");
+        chevron.appendChild(chevPath);
+
+        trigger.appendChild(labelSpan);
+        trigger.appendChild(chevron);
+
+        const menu = document.createElement("div");
+        menu.id = menuId;
+        menu.className = "filter-select-menu";
+        menu.setAttribute("role", "listbox");
+        if (labelText) menu.setAttribute("aria-label", labelText);
+
+        let activeIndex = -1;
+        let optionButtons = [];
+
+        const syncFromNative = () => {
+          trigger.disabled = select.disabled;
+          const selectedOpt = select.options[select.selectedIndex] || select.options[0];
+          labelSpan.textContent = selectedOpt ? selectedOpt.textContent.trim() : "";
+          optionButtons.forEach((btn, idx) => {
+            const opt = select.options[idx];
+            const isSel = !!opt && opt.value === select.value && idx === select.selectedIndex;
+            btn.setAttribute("aria-selected", isSel ? "true" : "false");
+            btn.disabled = !!opt?.disabled;
+          });
+        };
+
+        const setActiveIndex = (idx) => {
+          optionButtons.forEach(b => b.classList.remove("is-active"));
+          if (idx >= 0 && idx < optionButtons.length && !optionButtons[idx].disabled) {
+            activeIndex = idx;
+            const targetBtn = optionButtons[idx];
+            targetBtn.classList.add("is-active");
+            trigger.setAttribute("aria-activedescendant", targetBtn.id);
+            targetBtn.scrollIntoView({ block: "nearest" });
+          } else {
+            activeIndex = -1;
+            trigger.removeAttribute("aria-activedescendant");
+          }
+        };
+
+        const positionMenu = () => {
+          menu.classList.remove("is-align-left", "is-dropup");
+          const tr = trigger.getBoundingClientRect();
+          const mw = menu.offsetWidth;
+          const mh = menu.offsetHeight;
+          if (tr.right - mw < 12) {
+            menu.classList.add("is-align-left");
+          }
+          if (tr.bottom + 6 + mh > window.innerHeight - 12 && tr.top - 6 - mh >= 12) {
+            menu.classList.add("is-dropup");
+          }
+        };
+
+        const openMenu = (initialMove = 0) => {
+          if (select.disabled || !optionButtons.length) return;
+          closeAllFilterSelects(wrap);
+          positionMenu();
+          wrap.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+          let startIdx = select.selectedIndex >= 0 ? select.selectedIndex : 0;
+          if (initialMove !== 0) {
+            startIdx = initialMove > 0 ? 0 : optionButtons.length - 1;
+          }
+          setActiveIndex(startIdx);
+        };
+
+        const closeMenu = (refocus = false) => {
+          if (!wrap.classList.contains("is-open")) return;
+          wrap.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+          trigger.removeAttribute("aria-activedescendant");
+          optionButtons.forEach(b => b.classList.remove("is-active"));
+          activeIndex = -1;
+          if (refocus) trigger.focus();
+        };
+
+        const moveActive = (delta) => {
+          if (!optionButtons.length) return;
+          let idx = activeIndex < 0 ? (select.selectedIndex >= 0 ? select.selectedIndex : 0) : activeIndex;
+          for (let step = 0; step < optionButtons.length; step++) {
+            idx = (idx + delta + optionButtons.length) % optionButtons.length;
+            if (!optionButtons[idx].disabled) {
+              setActiveIndex(idx);
+              break;
+            }
+          }
+        };
+
+        const chooseOption = (idx) => {
+          const opt = select.options[idx];
+          if (!opt || opt.disabled) return;
+          const changed = select.selectedIndex !== idx || select.value !== opt.value;
+          select.selectedIndex = idx;
+          select.value = opt.value;
+          syncFromNative();
+          closeMenu(true);
+          if (changed) {
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        };
+
+        Array.from(select.options).forEach((opt, idx) => {
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.id = `${menuId}-opt-${idx}`;
+          optBtn.className = "filter-select-option";
+          optBtn.setAttribute("role", "option");
+          optBtn.setAttribute("aria-selected", opt.selected ? "true" : "false");
+          optBtn.disabled = opt.disabled;
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = opt.textContent.trim();
+
+          const checkSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          checkSvg.setAttribute("viewBox", "0 0 24 24");
+          checkSvg.setAttribute("fill", "none");
+          checkSvg.setAttribute("stroke", "currentColor");
+          checkSvg.setAttribute("stroke-width", "2.5");
+          checkSvg.setAttribute("stroke-linecap", "round");
+          checkSvg.setAttribute("stroke-linejoin", "round");
+          checkSvg.setAttribute("aria-hidden", "true");
+          checkSvg.classList.add("filter-select-check");
+          const checkPath = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+          checkPath.setAttribute("points", "20 6 9 17 4 12");
+          checkSvg.appendChild(checkPath);
+
+          optBtn.appendChild(textSpan);
+          optBtn.appendChild(checkSvg);
+
+          optBtn.addEventListener("pointerenter", () => setActiveIndex(idx));
+          optBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            chooseOption(idx);
+          });
+
+          menu.appendChild(optBtn);
+          optionButtons.push(optBtn);
+        });
+
+        trigger.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (wrap.classList.contains("is-open")) {
+            closeMenu(false);
+          } else {
+            openMenu(0);
+          }
+        });
+
+        trigger.addEventListener("keydown", (e) => {
+          const isOpen = wrap.classList.contains("is-open");
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (!isOpen) openMenu(0);
+            else moveActive(1);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (!isOpen) openMenu(0);
+            else moveActive(-1);
+          } else if (e.key === "Home" && isOpen) {
+            e.preventDefault();
+            const first = optionButtons.findIndex(b => !b.disabled);
+            if (first >= 0) setActiveIndex(first);
+          } else if (e.key === "End" && isOpen) {
+            e.preventDefault();
+            for (let i = optionButtons.length - 1; i >= 0; i--) {
+              if (!optionButtons[i].disabled) { setActiveIndex(i); break; }
+            }
+          } else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (!isOpen) openMenu(0);
+            else if (activeIndex >= 0) chooseOption(activeIndex);
+            else closeMenu(false);
+          } else if (e.key === "Tab" && isOpen) {
+            closeMenu(false);
+          }
+        });
+
+        select.addEventListener("change", syncFromNative);
+
+        wrap.appendChild(trigger);
+        wrap.appendChild(menu);
+        syncFromNative();
+      });
+    }
+
     function bindViewEvents() {
       initHomeSliders();
+      enhanceFilterSelects();
       document.querySelectorAll("[data-open-program]").forEach(btn => btn.addEventListener("click", () => navigate(`#/program/${btn.getAttribute("data-open-program")}`)));
       document.querySelectorAll("[data-filter-phase]").forEach(btn => btn.addEventListener("click", () => { state.filters.phase = btn.getAttribute("data-filter-phase"); render(); }));
       document.querySelectorAll("[data-filter-event-type]").forEach(btn => btn.addEventListener("click", () => { state.filters.eventType = btn.getAttribute("data-filter-event-type"); render(); }));
