@@ -1415,32 +1415,78 @@
       scroll-margin-top: calc(var(--header-h) + 16px);
     }
 
-    /* Mobile Order: 1. Event Info -> 2. Seat Map + 3. Legend -> 4. Summary + 5. Finalize CTA */
+    /* Mobile Order: 1. Event Info -> 2. Seat Map + 3. Legend -> 4. Summary -> 5. Payment & Receipt -> 6. Actions */
     .reservation-workspace {
       display: grid;
       grid-template-columns: 1fr;
-      grid-template-areas:
-        "event"
-        "map"
-        "summary";
       gap: var(--sp-6);
       align-items: start;
     }
 
-    /* Desktop 2-Column Operational Workspace: Map (8fr) beside Event + Summary (4fr) */
+    .reservation-col-primary,
+    .reservation-col-side {
+      display: contents;
+    }
+
+    .area-event   { order: 1; }
+    .area-map     { order: 2; min-width: 0; overflow-anchor: none; }
+    .area-summary { order: 3; overflow-anchor: none; }
+    .area-payment { order: 4; overflow-anchor: none; }
+    .area-actions {
+      order: 5;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    /* Desktop 2-Column Operational Workspace: Map + Payment (8fr) beside Event + Summary/Actions (4fr) */
     @media (min-width: 1024px) {
       .reservation-workspace {
         grid-template-columns: 8fr 4fr;
-        grid-template-areas:
-          "map event"
-          "map summary";
         gap: var(--sp-6) var(--sp-8);
       }
-    }
 
-    .area-event   { grid-area: event; }
-    .area-map     { grid-area: map; min-width: 0; overflow-anchor: none; }
-    .area-summary { grid-area: summary; overflow-anchor: none; }
+      .reservation-col-primary,
+      .reservation-col-side {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-6);
+        min-width: 0;
+      }
+
+      .area-event,
+      .area-map,
+      .area-summary,
+      .area-payment,
+      .area-actions {
+        order: initial;
+      }
+
+      .area-summary.seat-summary-panel {
+        border-bottom: none;
+        border-radius: var(--radius-surface) var(--radius-surface) 0 0;
+        padding-bottom: var(--sp-4);
+        box-shadow: none;
+      }
+
+      .area-summary.seat-summary-panel .pricing-divider {
+        margin-block: 0;
+      }
+
+      .area-summary.seat-summary-panel .coupon-box,
+      .area-summary.seat-summary-panel .final-price-row {
+        padding-top: 0;
+      }
+
+      .area-actions {
+        margin-top: calc(var(--sp-6) * -1);
+        padding: 0 var(--sp-6) var(--sp-6);
+        background-color: var(--bg-surface-1);
+        border: 1px solid var(--edge-subtle);
+        border-top: none;
+        border-radius: 0 0 var(--radius-surface) var(--radius-surface);
+      }
+    }
 
     .event-info-panel {
       background-color: var(--bg-surface-1);
@@ -1633,11 +1679,49 @@
     .payment-card-box {
       display: flex;
       flex-direction: column;
-      gap: var(--sp-3);
-      padding: var(--sp-4);
-      border-radius: var(--radius-control);
-      background: linear-gradient(155deg, rgba(255, 213, 42, 0.06) 0%, rgba(24, 24, 26, 0.92) 58%);
+      gap: var(--sp-4);
+      padding: var(--sp-5);
+      border-radius: var(--radius-surface);
+      background: linear-gradient(155deg, rgba(255, 213, 42, 0.06) 0%, rgba(24, 24, 26, 0.94) 58%);
       border: 1px solid rgba(255, 213, 42, 0.28);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .payment-card-box[hidden] {
+      display: none;
+    }
+
+    .payment-card-details,
+    .payment-card-upload {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      min-width: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .payment-card-box {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--sp-4) var(--sp-6);
+        align-items: stretch;
+        padding: var(--sp-5) var(--sp-6);
+      }
+
+      .payment-card-upload {
+        gap: var(--sp-2);
+        justify-content: center;
+      }
+
+      .payment-card-upload .receipt-upload-label {
+        flex: 1;
+        min-height: 128px;
+      }
+
+      .payment-card-upload .receipt-preview-card {
+        flex: 1;
+        min-height: 128px;
+      }
     }
 
     .payment-card-header {
@@ -7014,26 +7098,32 @@
               <h2 id="seat-reservation-heading" class="section-heading" style="margin-bottom: var(--sp-6);">${escapeHtml(sc.programDetail.reservationHeading)}</h2>
               ${userExistingReservation ? renderConfirmedReservationBox(userExistingReservation, prog) : ""}
               <div class="reservation-workspace">
-                <div class="area-event event-info-panel" aria-label="زمان و مکان برگزاری">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--sp-2);">
-                    <strong style="font-size: var(--text-h3);">جزئیات برگزاری</strong>
-                    ${renderStatusBadge(prog.status)}
+                <div class="reservation-col-primary">
+                  <div class="area-map">
+                    ${!canReserve ? `
+                      <div class="feedback-box feedback-info" role="status">
+                        <strong>${escapeHtml(sc.programDetail.reservationClosedTitle)}</strong>
+                        <p style="margin-top: var(--sp-2); color: var(--text-secondary);">وضعیت فعلی: <strong>${STATUS_META[prog.status]?.label || prog.status}</strong></p>
+                      </div>
+                    ` : renderSeatMapArea(prog, selected, userExistingReservation)}
                   </div>
-                  <div class="event-kv-list">
-                    <div class="event-kv-item"><span class="event-kv-label">تاریخ و ساعت</span><span class="event-kv-value">${escapeHtml(prog.event.dateFa || "")} · ${escapeHtml(prog.event.timeFa || "")}</span></div>
-                    <div class="event-kv-item"><span class="event-kv-label">مکان</span><span class="event-kv-value">${escapeHtml(prog.event.venueName || "")}</span><span class="event-kv-sub">${escapeHtml(prog.event.address || "")}</span></div>
-                    ${prog.policy?.policyNote ? `<div class="event-kv-item"><span class="event-kv-label">قوانین رزرو</span><span class="event-kv-sub">${escapeHtml(prog.policy.policyNote)}</span></div>` : ""}
-                  </div>
+                  ${canReserve ? renderPaymentArea(prog, selected, userExistingReservation) : ""}
                 </div>
-                <div class="area-map">
-                  ${!canReserve ? `
-                    <div class="feedback-box feedback-info" role="status">
-                      <strong>${escapeHtml(sc.programDetail.reservationClosedTitle)}</strong>
-                      <p style="margin-top: var(--sp-2); color: var(--text-secondary);">وضعیت فعلی: <strong>${STATUS_META[prog.status]?.label || prog.status}</strong></p>
+                <div class="reservation-col-side">
+                  <div class="area-event event-info-panel" aria-label="زمان و مکان برگزاری">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--sp-2);">
+                      <strong style="font-size: var(--text-h3);">جزئیات برگزاری</strong>
+                      ${renderStatusBadge(prog.status)}
                     </div>
-                  ` : renderSeatMapArea(prog, selected, userExistingReservation)}
+                    <div class="event-kv-list">
+                      <div class="event-kv-item"><span class="event-kv-label">تاریخ و ساعت</span><span class="event-kv-value">${escapeHtml(prog.event.dateFa || "")} · ${escapeHtml(prog.event.timeFa || "")}</span></div>
+                      <div class="event-kv-item"><span class="event-kv-label">مکان</span><span class="event-kv-value">${escapeHtml(prog.event.venueName || "")}</span><span class="event-kv-sub">${escapeHtml(prog.event.address || "")}</span></div>
+                      ${prog.policy?.policyNote ? `<div class="event-kv-item"><span class="event-kv-label">قوانین رزرو</span><span class="event-kv-sub">${escapeHtml(prog.policy.policyNote)}</span></div>` : ""}
+                    </div>
+                  </div>
+                  ${canReserve ? renderSummaryArea(prog, selected, userExistingReservation) : ""}
+                  ${canReserve ? renderActionsArea(prog, selected, userExistingReservation) : ""}
                 </div>
-                ${canReserve ? renderSummaryArea(prog, selected, userExistingReservation) : ""}
               </div>
             </div>
           </section>
@@ -7217,59 +7307,6 @@
                 : isFree ? `<span class="free-badge">✓ رایگان (۰ تومان)</span>`
                 : `<span class="final-price-val">${formatToman(finalAmount)}</span>`}
             </div>
-
-            ${(!isFree && !userExistingReservation) ? (() => {
-              const payCfg = (getSiteContent().payment) || DEFAULT_SITE_CONTENT.payment;
-              const rawCard = String(payCfg.cardNumber || "").trim();
-              const formattedCard = formatCardNumberDisplay(rawCard);
-              const cleanCardDigits = normalizeDigits(rawCard).replace(/\D/g, "") || rawCard;
-              const receipt = state.receiptByProgram[prog.id] || null;
-              const receiptErr = state.receiptErrorByProgram[prog.id] || null;
-              return `
-                <div class="payment-card-box" aria-label="اطلاعات کارت‌به‌کارت و آپلود رسید پرداخت">
-                  <div class="payment-card-header">
-                    <span>پرداخت کارت‌به‌کارت</span>
-                    ${payCfg.bankName ? `<span style="font-size:0.75rem; color:var(--text-secondary); font-weight:500;">${escapeHtml(payCfg.bankName)}</span>` : ""}
-                  </div>
-                  ${formattedCard ? `
-                    <div class="payment-card-number-row">
-                      <span class="payment-card-number" id="payment-card-num-text">${escapeHtml(formattedCard)}</span>
-                      <button type="button" class="btn btn-secondary btn-sm" id="copy-card-number-btn" data-card-num="${escapeHtml(cleanCardDigits)}" style="min-height:34px; padding:0 10px; font-size:0.75rem;">کپی شماره</button>
-                    </div>
-                  ` : `
-                    <div class="feedback-box feedback-error" style="padding:10px; font-size:0.78rem;">
-                      شماره کارت پرداخت هنوز توسط مدیر تنظیم نشده است. لطفاً پس از هماهنگی، رسید را آپلود کنید.
-                    </div>
-                  `}
-                  ${payCfg.cardHolder ? `<div class="payment-card-meta"><span>به نام:</span><strong style="color:var(--text-primary);">${escapeHtml(payCfg.cardHolder)}</strong></div>` : ""}
-                  <div class="payment-card-meta"><span>مبلغ قابل واریز:</span><strong style="color:var(--color-acid);">${formatToman(finalAmount)}</strong></div>
-                  ${payCfg.note ? `<p class="payment-card-note">${escapeHtml(payCfg.note)}</p>` : ""}
-
-                  <div class="field-group" style="gap:6px; margin-top:2px;">
-                    <span class="field-label" style="font-size:0.8rem;">تصویر رسید پرداخت *</span>
-                    ${receipt ? `
-                      <div class="receipt-preview-card">
-                        <img src="${receipt.dataUrl}" alt="پیش‌نمایش رسید پرداخت" class="receipt-preview-thumb" />
-                        <div class="receipt-preview-info">
-                          <span class="receipt-preview-name">${escapeHtml(receipt.fileName)}</span>
-                          <span class="receipt-preview-meta">✓ آماده ارسال (${toPersianDigits(receipt.sizeKb)} کیلوبایت)</span>
-                        </div>
-                        <div class="receipt-actions-inline">
-                          <button type="button" class="btn btn-danger btn-sm" id="remove-receipt-btn" data-program-id="${prog.id}" style="min-height:34px; padding:0 10px; font-size:0.74rem;">حذف</button>
-                        </div>
-                      </div>
-                    ` : `
-                      <label class="receipt-upload-label" for="receipt-file-input">
-                        <strong>+ انتخاب یا آپلود عکس رسید پرداخت</strong>
-                        <span>فرمت‌های مجاز: JPG، PNG یا WebP</span>
-                        <input type="file" id="receipt-file-input" class="receipt-file-input" data-program-id="${prog.id}" accept="image/*" />
-                      </label>
-                    `}
-                    ${receiptErr ? `<div class="coupon-status-msg coupon-status-err" role="alert">✕ ${escapeHtml(receiptErr)}</div>` : ""}
-                  </div>
-                </div>
-              `;
-            })() : ""}
           ` : ""}
 
           ${state.user && !state.user.profileCompleted ? `
@@ -7277,18 +7314,101 @@
               <span>برای خرید بلیط، ابتدا نام و نام خانوادگی خود را در پروفایل تکمیل کنید.</span>
             </div>
           ` : ""}
+      `;
+    }
 
-          <div style="display:flex; flex-direction:column; gap:var(--sp-2); margin-top: var(--sp-2);">
-            <button type="button" class="btn btn-primary" id="confirm-reservation-btn" data-program-id="${prog.id}" ${selected.length === 0 || state.busy || state.pricingLoading || Boolean(userExistingReservation) ? "disabled" : ""}>
-              ${state.busy ? "در حال ثبت و ارسال رسید..." : !state.user ? "ادامه و ورود برای ثبت رزرو" : !state.user.profileCompleted ? "تکمیل پروفایل و ادامه رزرو" : isFree ? "ثبت نهایی رزرو رایگان" : "ثبت رزرو و ارسال رسید پرداخت"}
-            </button>
-            ${selected.length ? `<button type="button" class="btn btn-secondary btn-sm" id="clear-selection-btn" data-program-id="${prog.id}">لغو انتخاب‌ها</button>` : ""}
+    function getReservationPaymentState(prog, selected) {
+      const serverPricing = state.pricingByProgram[prog.id];
+      const seatPrice = serverPricing ? serverPricing.seatPrice : (prog.seatPrice !== undefined && prog.seatPrice !== null ? prog.seatPrice : 250000);
+      const subtotal = serverPricing ? serverPricing.subtotal : seatPrice * selected.length;
+      const finalAmount = serverPricing ? serverPricing.finalAmount : subtotal;
+      const isFree = serverPricing ? serverPricing.isFree : false;
+      return { finalAmount, isFree };
+    }
+
+    function shouldShowPaymentPanel(prog, selected, userExistingReservation) {
+      if (!selected.length || userExistingReservation) return false;
+      const { isFree } = getReservationPaymentState(prog, selected);
+      return !isFree;
+    }
+
+    function renderPaymentAreaInner(prog, selected, userExistingReservation) {
+      if (!shouldShowPaymentPanel(prog, selected, userExistingReservation)) return "";
+      const { finalAmount } = getReservationPaymentState(prog, selected);
+      const payCfg = (getSiteContent().payment) || DEFAULT_SITE_CONTENT.payment;
+      const rawCard = String(payCfg.cardNumber || "").trim();
+      const formattedCard = formatCardNumberDisplay(rawCard);
+      const cleanCardDigits = normalizeDigits(rawCard).replace(/\D/g, "") || rawCard;
+      const receipt = state.receiptByProgram[prog.id] || null;
+      const receiptErr = state.receiptErrorByProgram[prog.id] || null;
+
+      return `
+        <div class="payment-card-details">
+          <div class="payment-card-header">
+            <span>پرداخت کارت‌به‌کارت</span>
+            ${payCfg.bankName ? `<span style="font-size:0.75rem; color:var(--text-secondary); font-weight:500;">${escapeHtml(payCfg.bankName)}</span>` : ""}
           </div>
+          ${formattedCard ? `
+            <div class="payment-card-number-row">
+              <span class="payment-card-number" id="payment-card-num-text">${escapeHtml(formattedCard)}</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-card-number-btn" data-card-num="${escapeHtml(cleanCardDigits)}" style="min-height:34px; padding:0 10px; font-size:0.75rem;">کپی شماره</button>
+            </div>
+          ` : `
+            <div class="feedback-box feedback-error" style="padding:10px 12px; font-size:0.78rem;">
+              شماره کارت پرداخت هنوز توسط مدیر تنظیم نشده است. لطفاً پس از هماهنگی، رسید را آپلود کنید.
+            </div>
+          `}
+          ${payCfg.cardHolder ? `<div class="payment-card-meta"><span>به نام:</span><strong style="color:var(--text-primary);">${escapeHtml(payCfg.cardHolder)}</strong></div>` : ""}
+          <div class="payment-card-meta"><span>مبلغ قابل واریز:</span><strong style="color:var(--color-acid);">${formatToman(finalAmount)}</strong></div>
+          ${payCfg.note ? `<p class="payment-card-note">${escapeHtml(payCfg.note)}</p>` : ""}
+        </div>
+
+        <div class="payment-card-upload">
+          <span class="field-label" style="font-size:0.8rem;">تصویر رسید پرداخت *</span>
+          ${receipt ? `
+            <div class="receipt-preview-card">
+              <img src="${receipt.dataUrl}" alt="پیش‌نمایش رسید پرداخت" class="receipt-preview-thumb" />
+              <div class="receipt-preview-info">
+                <span class="receipt-preview-name">${escapeHtml(receipt.fileName)}</span>
+                <span class="receipt-preview-meta">✓ آماده ارسال (${toPersianDigits(receipt.sizeKb)} کیلوبایت)</span>
+              </div>
+              <div class="receipt-actions-inline">
+                <button type="button" class="btn btn-danger btn-sm" id="remove-receipt-btn" data-program-id="${prog.id}" style="min-height:34px; padding:0 10px; font-size:0.74rem;">حذف</button>
+              </div>
+            </div>
+          ` : `
+            <label class="receipt-upload-label" for="receipt-file-input">
+              <strong>+ انتخاب یا آپلود عکس رسید پرداخت</strong>
+              <span>فرمت‌های مجاز: JPG، PNG یا WebP</span>
+              <input type="file" id="receipt-file-input" class="receipt-file-input" data-program-id="${prog.id}" accept="image/*" />
+            </label>
+          `}
+          ${receiptErr ? `<div class="coupon-status-msg coupon-status-err" role="alert">✕ ${escapeHtml(receiptErr)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function renderActionsAreaInner(prog, selected, userExistingReservation) {
+      const { isFree } = getReservationPaymentState(prog, selected);
+      return `
+        <button type="button" class="btn btn-primary" id="confirm-reservation-btn" data-program-id="${prog.id}" ${selected.length === 0 || state.busy || state.pricingLoading || Boolean(userExistingReservation) ? "disabled" : ""}>
+          ${state.busy ? "در حال ثبت و ارسال رسید..." : !state.user ? "ادامه و ورود برای ثبت رزرو" : !state.user.profileCompleted ? "تکمیل پروفایل و ادامه رزرو" : isFree ? "ثبت نهایی رزرو رایگان" : "ثبت رزرو و ارسال رسید پرداخت"}
+        </button>
+        ${selected.length ? `<button type="button" class="btn btn-secondary btn-sm" id="clear-selection-btn" data-program-id="${prog.id}">لغو انتخاب‌ها</button>` : ""}
       `;
     }
 
     function renderSummaryArea(prog, selected, userExistingReservation) {
-      return `<aside id="seat-summary-panel" class="area-summary seat-summary-panel" aria-label="خلاصه انتخاب، تخفیف و ثبت رزرو">${renderSummaryAreaInner(prog, selected, userExistingReservation)}</aside>`;
+      return `<aside id="seat-summary-panel" class="area-summary seat-summary-panel" aria-label="خلاصه انتخاب و کد تخفیف">${renderSummaryAreaInner(prog, selected, userExistingReservation)}</aside>`;
+    }
+
+    function renderPaymentArea(prog, selected, userExistingReservation) {
+      const show = shouldShowPaymentPanel(prog, selected, userExistingReservation);
+      return `<section id="seat-payment-panel" class="area-payment payment-card-box" aria-label="اطلاعات کارت‌به‌کارت و آپلود رسید پرداخت" ${show ? "" : "hidden"}>${show ? renderPaymentAreaInner(prog, selected, userExistingReservation) : ""}</section>`;
+    }
+
+    function renderActionsArea(prog, selected, userExistingReservation) {
+      return `<div id="seat-actions-panel" class="area-actions" aria-label="اقدامات نهایی رزرو">${renderActionsAreaInner(prog, selected, userExistingReservation)}</div>`;
     }
 
     function renderSocialView() {
@@ -8880,8 +9000,10 @@
         }
       });
 
-      // Update summary panel in place while preserving coupon input draft/focus
+      // Update summary, payment, and actions panels in place while preserving coupon input draft/focus
       const summaryPanel = document.getElementById("seat-summary-panel");
+      const paymentPanel = document.getElementById("seat-payment-panel");
+      const actionsPanel = document.getElementById("seat-actions-panel");
       if (summaryPanel) {
         const activeInp = document.activeElement && document.activeElement.id === "coupon-code-input" ? document.activeElement : null;
         const prevInpVal = document.getElementById("coupon-code-input")?.value;
@@ -8896,90 +9018,109 @@
             try { newInp.setSelectionRange(selStart, selEnd); } catch (_) {}
           }
         }
+      }
+      if (paymentPanel) {
+        const showPayment = shouldShowPaymentPanel(prog, selected, userExistingReservation);
+        paymentPanel.hidden = !showPayment;
+        paymentPanel.innerHTML = showPayment ? renderPaymentAreaInner(prog, selected, userExistingReservation) : "";
+      }
+      if (actionsPanel) {
+        actionsPanel.innerHTML = renderActionsAreaInner(prog, selected, userExistingReservation);
+      }
+      if (summaryPanel || paymentPanel || actionsPanel) {
         bindSummaryPanelEvents();
       }
     }
 
     function bindSummaryPanelEvents() {
-      const panel = document.getElementById("seat-summary-panel");
-      if (!panel) return;
-      panel.querySelectorAll("[data-remove-seat]").forEach(btn => btn.addEventListener("click", () => toggleSeat(btn.getAttribute("data-program-id"), btn.getAttribute("data-remove-seat"))));
+      const summaryPanel = document.getElementById("seat-summary-panel");
+      const paymentPanel = document.getElementById("seat-payment-panel");
+      const actionsPanel = document.getElementById("seat-actions-panel");
+      if (!summaryPanel && !paymentPanel && !actionsPanel) return;
 
-      const clearSel = panel.querySelector("#clear-selection-btn");
-      if (clearSel) clearSel.addEventListener("click", () => {
-        const pid = clearSel.getAttribute("data-program-id");
-        state.selectedSeatsByProgram[pid] = [];
-        state.seatError = null;
-        delete state.pricingByProgram[pid];
-        pricingRequestId++;
-        state.pricingLoading = false;
-        updateSeatBookingUI(pid);
-      });
+      if (summaryPanel) {
+        summaryPanel.querySelectorAll("[data-remove-seat]").forEach(btn => btn.addEventListener("click", () => toggleSeat(btn.getAttribute("data-program-id"), btn.getAttribute("data-remove-seat"))));
 
-      const applyCouponBtn = panel.querySelector("#apply-coupon-btn");
-      if (applyCouponBtn) {
-        const runApply = () => {
-          const pid = applyCouponBtn.getAttribute("data-program-id");
-          const inp = document.getElementById("coupon-code-input");
-          state.couponByProgram[pid] = (inp ? inp.value : "").trim().toUpperCase();
-          state.couponRemovedNoticeByProgram[pid] = false;
+        const applyCouponBtn = summaryPanel.querySelector("#apply-coupon-btn");
+        if (applyCouponBtn) {
+          const runApply = () => {
+            const pid = applyCouponBtn.getAttribute("data-program-id");
+            const inp = document.getElementById("coupon-code-input");
+            state.couponByProgram[pid] = (inp ? inp.value : "").trim().toUpperCase();
+            state.couponRemovedNoticeByProgram[pid] = false;
+            refreshPricingFromServer(pid, { immediate: true });
+          };
+          applyCouponBtn.addEventListener("click", runApply);
+          const inp = summaryPanel.querySelector("#coupon-code-input");
+          if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runApply(); } });
+        }
+
+        const removeCouponBtn = summaryPanel.querySelector("#remove-coupon-btn");
+        if (removeCouponBtn) removeCouponBtn.addEventListener("click", () => {
+          const pid = removeCouponBtn.getAttribute("data-program-id");
+          state.couponByProgram[pid] = "";
+          state.couponRemovedNoticeByProgram[pid] = true;
           refreshPricingFromServer(pid, { immediate: true });
-        };
-        applyCouponBtn.addEventListener("click", runApply);
-        const inp = panel.querySelector("#coupon-code-input");
-        if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runApply(); } });
+        });
+
+        const couponLoginBtn = summaryPanel.querySelector("#coupon-login-btn");
+        if (couponLoginBtn) couponLoginBtn.addEventListener("click", () => {
+          const pid = couponLoginBtn.getAttribute("data-program-id");
+          state.pendingReservation = { programId: pid, seatCodes: [...(state.selectedSeatsByProgram[pid] || [])], couponCode: state.couponByProgram[pid] || "" };
+          state.previousRoute = `#/program/${pid}`;
+          state.authMode = "auth";
+          state.authFeedback = null;
+          navigate("#/auth");
+        });
       }
 
-      const removeCouponBtn = panel.querySelector("#remove-coupon-btn");
-      if (removeCouponBtn) removeCouponBtn.addEventListener("click", () => {
-        const pid = removeCouponBtn.getAttribute("data-program-id");
-        state.couponByProgram[pid] = "";
-        state.couponRemovedNoticeByProgram[pid] = true;
-        refreshPricingFromServer(pid, { immediate: true });
-      });
+      if (actionsPanel) {
+        const clearSel = actionsPanel.querySelector("#clear-selection-btn");
+        if (clearSel) clearSel.addEventListener("click", () => {
+          const pid = clearSel.getAttribute("data-program-id");
+          state.selectedSeatsByProgram[pid] = [];
+          state.seatError = null;
+          delete state.pricingByProgram[pid];
+          pricingRequestId++;
+          state.pricingLoading = false;
+          updateSeatBookingUI(pid);
+        });
 
-      const couponLoginBtn = panel.querySelector("#coupon-login-btn");
-      if (couponLoginBtn) couponLoginBtn.addEventListener("click", () => {
-        const pid = couponLoginBtn.getAttribute("data-program-id");
-        state.pendingReservation = { programId: pid, seatCodes: [...(state.selectedSeatsByProgram[pid] || [])], couponCode: state.couponByProgram[pid] || "" };
-        state.previousRoute = `#/program/${pid}`;
-        state.authMode = "auth";
-        state.authFeedback = null;
-        navigate("#/auth");
-      });
+        const confirmBtn = actionsPanel.querySelector("#confirm-reservation-btn");
+        if (confirmBtn) confirmBtn.addEventListener("click", () => handleConfirmReservation(confirmBtn.getAttribute("data-program-id")));
+      }
 
-      const confirmBtn = panel.querySelector("#confirm-reservation-btn");
-      if (confirmBtn) confirmBtn.addEventListener("click", () => handleConfirmReservation(confirmBtn.getAttribute("data-program-id")));
+      if (paymentPanel) {
+        const copyCardBtn = paymentPanel.querySelector("#copy-card-number-btn");
+        if (copyCardBtn) copyCardBtn.addEventListener("click", () => {
+          copyTextToClipboard(copyCardBtn.getAttribute("data-card-num") || "", "شماره کارت کپی شد.");
+        });
 
-      const copyCardBtn = panel.querySelector("#copy-card-number-btn");
-      if (copyCardBtn) copyCardBtn.addEventListener("click", () => {
-        copyTextToClipboard(copyCardBtn.getAttribute("data-card-num") || "", "شماره کارت کپی شد.");
-      });
+        const receiptInput = paymentPanel.querySelector("#receipt-file-input");
+        if (receiptInput) receiptInput.addEventListener("change", async (e) => {
+          const pid = receiptInput.getAttribute("data-program-id");
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          state.receiptErrorByProgram[pid] = null;
+          try {
+            const compressed = await compressReceiptImageToBase64(file);
+            state.receiptByProgram[pid] = compressed;
+            showToast("تصویر رسید پرداخت آماده ارسال است.");
+          } catch (err) {
+            delete state.receiptByProgram[pid];
+            state.receiptErrorByProgram[pid] = err.message || "خطا در پردازش تصویر رسید.";
+          }
+          updateSeatBookingUI(pid);
+        });
 
-      const receiptInput = panel.querySelector("#receipt-file-input");
-      if (receiptInput) receiptInput.addEventListener("change", async (e) => {
-        const pid = receiptInput.getAttribute("data-program-id");
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        state.receiptErrorByProgram[pid] = null;
-        try {
-          const compressed = await compressReceiptImageToBase64(file);
-          state.receiptByProgram[pid] = compressed;
-          showToast("تصویر رسید پرداخت آماده ارسال است.");
-        } catch (err) {
+        const removeReceiptBtn = paymentPanel.querySelector("#remove-receipt-btn");
+        if (removeReceiptBtn) removeReceiptBtn.addEventListener("click", () => {
+          const pid = removeReceiptBtn.getAttribute("data-program-id");
           delete state.receiptByProgram[pid];
-          state.receiptErrorByProgram[pid] = err.message || "خطا در پردازش تصویر رسید.";
-        }
-        updateSeatBookingUI(pid);
-      });
-
-      const removeReceiptBtn = panel.querySelector("#remove-receipt-btn");
-      if (removeReceiptBtn) removeReceiptBtn.addEventListener("click", () => {
-        const pid = removeReceiptBtn.getAttribute("data-program-id");
-        delete state.receiptByProgram[pid];
-        state.receiptErrorByProgram[pid] = null;
-        updateSeatBookingUI(pid);
-      });
+          state.receiptErrorByProgram[pid] = null;
+          updateSeatBookingUI(pid);
+        });
+      }
     }
 
     let homeSliderResizeHandler = null;
