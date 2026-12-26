@@ -2974,6 +2974,121 @@
       font-weight: 800;
     }
 
+    .profile-card-collapsible {
+      padding: 0;
+      gap: 0;
+      overflow: hidden;
+      transition: border-color var(--dur-micro) var(--ease-cinema),
+                  box-shadow var(--dur-micro) var(--ease-cinema);
+    }
+
+    .profile-card-collapsible:not(.is-open):hover {
+      border-color: var(--edge-medium);
+    }
+
+    .profile-card-collapsible.is-highlighted:not(.is-open):hover {
+      border-color: rgba(255, 213, 42, 0.78);
+    }
+
+    .profile-card-heading {
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+    }
+
+    .profile-card-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      width: 100%;
+      padding: var(--sp-5) var(--sp-6);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      color: inherit;
+      font: inherit;
+      text-align: right;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color var(--dur-micro) var(--ease-cinema),
+                  border-color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .profile-card-collapsible.is-open .profile-card-toggle {
+      border-bottom-color: var(--edge-subtle);
+    }
+
+    .profile-card-toggle:hover {
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+
+    .profile-card-toggle:active {
+      background-color: rgba(255, 255, 255, 0.045);
+    }
+
+    .profile-card-toggle:focus-visible {
+      outline: 2px solid var(--color-acid);
+      outline-offset: -2px;
+      border-radius: var(--radius-surface);
+    }
+
+    .profile-card-head-main {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2) var(--sp-3);
+      min-width: 0;
+    }
+
+    .profile-card-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 260ms var(--ease-cinema), color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .profile-card-collapsible.is-open .profile-card-chevron {
+      transform: rotate(180deg);
+      color: var(--color-acid);
+    }
+
+    .profile-card-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition: grid-template-rows 280ms var(--ease-cinema),
+                  opacity 200ms var(--ease-cinema),
+                  visibility 0s linear 280ms;
+    }
+
+    .profile-card-collapsible.is-open .profile-card-body-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      transition: grid-template-rows 280ms var(--ease-cinema),
+                  opacity 220ms var(--ease-cinema),
+                  visibility 0s linear 0s;
+    }
+
+    .profile-card-body-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .profile-card-body-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      padding: var(--sp-4) var(--sp-6) var(--sp-6);
+    }
+
     .profile-readonly-row {
       display: flex;
       align-items: center;
@@ -4400,6 +4515,280 @@
       height: 18px;
       accent-color: var(--color-acid);
       cursor: pointer;
+    }
+
+    /* Collapsible Admin Programs List */
+    .admin-programs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .admin-program-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-surface);
+      overflow: hidden;
+      transition: border-color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .admin-program-card:not(.is-open):hover {
+      border-color: var(--edge-medium);
+    }
+
+    .admin-program-card.is-open {
+      border-color: var(--edge-medium);
+    }
+
+    .admin-program-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      width: 100%;
+      padding: 14px 16px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      color: inherit;
+      font: inherit;
+      text-align: right;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color var(--dur-micro) var(--ease-cinema),
+                  border-color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .admin-program-card.is-open .admin-program-toggle {
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom-color: var(--edge-subtle);
+    }
+
+    .admin-program-toggle:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .admin-program-toggle:active {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .admin-program-toggle:focus-visible {
+      outline: 2px solid var(--color-acid);
+      outline-offset: -2px;
+      border-radius: var(--radius-surface);
+    }
+
+    .admin-program-issue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      min-width: 42px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(246, 243, 233, 0.06);
+      border: 1px solid var(--edge-subtle);
+      color: var(--color-acid);
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .admin-program-summary-text {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .admin-program-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-program-date {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .admin-program-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      color: var(--text-muted);
+      transition: transform 260ms var(--ease-cinema), color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .admin-program-card.is-open .admin-program-chevron {
+      transform: rotate(180deg);
+      color: var(--color-acid);
+    }
+
+    .admin-program-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition: grid-template-rows 280ms var(--ease-cinema),
+                  opacity 200ms var(--ease-cinema),
+                  visibility 0s linear 280ms;
+    }
+
+    .admin-program-card.is-open .admin-program-body-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      transition: grid-template-rows 280ms var(--ease-cinema),
+                  opacity 220ms var(--ease-cinema),
+                  visibility 0s linear 0s;
+    }
+
+    .admin-program-body-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .admin-program-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.015);
+      border-bottom: 1px solid rgba(246, 243, 233, 0.055);
+    }
+
+    .admin-program-detail-rows {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .admin-program-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(246, 243, 233, 0.055);
+      font-size: 0.85rem;
+      min-width: 0;
+    }
+
+    .admin-program-detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .admin-program-detail-label {
+      flex: 0 0 auto;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .admin-program-detail-val {
+      text-align: left;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    .admin-program-detail-row.is-control .admin-inline-select {
+      width: 100%;
+      max-width: min(195px, 58%);
+    }
+
+    .admin-program-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(0, 0, 0, 0.16);
+      border-top: 1px solid var(--edge-subtle);
+    }
+
+    .admin-program-actions .btn {
+      flex: 1 1 auto;
+      min-height: 42px;
+      padding: 0 12px;
+      font-size: 0.82rem;
+      justify-content: center;
+    }
+
+    .admin-program-empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: var(--sp-6);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-surface);
+      font-size: 0.86rem;
+    }
+
+    @media (min-width: 640px) {
+      .admin-program-summary-text {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-4);
+      }
+
+      .admin-program-date {
+        font-size: 0.84rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .admin-program-toggle {
+        padding: 14px 18px;
+      }
+
+      .admin-program-meta {
+        padding: 10px 18px;
+      }
+
+      .admin-program-detail-rows {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .admin-program-detail-row {
+        padding: 12px 18px;
+      }
+
+      .admin-program-detail-row:nth-child(odd) {
+        border-left: 1px solid rgba(246, 243, 233, 0.055);
+      }
+
+      .admin-program-detail-row:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-bottom: 0;
+      }
+
+      .admin-program-detail-row:nth-last-child(2):nth-child(odd),
+      .admin-program-detail-row:last-child:nth-child(even) {
+        border-bottom: 0;
+      }
+
+      .admin-program-actions {
+        justify-content: flex-start;
+        padding: 12px 18px;
+      }
+
+      .admin-program-actions .btn {
+        flex: 0 0 auto;
+        min-height: 38px;
+        padding: 0 14px;
+      }
     }
 
     /* Responsive admin table (Desktop table <-> Mobile structured cards) */
@@ -5869,8 +6258,10 @@
       historyFilter: "all",
       profileSaving: false,
       profileFeedback: null,
+      profileCardOpen: false,
       passwordSaving: false,
       passwordFeedback: null,
+      passwordCardOpen: false,
       needsProfilePrompt: false,
       adminTab: "programs",
       adminShowProgramForm: false,
@@ -5884,6 +6275,7 @@
       adminEditingDiscountId: null,
       adminShowDiscountForm: false,
       adminExpandedHistoryId: null,
+      adminExpandedProgramIds: [],
       adminBulkSelectedUsers: []
     };
 
@@ -8526,75 +8918,101 @@
               ` : ""}
 
               <div class="profile-grid">
-                <form id="profile-form" class="profile-card ${isIncomplete || state.needsProfilePrompt ? "is-highlighted" : ""}" novalidate>
-                  <div class="profile-card-head">
-                    <h2 class="profile-card-title">اطلاعات پروفایل کاربری</h2>
-                    ${u.profileCompleted ? `<span class="res-status-pill res-status-confirmed">✓ تکمیل شده</span>` : `<span class="res-status-pill res-status-cancelled">نیازمند تکمیل</span>`}
-                  </div>
-                  <div class="admin-form-grid">
-                    <div class="field-group">
-                      <label for="prof-first-name" class="field-label">نام *</label>
-                      <input type="text" id="prof-first-name" class="field-input" required minlength="2" value="${escapeHtml(u.firstName || "")}" placeholder="مثلاً علی" />
-                    </div>
-                    <div class="field-group">
-                      <label for="prof-last-name" class="field-label">نام خانوادگی *</label>
-                      <input type="text" id="prof-last-name" class="field-input" required minlength="2" value="${escapeHtml(u.lastName || "")}" placeholder="مثلاً رضایی" />
-                    </div>
-                  </div>
-                  <div class="field-group">
-                    <span class="field-label">شماره تماس</span>
-                    <div class="profile-readonly-row">
-                      <span class="ltr" style="font-weight:700;">${escapeHtml(u.phone || "—")}</span>
-                      <span class="profile-readonly-meta">شناسه حساب کاربری</span>
-                    </div>
-                  </div>
-                  ${state.profileFeedback ? `<div class="feedback-box ${state.profileFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status">${escapeHtml(state.profileFeedback.message)}</div>` : ""}
-                  <div style="display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:center;">
-                    <button type="submit" class="btn btn-primary btn-sm" ${state.profileSaving ? "disabled" : ""}>
-                      ${state.profileSaving ? "در حال ذخیره..." : (isIncomplete && pending) ? "ذخیره و ادامه رزرو بلیط" : "ذخیره اطلاعات"}
+                <form id="profile-form" class="profile-card profile-card-collapsible ${isIncomplete || state.needsProfilePrompt ? "is-highlighted" : ""} ${state.profileCardOpen ? "is-open" : ""}" novalidate>
+                  <h2 class="profile-card-heading">
+                    <button type="button" class="profile-card-toggle" data-toggle-profile-card="profile" aria-expanded="${Boolean(state.profileCardOpen)}" aria-controls="profile-card-body">
+                      <span class="profile-card-head-main">
+                        <span class="profile-card-title">اطلاعات پروفایل کاربری</span>
+                        ${u.profileCompleted ? `<span class="res-status-pill res-status-confirmed">✓ تکمیل شده</span>` : `<span class="res-status-pill res-status-cancelled">نیازمند تکمیل</span>`}
+                      </span>
+                      <span class="profile-card-chevron" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      </span>
                     </button>
+                  </h2>
+                  <div id="profile-card-body" class="profile-card-body-wrap" ${state.profileCardOpen ? "" : "inert"} aria-hidden="${!state.profileCardOpen}">
+                    <div class="profile-card-body-inner">
+                      <div class="profile-card-body-content">
+                        <div class="admin-form-grid">
+                          <div class="field-group">
+                            <label for="prof-first-name" class="field-label">نام *</label>
+                            <input type="text" id="prof-first-name" class="field-input" required minlength="2" value="${escapeHtml(u.firstName || "")}" placeholder="مثلاً علی" />
+                          </div>
+                          <div class="field-group">
+                            <label for="prof-last-name" class="field-label">نام خانوادگی *</label>
+                            <input type="text" id="prof-last-name" class="field-input" required minlength="2" value="${escapeHtml(u.lastName || "")}" placeholder="مثلاً رضایی" />
+                          </div>
+                        </div>
+                        <div class="field-group">
+                          <span class="field-label">شماره تماس</span>
+                          <div class="profile-readonly-row">
+                            <span class="ltr" style="font-weight:700;">${escapeHtml(u.phone || "—")}</span>
+                            <span class="profile-readonly-meta">شناسه حساب کاربری</span>
+                          </div>
+                        </div>
+                        ${state.profileFeedback ? `<div class="feedback-box ${state.profileFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status">${escapeHtml(state.profileFeedback.message)}</div>` : ""}
+                        <div style="display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:center;">
+                          <button type="submit" class="btn btn-primary btn-sm" ${state.profileSaving ? "disabled" : ""}>
+                            ${state.profileSaving ? "در حال ذخیره..." : (isIncomplete && pending) ? "ذخیره و ادامه رزرو بلیط" : "ذخیره اطلاعات"}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </form>
 
-                <form id="change-password-form" class="profile-card" novalidate>
-                  <div class="profile-card-head">
-                    <h2 class="profile-card-title">رمز عبور و امنیت</h2>
-                  </div>
-                  <div class="field-group">
-                    <span class="field-label">رمز عبور فعلی حساب</span>
-                    <div class="profile-readonly-row">
-                      <span class="ltr" style="letter-spacing: 0.2em; font-weight:700;">••••••••</span>
-                      <span class="profile-readonly-meta">رمزنگاری شده در سرور</span>
-                    </div>
-                  </div>
-                  <div class="field-group">
-                    <label for="pw-current" class="field-label">رمز فعلی</label>
-                    <div class="password-input-wrap">
-                      <input type="password" id="pw-current" autocomplete="current-password" class="field-input ltr" required placeholder="رمز فعلی" />
-                      <button type="button" class="password-toggle-btn" data-toggle-pw="pw-current" aria-label="نمایش رمز فعلی" aria-pressed="false">${EYE_ICON_OPEN}</button>
-                    </div>
-                  </div>
-                  <div class="admin-form-grid">
-                    <div class="field-group">
-                      <label for="pw-new" class="field-label">رمز جدید</label>
-                      <div class="password-input-wrap">
-                        <input type="password" id="pw-new" autocomplete="new-password" class="field-input ltr" required minlength="8" placeholder="حداقل ۸ کاراکتر" />
-                        <button type="button" class="password-toggle-btn" data-toggle-pw="pw-new" aria-label="نمایش رمز جدید" aria-pressed="false">${EYE_ICON_OPEN}</button>
-                      </div>
-                    </div>
-                    <div class="field-group">
-                      <label for="pw-confirm" class="field-label">تکرار رمز جدید</label>
-                      <div class="password-input-wrap">
-                        <input type="password" id="pw-confirm" autocomplete="new-password" class="field-input ltr" required minlength="8" placeholder="تکرار رمز جدید" />
-                        <button type="button" class="password-toggle-btn" data-toggle-pw="pw-confirm" aria-label="نمایش تکرار رمز جدید" aria-pressed="false">${EYE_ICON_OPEN}</button>
-                      </div>
-                    </div>
-                  </div>
-                  ${state.passwordFeedback ? `<div class="feedback-box ${state.passwordFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status">${escapeHtml(state.passwordFeedback.message)}</div>` : ""}
-                  <div>
-                    <button type="submit" class="btn btn-secondary btn-sm" ${state.passwordSaving ? "disabled" : ""}>
-                      ${state.passwordSaving ? "در حال تغییر..." : "تغییر رمز عبور"}
+                <form id="change-password-form" class="profile-card profile-card-collapsible ${state.passwordCardOpen ? "is-open" : ""}" novalidate>
+                  <h2 class="profile-card-heading">
+                    <button type="button" class="profile-card-toggle" data-toggle-profile-card="password" aria-expanded="${Boolean(state.passwordCardOpen)}" aria-controls="password-card-body">
+                      <span class="profile-card-head-main">
+                        <span class="profile-card-title">رمز عبور و امنیت</span>
+                      </span>
+                      <span class="profile-card-chevron" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      </span>
                     </button>
+                  </h2>
+                  <div id="password-card-body" class="profile-card-body-wrap" ${state.passwordCardOpen ? "" : "inert"} aria-hidden="${!state.passwordCardOpen}">
+                    <div class="profile-card-body-inner">
+                      <div class="profile-card-body-content">
+                        <div class="field-group">
+                          <span class="field-label">رمز عبور فعلی حساب</span>
+                          <div class="profile-readonly-row">
+                            <span class="ltr" style="letter-spacing: 0.2em; font-weight:700;">••••••••</span>
+                            <span class="profile-readonly-meta">رمزنگاری شده در سرور</span>
+                          </div>
+                        </div>
+                        <div class="field-group">
+                          <label for="pw-current" class="field-label">رمز فعلی</label>
+                          <div class="password-input-wrap">
+                            <input type="password" id="pw-current" autocomplete="current-password" class="field-input ltr" required placeholder="رمز فعلی" />
+                            <button type="button" class="password-toggle-btn" data-toggle-pw="pw-current" aria-label="نمایش رمز فعلی" aria-pressed="false">${EYE_ICON_OPEN}</button>
+                          </div>
+                        </div>
+                        <div class="admin-form-grid">
+                          <div class="field-group">
+                            <label for="pw-new" class="field-label">رمز جدید</label>
+                            <div class="password-input-wrap">
+                              <input type="password" id="pw-new" autocomplete="new-password" class="field-input ltr" required minlength="8" placeholder="حداقل ۸ کاراکتر" />
+                              <button type="button" class="password-toggle-btn" data-toggle-pw="pw-new" aria-label="نمایش رمز جدید" aria-pressed="false">${EYE_ICON_OPEN}</button>
+                            </div>
+                          </div>
+                          <div class="field-group">
+                            <label for="pw-confirm" class="field-label">تکرار رمز جدید</label>
+                            <div class="password-input-wrap">
+                              <input type="password" id="pw-confirm" autocomplete="new-password" class="field-input ltr" required minlength="8" placeholder="تکرار رمز جدید" />
+                              <button type="button" class="password-toggle-btn" data-toggle-pw="pw-confirm" aria-label="نمایش تکرار رمز جدید" aria-pressed="false">${EYE_ICON_OPEN}</button>
+                            </div>
+                          </div>
+                        </div>
+                        ${state.passwordFeedback ? `<div class="feedback-box ${state.passwordFeedback.type === "error" ? "feedback-error" : "feedback-success"}" role="status">${escapeHtml(state.passwordFeedback.message)}</div>` : ""}
+                        <div>
+                          <button type="submit" class="btn btn-secondary btn-sm" ${state.passwordSaving ? "disabled" : ""}>
+                            ${state.passwordSaving ? "در حال تغییر..." : "تغییر رمز عبور"}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </form>
               </div>
@@ -8884,74 +9302,99 @@
             </div>
           </form>
         ` : ""}
-        <div class="admin-table-wrap">
-          <table class="admin-table admin-table--programs">
-            <thead><tr><th>نام فیلم</th><th>برچسب</th><th>تاریخ</th><th>بهای صندلی</th><th>چیدمان و ظرفیت</th><th>سقف صندلی</th><th>وضعیت فعلی</th><th>${canManage ? "تغییر وضعیت" : "دسته"}</th>${(canManage || canDelete) ? "<th>عملیات</th>" : ""}</tr></thead>
-            <tbody>
-              ${state.programs.length ? state.programs.map(p => {
-                const evType = getEventType(p);
-                const layout = getEffectiveSeatLayout(p);
-                const seats = p.seats || [];
-                const activeHallCap = seats.filter(s => s.state !== "unavailable").length || 1;
-                const availCount = seats.filter(s => s.state === "available").length;
-                const reservedCount = seats.filter(s => s.state === "pending" || isSeatSoldState(s.state)).length;
-                const totalSeats = seats.length;
-                const curMaxSeats = Number(p.policy?.maxSeatsPerUser) > 0 ? Number(p.policy.maxSeatsPerUser) : activeHallCap;
-                return `
-                <tr>
-                  <td class="cell-primary" data-label="نام فیلم">
-                    <div class="cell-primary-title">${escapeHtml(p.film.titleFa)}</div>
-                    <div class="cell-primary-meta">
-                      ${p.featured ? `<span class="featured-flag-pill" style="margin-top:0;">★ ویژه خانه</span>` : ""}
-                      ${p.phase === "past" ? `<span class="group-pill" style="font-size:0.68rem;">آرشیو</span>` : ""}
-                    </div>
-                  </td>
-                  <td class="cell-control cell-nowrap" data-label="برچسب">
-                    ${canManage ? `
-                      <select class="field-input admin-inline-select" data-admin-event-type="${p.id}" aria-label="برچسب رویداد ${escapeHtml(p.film.titleFa)}">
-                        <option value="discussion" ${evType === "discussion" ? "selected" : ""}>گفت‌و‌گو</option>
-                        <option value="screening" ${evType === "screening" ? "selected" : ""}>تماشا</option>
-                      </select>
-                    ` : renderEventTypeBadge(evType)}
-                  </td>
-                  <td class="cell-nowrap" data-label="تاریخ"><span class="cell-val">${escapeHtml(p.event.dateFa || "—")}</span></td>
-                  <td class="cell-nowrap" data-label="بهای صندلی"><span class="cell-val">${formatToman(p.seatPrice)}</span></td>
-                  <td class="cell-nowrap" data-label="چیدمان و ظرفیت">
-                    <div class="cell-val">
-                      <div style="font-size:0.82rem;">
-                        <strong>${toPersianDigits(totalSeats)}</strong> صندلی <span class="ltr" style="color:var(--text-muted);">(${layout.rows.length}×${layout.cols})</span>
+        <div class="admin-programs-list" role="list">
+          ${state.programs.length ? state.programs.map(p => {
+            const evType = getEventType(p);
+            const layout = getEffectiveSeatLayout(p);
+            const seats = p.seats || [];
+            const activeHallCap = seats.filter(s => s.state !== "unavailable").length || 1;
+            const availCount = seats.filter(s => s.state === "available").length;
+            const reservedCount = seats.filter(s => s.state === "pending" || isSeatSoldState(s.state)).length;
+            const totalSeats = seats.length;
+            const curMaxSeats = Number(p.policy?.maxSeatsPerUser) > 0 ? Number(p.policy.maxSeatsPerUser) : activeHallCap;
+            const isOpen = Array.isArray(state.adminExpandedProgramIds) && state.adminExpandedProgramIds.includes(p.id);
+            const issueLabel = String(p.issueNumber || "").trim() ? toPersianDigits(String(p.issueNumber).trim()) : "—";
+            const hasMeta = Boolean(p.featured || p.phase === "past");
+            return `
+              <div class="admin-program-card ${isOpen ? "is-open" : ""}" role="listitem">
+                <button type="button" class="admin-program-toggle" data-toggle-admin-program="${escapeHtml(p.id)}" aria-expanded="${isOpen}" aria-controls="admin-prog-body-${escapeHtml(p.id)}">
+                  <span class="admin-program-issue" aria-label="شماره رویداد">${escapeHtml(issueLabel)}</span>
+                  <span class="admin-program-summary-text">
+                    <span class="admin-program-title">${escapeHtml(p.film.titleFa)}</span>
+                    <span class="admin-program-date">${escapeHtml(p.event.dateFa || "—")}</span>
+                  </span>
+                  <span class="admin-program-chevron" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </span>
+                </button>
+                <div id="admin-prog-body-${escapeHtml(p.id)}" class="admin-program-body-wrap" ${isOpen ? "" : "inert"} aria-hidden="${!isOpen}">
+                  <div class="admin-program-body-inner">
+                    ${hasMeta ? `
+                      <div class="admin-program-meta">
+                        ${p.featured ? `<span class="featured-flag-pill" style="margin-top:0;">★ ویژه خانه</span>` : ""}
+                        ${p.phase === "past" ? `<span class="group-pill" style="font-size:0.68rem;">آرشیو</span>` : ""}
                       </div>
-                      <div style="font-size:0.73rem; color:var(--text-muted); margin-top:2px;">
-                        آزاد: ${toPersianDigits(availCount)}${reservedCount > 0 ? ` · رزرو: ${toPersianDigits(reservedCount)}` : ""}
+                    ` : ""}
+                    <div class="admin-program-detail-rows">
+                      <div class="admin-program-detail-row is-control">
+                        <span class="admin-program-detail-label">برچسب</span>
+                        ${canManage ? `
+                          <select class="field-input admin-inline-select" data-admin-event-type="${p.id}" aria-label="برچسب رویداد ${escapeHtml(p.film.titleFa)}">
+                            <option value="discussion" ${evType === "discussion" ? "selected" : ""}>گفت‌و‌گو</option>
+                            <option value="screening" ${evType === "screening" ? "selected" : ""}>تماشا</option>
+                          </select>
+                        ` : `<div class="admin-program-detail-val">${renderEventTypeBadge(evType)}</div>`}
+                      </div>
+                      <div class="admin-program-detail-row">
+                        <span class="admin-program-detail-label">تاریخ</span>
+                        <span class="admin-program-detail-val">${escapeHtml(p.event.dateFa || "—")}</span>
+                      </div>
+                      <div class="admin-program-detail-row">
+                        <span class="admin-program-detail-label">بهای صندلی</span>
+                        <span class="admin-program-detail-val">${formatToman(p.seatPrice)}</span>
+                      </div>
+                      <div class="admin-program-detail-row">
+                        <span class="admin-program-detail-label">چیدمان و ظرفیت</span>
+                        <div class="admin-program-detail-val">
+                          <div style="font-size:0.82rem;">
+                            <strong>${toPersianDigits(totalSeats)}</strong> صندلی <span class="ltr" style="color:var(--text-muted);">(${layout.rows.length}×${layout.cols})</span>
+                          </div>
+                          <div style="font-size:0.73rem; color:var(--text-muted); margin-top:2px;">
+                            آزاد: ${toPersianDigits(availCount)}${reservedCount > 0 ? ` · رزرو: ${toPersianDigits(reservedCount)}` : ""}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="admin-program-detail-row is-control">
+                        <span class="admin-program-detail-label">سقف صندلی</span>
+                        ${canManage
+                          ? `<input type="number" min="1" max="${Math.max(1, activeHallCap)}" class="field-input ltr admin-inline-num" data-admin-max-seats="${p.id}" data-hall-cap="${Math.max(1, activeHallCap)}" value="${curMaxSeats}" aria-label="سقف صندلی هر کاربر برای ${escapeHtml(p.film.titleFa)}" />`
+                          : `<strong class="admin-program-detail-val">${toPersianDigits(curMaxSeats)}</strong>`}
+                      </div>
+                      <div class="admin-program-detail-row">
+                        <span class="admin-program-detail-label">وضعیت فعلی</span>
+                        <div class="admin-program-detail-val">${renderStatusBadge(p.status)}</div>
+                      </div>
+                      <div class="admin-program-detail-row is-control">
+                        <span class="admin-program-detail-label">${canManage ? "تغییر وضعیت" : "دسته"}</span>
+                        ${canManage ? `
+                          <select class="field-input admin-inline-select" data-admin-status="${p.id}">
+                            ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${p.status === k ? "selected" : ""}>${v.label}</option>`).join("")}
+                          </select>
+                        ` : `<span class="admin-program-detail-val">${p.phase === "past" ? "آرشیو" : "پیش‌رو"}</span>`}
                       </div>
                     </div>
-                  </td>
-                  <td class="cell-control cell-nowrap" data-label="سقف صندلی">
-                    ${canManage
-                      ? `<input type="number" min="1" max="${Math.max(1, activeHallCap)}" class="field-input ltr admin-inline-num" data-admin-max-seats="${p.id}" data-hall-cap="${Math.max(1, activeHallCap)}" value="${curMaxSeats}" aria-label="سقف صندلی هر کاربر برای ${escapeHtml(p.film.titleFa)}" />`
-                      : `<strong>${toPersianDigits(curMaxSeats)}</strong>`}
-                  </td>
-                  <td class="cell-nowrap" data-label="وضعیت فعلی">${renderStatusBadge(p.status)}</td>
-                  <td class="cell-control cell-nowrap" data-label="${canManage ? "تغییر وضعیت" : "دسته"}">
-                    ${canManage ? `
-                      <select class="field-input admin-inline-select" data-admin-status="${p.id}">
-                        ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${p.status === k ? "selected" : ""}>${v.label}</option>`).join("")}
-                      </select>
-                    ` : (p.phase === "past" ? "آرشیو" : "پیش‌رو")}
-                  </td>
-                  ${(canManage || canDelete) ? `
-                  <td class="cell-actions" data-label="عملیات">
-                    <div class="admin-row-actions">
-                      ${canManage ? `<button type="button" class="btn btn-primary btn-sm" data-edit-program="${escapeHtml(p.id)}">ویرایش کامل</button>` : ""}
-                      ${canManage ? `<button type="button" class="btn btn-secondary btn-sm" data-edit-layout="${escapeHtml(p.id)}">ویرایش چیدمان</button>` : ""}
-                      ${canDelete ? `<button type="button" class="btn btn-danger btn-sm" data-delete-program="${escapeHtml(p.id)}">حذف</button>` : ""}
-                    </div>
-                  </td>
-                  ` : ""}
-                </tr>
-              `; }).join("") : `<tr><td colspan="9" class="cell-empty">هنوز رویدادی ثبت نشده است.</td></tr>`}
-            </tbody>
-          </table>
+                    ${(canManage || canDelete) ? `
+                      <div class="admin-program-actions">
+                        ${canManage ? `<button type="button" class="btn btn-primary btn-sm" data-edit-program="${escapeHtml(p.id)}">ویرایش کامل</button>` : ""}
+                        ${canManage ? `<button type="button" class="btn btn-secondary btn-sm" data-edit-layout="${escapeHtml(p.id)}">ویرایش چیدمان</button>` : ""}
+                        ${canDelete ? `<button type="button" class="btn btn-danger btn-sm" data-delete-program="${escapeHtml(p.id)}">حذف</button>` : ""}
+                      </div>
+                    ` : ""}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("") : `<div class="admin-program-empty">هنوز رویدادی ثبت نشده است.</div>`}
         </div>
       `;
     }
@@ -10847,6 +11290,23 @@
         render();
       }));
 
+      document.querySelectorAll("[data-toggle-profile-card]").forEach(btn => btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-toggle-profile-card");
+        const stateKey = key === "profile" ? "profileCardOpen" : "passwordCardOpen";
+        const nextOpen = !state[stateKey];
+        state[stateKey] = nextOpen;
+        const card = btn.closest(".profile-card-collapsible");
+        if (card) card.classList.toggle("is-open", nextOpen);
+        btn.setAttribute("aria-expanded", String(nextOpen));
+        const bodyId = btn.getAttribute("aria-controls");
+        const bodyEl = bodyId ? document.getElementById(bodyId) : null;
+        if (bodyEl) {
+          bodyEl.setAttribute("aria-hidden", String(!nextOpen));
+          if (nextOpen) bodyEl.removeAttribute("inert");
+          else bodyEl.setAttribute("inert", "");
+        }
+      }));
+
       const profileForm = document.getElementById("profile-form");
       if (profileForm) profileForm.addEventListener("submit", handleProfileSubmit);
 
@@ -10884,6 +11344,7 @@
         state.adminLayoutModal = null;
         state.adminDeleteModal = null;
         state.adminBulkSelectedUsers = [];
+        state.adminExpandedProgramIds = [];
         state.adminUserSearch = "";
         state.adminUserRoleFilter = "all";
         state.adminGroupUserSearch = "";
@@ -10891,7 +11352,9 @@
         state.adminResFilter = "all";
         state.adminTab = "programs";
         state.profileFeedback = null;
+        state.profileCardOpen = false;
         state.passwordFeedback = null;
+        state.passwordCardOpen = false;
         state.needsProfilePrompt = false;
         state.historyFilter = "all";
         showToast("از حساب کاربری خارج شدید.");
@@ -11068,6 +11531,27 @@
           }
         });
       }
+
+      document.querySelectorAll("[data-toggle-admin-program]").forEach(btn => btn.addEventListener("click", () => {
+        const pid = btn.getAttribute("data-toggle-admin-program");
+        if (!pid) return;
+        const list = Array.isArray(state.adminExpandedProgramIds) ? state.adminExpandedProgramIds : [];
+        const isCurrentlyOpen = list.includes(pid);
+        const nextOpen = !isCurrentlyOpen;
+        state.adminExpandedProgramIds = nextOpen
+          ? [...list, pid]
+          : list.filter(id => id !== pid);
+        const card = btn.closest(".admin-program-card");
+        if (card) card.classList.toggle("is-open", nextOpen);
+        btn.setAttribute("aria-expanded", String(nextOpen));
+        const bodyId = btn.getAttribute("aria-controls");
+        const bodyEl = bodyId ? document.getElementById(bodyId) : null;
+        if (bodyEl) {
+          bodyEl.setAttribute("aria-hidden", String(!nextOpen));
+          if (nextOpen) bodyEl.removeAttribute("inert");
+          else bodyEl.setAttribute("inert", "");
+        }
+      }));
 
       document.querySelectorAll("[data-edit-program]").forEach(btn => btn.addEventListener("click", () => {
         const pid = btn.getAttribute("data-edit-program");
@@ -12633,6 +13117,7 @@
       if (!state.user.profileCompleted) {
         state.pendingReservation = { programId: progId, seatCodes: [...selected], couponCode: state.couponByProgram[progId] || "" };
         state.needsProfilePrompt = true;
+        state.profileCardOpen = true;
         state.profileFeedback = null;
         showToast("برای خرید بلیط، ابتدا نام و نام خانوادگی خود را در پروفایل تکمیل کنید.");
         navigate("#/account");
@@ -12668,6 +13153,7 @@
           if (res.code === "profile_incomplete") {
             state.pendingReservation = { programId: progId, seatCodes: [...selected], couponCode: state.couponByProgram[progId] || "" };
             state.needsProfilePrompt = true;
+            state.profileCardOpen = true;
             if (state.user) state.user.profileCompleted = false;
             state.profileFeedback = { type: "error", message: res.error };
             showToast(res.error);
@@ -12914,6 +13400,7 @@
 
         if (!state.user.profileCompleted) {
           state.needsProfilePrompt = true;
+          state.profileCardOpen = true;
           showToast(res.isNewUser
             ? "حساب شما ساخته شد. لطفاً نام و نام خانوادگی خود را تکمیل کنید."
             : "لطفاً نام و نام خانوادگی خود را در پروفایل تکمیل کنید.");
