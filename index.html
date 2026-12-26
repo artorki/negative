@@ -7233,6 +7233,22 @@
       });
     }
 
+    function isPaidOrReceiptSubmitted(r) {
+      if (!r) return false;
+      const paymentStatus = String(r.paymentStatus || "").trim();
+      const status = String(r.status || "").trim();
+      const hasReceipt = Boolean(r.hasReceipt || String(r.receiptUploadedAt || "").trim());
+      return hasReceipt || paymentStatus === "receipt_submitted" || paymentStatus === "paid" || status === "pending_approval";
+    }
+
+    function canUserCancelReservation(r, user) {
+      if (!r || !user) return false;
+      const st = String(r.status || "confirmed");
+      if (st !== "confirmed" && st !== "pending_approval") return false;
+      if (hasPermission(user, "reservations_manage")) return true;
+      return !isPaidOrReceiptSubmitted(r);
+    }
+
     function getReservationStatusBadgeHtml(r) {
       const st = String(r.status || "confirmed");
       if (st === "pending_approval") return `<span class="res-status-pill res-status-pending">◷ در انتظار تأیید</span>`;
@@ -8473,6 +8489,8 @@
 
     function renderConfirmedReservationBox(res) {
       const isPending = res.status === "pending_approval";
+      const isPaidLocked = isPaidOrReceiptSubmitted(res);
+      const canCancel = canUserCancelReservation(res, state.user);
       const priceSummary = res.finalAmount === 0
         ? `<span class="free-badge">✓ رزرو رایگان (۰ تومان)</span>`
         : `مبلغ نهایی: <strong>${formatToman(res.finalAmount)}</strong>` +
@@ -8490,8 +8508,11 @@
                 ${priceSummary}
               </p>
               ${isPending ? `<p style="margin-top: 6px; font-size:0.82rem; color:#FFD67A;">تا زمان تأیید ادمین، صندلی‌های شما به عنوان «رزرو» نگهداری می‌شوند و پس از تأیید به نام شما نهایی و فروخته شده ثبت خواهند شد.</p>` : ""}
+              ${(!canCancel && isPaidLocked) ? `<p style="margin-top: 6px; font-size:0.8rem; color: var(--text-secondary);">به دلیل ثبت پرداخت و ارسال رسید، امکان لغو این رزرو توسط کاربر وجود ندارد و در صورت نیاز صرفاً توسط ادمین انجام می‌شود.</p>` : ""}
             </div>
-            <button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(res.code)}">لغو رزرو و آزادسازی صندلی</button>
+            ${canCancel
+              ? `<button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(res.code)}">لغو رزرو و آزادسازی صندلی</button>`
+              : `<span class="res-status-pill" style="background:rgba(246,243,233,0.08); color:var(--text-secondary); border:1px solid var(--edge-medium);">لغو فقط توسط ادمین</span>`}
           </div>
         </div>
       `;
@@ -9066,11 +9087,13 @@
                               </td>
                               <td style="font-size:0.78rem; color:var(--text-secondary); white-space:nowrap;">${formatDateFa(r.createdAt)}</td>
                               <td>
-                                ${(st === "confirmed" || isPending)
+                                ${canUserCancelReservation(r, u)
                                   ? `<button type="button" class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.code)}">لغو رزرو</button>`
-                                  : isRejected
-                                    ? `<a href="#/program/${r.programId}" class="btn btn-secondary btn-sm">ثبت‌نام مجدد</a>`
-                                    : `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>`}
+                                  : (st === "confirmed" || isPending)
+                                    ? `<span style="color:var(--text-muted); font-size:0.78rem;">لغو فقط توسط ادمین</span>`
+                                    : isRejected
+                                      ? `<a href="#/program/${r.programId}" class="btn btn-secondary btn-sm">ثبت‌نام مجدد</a>`
+                                      : `<span style="color:var(--text-muted); font-size:0.78rem;">—</span>`}
                               </td>
                             </tr>
                           `;
