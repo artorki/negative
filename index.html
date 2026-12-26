@@ -744,15 +744,16 @@
       padding: var(--sp-6);
       box-shadow: var(--shadow-ambient);
       overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
       gap: var(--sp-6);
-      align-items: center;
+      align-items: stretch;
     }
 
     @media (min-width: 768px) {
       .featured-unified-stage {
-        grid-template-columns: 260px 1fr;
+        flex-direction: row;
+        align-items: center;
         gap: var(--sp-8);
         padding: var(--sp-8);
       }
@@ -760,7 +761,6 @@
 
     @media (min-width: 1024px) {
       .featured-unified-stage {
-        grid-template-columns: 310px 1fr;
         gap: var(--sp-12);
         padding: var(--sp-8);
       }
@@ -793,20 +793,47 @@
     .featured-poster-wrap {
       position: relative;
       z-index: 1;
-      aspect-ratio: 3 / 4;
+      flex: 0 0 auto;
+      align-self: center;
       border-radius: var(--radius-surface);
       overflow: hidden;
       background-color: var(--bg-canvas);
       box-shadow: var(--shadow-soft);
-      width: 100%;
-      max-width: 310px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .featured-poster-wrap {
+        max-width: 340px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .featured-poster-wrap {
+        max-width: 440px;
+      }
     }
 
     .featured-poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 460px;
       transition: transform var(--dur-reveal) var(--ease-cinema), filter var(--dur-reveal) var(--ease-cinema);
+    }
+
+    @media (min-width: 768px) {
+      .featured-poster-wrap img {
+        max-height: 380px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .featured-poster-wrap img {
+        max-height: 440px;
+      }
     }
 
     .featured-unified-stage:hover .featured-poster-wrap img {
@@ -817,6 +844,8 @@
     .featured-info-col {
       position: relative;
       z-index: 1;
+      flex: 1 1 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -1058,17 +1087,17 @@
     }
 
     .program-unit-poster {
-      aspect-ratio: 3 / 4;
       border-radius: var(--radius-surface);
       overflow: hidden;
       background-color: var(--bg-surface-1);
       box-shadow: var(--shadow-soft);
+      width: 100%;
     }
 
     .program-unit-poster img {
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       transition: transform var(--dur-reveal) var(--ease-cinema), filter var(--dur-reveal) var(--ease-cinema);
     }
 
@@ -1507,40 +1536,74 @@
     }
 
     .film-two-col {
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
       gap: var(--sp-8);
-      align-items: start;
+      align-items: stretch;
       margin-top: var(--sp-6);
     }
 
     @media (min-width: 768px) {
       .film-two-col {
-        grid-template-columns: 280px 1fr;
+        flex-direction: row;
+        align-items: flex-start;
         gap: var(--sp-8);
       }
     }
 
     @media (min-width: 1024px) {
       .film-two-col {
-        grid-template-columns: 320px 1fr;
         gap: var(--sp-12);
       }
     }
 
     .detail-poster-box {
-      aspect-ratio: 3 / 4;
+      flex: 0 0 auto;
+      align-self: center;
       border-radius: var(--radius-stage);
       overflow: hidden;
       background-color: var(--bg-surface-1);
       box-shadow: var(--shadow-ambient);
-      max-width: 320px;
-      width: 100%;
+      width: fit-content;
+      max-width: 100%;
     }
 
-    .detail-poster-box img { width: 100%; height: 100%; object-fit: cover; }
+    @media (min-width: 768px) {
+      .detail-poster-box {
+        align-self: flex-start;
+        max-width: 340px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .detail-poster-box {
+        max-width: 440px;
+      }
+    }
+
+    .detail-poster-box img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 460px;
+    }
+
+    @media (min-width: 768px) {
+      .detail-poster-box img {
+        max-height: 400px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .detail-poster-box img {
+        max-height: 440px;
+      }
+    }
 
     .detail-film-info {
+      flex: 1 1 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -3591,18 +3654,19 @@
       border: 1px solid var(--edge-subtle);
       background: var(--bg-canvas);
       max-width: 280px;
-      aspect-ratio: 16 / 9;
+      width: fit-content;
     }
 
     .cms-image-preview.is-poster {
-      max-width: 140px;
-      aspect-ratio: 3 / 4;
+      max-width: 220px;
     }
 
     .cms-image-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 220px;
     }
 
     .repeater-list {
@@ -5454,8 +5518,8 @@
     };
     const DEFAULT_MAX_SEATS_PER_USER = 40;
     const MAX_HALL_ROWS = 16;
-    const MAX_HALL_COLS = 20;
-    const MAX_HALL_CELLS = 240;
+    const MAX_HALL_COLS = 24;
+    const MAX_HALL_CELLS = 280;
     const ROW_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     const DEFAULT_SCREEN_LABEL = "پرده نمایش — جهت سالن";
 
@@ -7275,20 +7339,60 @@
       return { ok: true, layout: next };
     }
 
+    const HALL_PRESETS = {
+      standard: {
+        label: "استاندارد ۵×۸ (۴۰)",
+        rowsCount: 5,
+        cols: 8,
+        aisles: [4],
+        empty: []
+      },
+      yas: {
+        label: "یاس ۱۱×۲۲ (۲۳۲)",
+        rowsCount: 11,
+        cols: 22,
+        aisles: [],
+        empty: ["A9", "A10", "A11", "A12", "A13", "I22", "J21", "J22", "K21", "K22"]
+      },
+      narges: {
+        label: "نرگس ۱۰×۱۷ (۱۶۶)",
+        rowsCount: 10,
+        cols: 17,
+        aisles: [],
+        empty: ["I1", "J1", "J2", "J3"]
+      },
+      narenj: {
+        label: "نارنج ۹×۷ (۵۷)",
+        rowsCount: 9,
+        cols: 7,
+        aisles: [],
+        empty: ["H1", "H2", "I1", "I2", "I3", "I4"]
+      }
+    };
+
+    function matchesLayoutPreset(layout, preset) {
+      if (!layout || !preset) return false;
+      if ((layout.rows || []).length !== preset.rowsCount || Number(layout.cols) !== preset.cols) return false;
+      const a1 = (layout.aisles || []).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+      const a2 = (preset.aisles || []).slice().sort((a, b) => a - b);
+      if (a1.length !== a2.length || a1.some((v, i) => v !== a2[i])) return false;
+      const e1 = Array.from(new Set((layout.empty || []).map(c => String(c).toUpperCase()))).sort();
+      const e2 = Array.from(new Set((preset.empty || []).map(c => String(c).toUpperCase()))).sort();
+      return e1.length === e2.length && e1.every((v, i) => v === e2[i]);
+    }
+
     function applyLayoutPreset(presetKey, baseLayout, reservedCodes = []) {
       const cur = cloneSeatLayout(baseLayout);
-      if (presetKey === "no_aisle") {
-        cur.aisles = [];
-        return { ok: true, layout: cur };
-      }
-      let rowsCount = 5, cols = 8, aisles = [4];
-      if (presetKey === "cafe") { rowsCount = 4; cols = 6; aisles = []; }
-      else if (presetKey === "medium") { rowsCount = 5; cols = 10; aisles = [5]; }
-      else if (presetKey === "theater") { rowsCount = 6; cols = 10; aisles = [2, 8]; }
-      const resized = resizeSeatLayout(cur, rowsCount, cols, reservedCodes);
+      const preset = HALL_PRESETS[presetKey] || HALL_PRESETS.standard;
+      const resized = resizeSeatLayout(cur, preset.rowsCount, preset.cols, reservedCodes);
       if (!resized.ok) return resized;
-      resized.layout.aisles = aisles.filter(a => a >= 1 && a < cols);
-      resized.layout.empty = [];
+      const emptySet = new Set(preset.empty.map(c => String(c).toUpperCase()));
+      const blockedReserved = (reservedCodes || []).filter(code => emptySet.has(String(code).toUpperCase()));
+      if (blockedReserved.length > 0) {
+        return { ok: false, error: `نمی‌توان این الگو را اعمال کرد چون صندلی‌های رزروشده (${blockedReserved.join("، ")}) در فضای خالی قرار می‌گیرند.` };
+      }
+      resized.layout.aisles = preset.aisles.filter(a => a >= 1 && a < preset.cols);
+      resized.layout.empty = preset.empty.slice();
       resized.layout.unavailable = [];
       return { ok: true, layout: resized.layout };
     }
@@ -7360,10 +7464,9 @@
         return `<div class="layout-editor-row"><span class="row-label">${r}</span>${cells.join("")}<span class="row-label">${r}</span></div>`;
       }).join("");
 
-      const isStandard = rowCount === 5 && cols === 8 && layout.aisles.length === 1 && layout.aisles[0] === 4 && layout.empty.length === 0;
-      const isCafe = rowCount === 4 && cols === 6 && layout.aisles.length === 0 && layout.empty.length === 0;
-      const isMedium = rowCount === 5 && cols === 10 && layout.aisles.length === 1 && layout.aisles[0] === 5 && layout.empty.length === 0;
-      const isTheater = rowCount === 6 && cols === 10 && layout.aisles.length === 2 && layout.aisles[0] === 2 && layout.aisles[1] === 8 && layout.empty.length === 0;
+      const presetButtonsHtml = Object.entries(HALL_PRESETS).map(([key, preset]) =>
+        `<button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="${key}" aria-pressed="${matchesLayoutPreset(layout, preset)}">${preset.label}</button>`
+      ).join("\n              ");
 
       return `
         <div class="layout-editor" id="layout-editor-${scope}">
@@ -7422,11 +7525,7 @@
             </div>
             <div class="layout-presets-bar">
               <span class="layout-presets-label">الگوهای آماده:</span>
-              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="standard" aria-pressed="${isStandard}">استاندارد ۵×۸ (۴۰)</button>
-              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="cafe" aria-pressed="${isCafe}">کافه ۴×۶ (۲۴)</button>
-              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="medium" aria-pressed="${isMedium}">متوسط ۵×۱۰ (۵۰)</button>
-              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="theater" aria-pressed="${isTheater}">دو راهرو ۶×۱۰ (۶۰)</button>
-              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="no_aisle" aria-pressed="${layout.aisles.length === 0}">بدون راهرو</button>
+              ${presetButtonsHtml}
             </div>
 
             <details class="layout-rows-panel" data-layout-rows-panel="${scope}" ${meta.rowsPanelOpen ? "open" : ""}>
@@ -7645,7 +7744,7 @@
       return `
         <article class="featured-unified-stage">
           <div class="featured-poster-wrap">
-            <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" width="720" height="960" draggable="false" />
+            <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" draggable="false" />
           </div>
           <div class="featured-info-col">
             <div class="featured-meta-top">
@@ -7773,7 +7872,7 @@
       return `
         <article class="program-unit ${isPast ? "is-past" : ""}">
           <div class="program-unit-poster">
-            <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" loading="lazy" width="720" height="960" draggable="false" />
+            <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" loading="lazy" draggable="false" />
           </div>
           <div class="program-unit-meta">
             <div class="badge-row">
@@ -7891,7 +7990,7 @@
               <a href="#/programs" class="btn btn-tertiary" style="padding-right:0;">→ بازگشت به رویدادها</a>
               <div class="film-two-col">
                 <div class="detail-poster-box">
-                  <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" width="720" height="960" />
+                  <img src="${escapeHtml(prog.film.poster || './assets/poster_perfect_days.webp')}" alt="پوستر فیلم ${escapeHtml(prog.film.titleFa)}" />
                 </div>
                 <div class="detail-film-info">
                   <div class="badge-row">
@@ -11999,9 +12098,7 @@
           updateLayoutEditorInPlace(scope);
           return;
         }
-        if (presetKey !== "no_aisle") {
-          meta.targetSeatCount = Math.max(1, computeLayoutStats(res.layout, target.reservedCodes).totalSeats);
-        }
+        meta.targetSeatCount = Math.max(1, computeLayoutStats(res.layout, target.reservedCodes).totalSeats);
         target.setError(null);
         target.setLayout(res.layout);
         updateLayoutEditorInPlace(scope);
