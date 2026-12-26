@@ -4579,6 +4579,510 @@
         padding: 14px 24px;
       }
     }
+
+    /* ==========================================================================
+       ORGANIZED ADMIN INFORMATION ARCHITECTURE (SIDEBAR, FORM GROUPS, STICKY BAR)
+       ========================================================================== */
+    .admin-workspace-shell {
+      position: relative;
+      border-top: 2px solid rgba(255, 213, 42, 0.55);
+    }
+
+    .admin-workspace-header {
+      align-items: stretch;
+    }
+
+    .admin-workspace-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .admin-overview-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-overview-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--edge-subtle);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-cinema), color var(--dur-micro) var(--ease-cinema), background var(--dur-micro) var(--ease-cinema);
+    }
+
+    .admin-overview-chip:hover {
+      border-color: var(--edge-strong);
+      color: var(--text-primary);
+      background: var(--bg-surface-2);
+    }
+
+    .admin-overview-chip.is-alert {
+      border-color: rgba(255, 184, 46, 0.48);
+      background: rgba(255, 184, 46, 0.11);
+      color: #FFD67A;
+    }
+
+    .admin-overview-chip-num {
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .admin-overview-chip.is-alert .admin-overview-chip-num {
+      color: #FFD67A;
+    }
+
+    /* Shell layout: stacked on mobile/tablet, sticky sidebar + content on desktop */
+    .admin-layout-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-5);
+      min-width: 0;
+    }
+
+    .admin-nav-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      padding: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-surface);
+      min-width: 0;
+    }
+
+    .admin-nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .admin-nav-group + .admin-nav-group {
+      padding-top: var(--sp-3);
+      border-top: 1px solid var(--edge-subtle);
+    }
+
+    .admin-nav-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--text-muted);
+      padding: 0 8px;
+    }
+
+    .admin-nav-group-items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .admin-nav-rail .admin-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: right;
+      white-space: normal;
+      cursor: pointer;
+      transition: background var(--dur-micro) var(--ease-cinema), color var(--dur-micro) var(--ease-cinema), border-color var(--dur-micro) var(--ease-cinema);
+    }
+
+    .admin-nav-rail .admin-tab-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .admin-nav-rail .admin-tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .admin-nav-rail .admin-tab-btn[aria-selected="true"] {
+      background: rgba(255, 213, 42, 0.13);
+      border-color: rgba(255, 213, 42, 0.45);
+      color: var(--color-acid);
+    }
+
+    .admin-tab-btn-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .admin-tab-btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      opacity: 0.82;
+    }
+
+    .admin-tab-btn[aria-selected="true"] .admin-tab-btn-icon {
+      opacity: 1;
+    }
+
+    .admin-tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      background: rgba(246, 243, 233, 0.1);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .admin-tab-badge.is-pending {
+      background: rgba(255, 184, 46, 0.2);
+      border: 1px solid rgba(255, 184, 46, 0.5);
+      color: #FFD67A;
+    }
+
+    .admin-tab-badge.is-dirty {
+      width: 8px;
+      min-width: 8px;
+      height: 8px;
+      padding: 0;
+      background: var(--color-acid);
+    }
+
+    .admin-content-pane {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) and (max-width: 959px) {
+      .admin-nav-group-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .admin-nav-rail .admin-tab-btn:last-child:nth-child(odd) {
+        grid-column: auto;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .admin-layout-shell {
+        display: grid;
+        grid-template-columns: 236px minmax(0, 1fr);
+        align-items: start;
+        gap: var(--sp-6);
+      }
+
+      .admin-nav-rail {
+        position: sticky;
+        top: calc(var(--header-h) + 18px);
+        padding: 12px;
+        gap: var(--sp-4);
+      }
+
+      .admin-nav-group-items {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .admin-nav-rail .admin-tab-btn {
+        min-height: 40px;
+        padding: 8px 11px;
+        font-size: 0.84rem;
+        white-space: nowrap;
+      }
+    }
+
+    /* Grouped form fieldsets inside Create/Edit/Discount forms */
+    .admin-form-section {
+      padding: var(--sp-4);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--edge-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .admin-form-section + .admin-form-section {
+      margin-top: var(--sp-4);
+    }
+
+    .admin-form-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      padding-bottom: var(--sp-2);
+      border-bottom: 1px solid var(--edge-subtle);
+    }
+
+    .admin-form-section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .admin-form-section-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .admin-form-subhead {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--edge-subtle);
+      margin-top: var(--sp-2);
+      margin-bottom: var(--sp-3);
+    }
+
+    .admin-form-subhead:first-child {
+      margin-top: 0;
+    }
+
+    .admin-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .admin-field-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Seat Layout Editor clear visual bands */
+    .layout-subpanel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      padding: var(--sp-4);
+      border-radius: 12px;
+      background: var(--bg-surface-1);
+      border: 1px solid var(--edge-subtle);
+    }
+
+    .layout-subpanel-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    /* Sticky bottom save/discard action bar for long CMS & Settings tabs */
+    .admin-sticky-actions {
+      position: sticky;
+      bottom: 12px;
+      z-index: 20;
+      background: rgba(24, 24, 26, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--edge-medium);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: var(--sp-4);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .admin-sticky-actions.is-dirty {
+      border-color: rgba(255, 213, 42, 0.5);
+    }
+
+    .admin-sticky-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-sticky-actions .btn {
+      min-height: 40px;
+    }
+
+    /* Clean two-stage cards inside Groups & Settings */
+    .admin-block-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--edge-subtle);
+      border-radius: var(--radius-surface);
+      padding: var(--sp-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      min-width: 0;
+    }
+
+    .admin-block-card + .admin-block-card {
+      margin-top: var(--sp-5);
+    }
+
+    @media (min-width: 640px) {
+      .admin-block-card {
+        padding: var(--sp-5);
+      }
+    }
+
+    .admin-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: var(--sp-3);
+      border-bottom: 1px solid var(--edge-subtle);
+    }
+
+    .admin-block-title {
+      font-size: var(--text-h3);
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .admin-block-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.6;
+    }
+
+    /* Deduplicate repeated mobile-header info in desktop tables */
+    @media (min-width: 768px) {
+      .admin-only-mobile {
+        display: none !important;
+      }
+
+      .admin-table--reservations { min-width: 860px; }
+      .admin-table--programs { min-width: 860px; }
+    }
+
+    @media (max-width: 767px) {
+      .admin-only-desktop {
+        display: none !important;
+      }
+
+      .admin-sticky-actions {
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        padding: 10px 12px;
+      }
+
+      .admin-sticky-actions-group {
+        width: 100%;
+      }
+
+      .admin-sticky-actions .btn-primary {
+        flex: 1 1 100%;
+      }
+
+      .admin-sticky-actions .btn-secondary,
+      .admin-sticky-actions .btn-tertiary {
+        flex: 1 1 auto;
+      }
+    }
+
+    .admin-status-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .form-stack > .admin-form-section + .admin-form-section {
+      margin-top: 0;
+    }
+
+    .admin-form-section .progressive-section {
+      margin-top: 0;
+    }
+
+    .admin-form-section .layout-editor {
+      margin-top: 0;
+    }
+
+    .layout-subpanel .layout-controls-grid {
+      margin-top: 0;
+    }
+
+    .layout-subpanel .layout-rows-panel {
+      background: var(--bg-canvas);
+    }
+
+    .layout-subpanel .layout-presets-bar {
+      padding-top: 4px;
+    }
+
+    .admin-sticky-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .admin-sticky-status.is-dirty {
+      color: var(--color-acid);
+    }
+
+    .admin-sticky-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .admin-sticky-status:not(.is-dirty) .admin-sticky-status-dot {
+      opacity: 0.45;
+    }
+
+    .admin-block-card .admin-panel-card {
+      background: var(--bg-surface-1);
+      margin-bottom: 0;
+    }
+
+    .admin-block-card .admin-toolbar {
+      background: var(--bg-surface-1);
+      margin-bottom: 0;
+    }
+
+    .admin-block-card .admin-form-actions {
+      margin-top: 0;
+    }
   </style>
   <script src="./config.js"></script>
 </head>
@@ -4860,27 +5364,52 @@
       return Array.isArray(user.permissions) && user.permissions.length > 0;
     }
 
+    const ADMIN_TAB_ICONS = {
+      programs: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 12h18"/></svg>',
+      reservations: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 2"/></svg>',
+      discounts: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg>',
+      groups: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      permissions: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>',
+      content: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      settings: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>'
+    };
+
     function getPermittedAdminTabs(user) {
       const tabs = [];
       if (hasPermission(user, "programs_manage") || hasPermission(user, "programs_delete")) {
-        tabs.push({ id: "programs", label: "رویدادها" });
-      }
-      if (hasPermission(user, "content_manage")) {
-        tabs.push({ id: "content", label: "محتوای سایت و لینک‌ها" });
-      }
-      if (hasPermission(user, "discounts_manage")) {
-        tabs.push({ id: "discounts", label: "مدیریت تخفیف‌ها" });
-      }
-      if (hasPermission(user, "groups_manage")) {
-        tabs.push({ id: "groups", label: "گروه‌های مخاطبان" });
+        tabs.push({ id: "programs", label: "رویدادها", group: "operations" });
       }
       if (hasPermission(user, "reservations_manage")) {
-        tabs.push({ id: "reservations", label: "رزروها" });
+        tabs.push({ id: "reservations", label: "رزروها و پرداخت", group: "operations" });
+      }
+      if (hasPermission(user, "discounts_manage")) {
+        tabs.push({ id: "discounts", label: "تخفیف‌ها", group: "operations" });
+      }
+      if (hasPermission(user, "groups_manage")) {
+        tabs.push({ id: "groups", label: "گروه‌های مخاطبان", group: "people" });
       }
       if (hasPermission(user, "users_permissions")) {
-        tabs.push({ id: "permissions", label: "کاربران و دسترسی‌ها" });
+        tabs.push({ id: "permissions", label: "کاربران و دسترسی‌ها", group: "people" });
+      }
+      if (hasPermission(user, "content_manage")) {
+        tabs.push({ id: "content", label: "محتوای سایت و لینک‌ها", group: "site" });
+      }
+      if (hasPermission(user, "content_manage") || hasPermission(user, "users_permissions")) {
+        tabs.push({ id: "settings", label: "پرداخت و تلگرام", group: "site" });
       }
       return tabs;
+    }
+
+    function getGroupedAdminTabs(user) {
+      const permitted = getPermittedAdminTabs(user);
+      const groupDefs = [
+        { id: "operations", label: "برنامه و فروش" },
+        { id: "people", label: "مخاطبان و تیم" },
+        { id: "site", label: "سایت و تنظیمات" }
+      ];
+      return groupDefs
+        .map(g => ({ ...g, items: permitted.filter(t => t.group === g.id) }))
+        .filter(g => g.items.length > 0);
     }
 
     function getPermissionLabel(key) {
@@ -4972,6 +5501,7 @@
       adminPermissionModal: null,
       adminUserSearch: "",
       adminUserRoleFilter: "all",
+      adminGroupUserSearch: "",
       adminResSearch: "",
       adminResFilter: "all",
       // UI state
@@ -4991,6 +5521,7 @@
       },
       adminTelegramDraft: "",
       adminTelegramFeedback: null,
+      adminPaymentFeedback: null,
       filters: { phase: "upcoming", status: "all", eventType: "all" },
       seatZoom: 1,
       seatError: null,
@@ -5811,9 +6342,34 @@
       if (!state.adminSocialsDraft) state.adminSocialsDraft = cloneDeep(Array.isArray(state.socials) ? state.socials : []);
     }
 
-    function isSiteContentDirty() {
+    function isSiteContentSectionDirty(secKey) {
       if (!state.adminContentDraft) return false;
-      return JSON.stringify(sanitizeSiteContent(state.adminContentDraft)) !== JSON.stringify(sanitizeSiteContent(getSiteContent()));
+      const draftSan = sanitizeSiteContent(state.adminContentDraft);
+      const savedSan = sanitizeSiteContent(getSiteContent());
+      return JSON.stringify(draftSan[secKey] || {}) !== JSON.stringify(savedSan[secKey] || {});
+    }
+
+    function isSiteContentEditorialDirty() {
+      if (!state.adminContentDraft) return false;
+      const draftSan = sanitizeSiteContent(state.adminContentDraft);
+      const savedSan = sanitizeSiteContent(getSiteContent());
+      return Object.keys(DEFAULT_SITE_CONTENT)
+        .filter(k => k !== "payment")
+        .some(k => JSON.stringify(draftSan[k] || {}) !== JSON.stringify(savedSan[k] || {}));
+    }
+
+    function isPaymentSettingsDirty() {
+      return isSiteContentSectionDirty("payment");
+    }
+
+    function isTelegramDraftDirty() {
+      const saved = String(state.adminTelegramSettings?.telegramAdminChatIds || "").trim();
+      const draft = state.adminTelegramDraft !== undefined ? String(state.adminTelegramDraft).trim() : saved;
+      return draft !== saved;
+    }
+
+    function isSiteContentDirty() {
+      return isSiteContentEditorialDirty() || isPaymentSettingsDirty();
     }
 
     function isSocialsDirty() {
@@ -5841,10 +6397,10 @@
         ? `<div class="cms-image-preview" id="${id}-preview"><img src="${escapeHtml(isSafeUrl(val) && val.trim() ? val.trim() : "./assets/hero.webp")}" alt="پیش‌نمایش تصویر" onerror="this.style.opacity='0.25'" onload="this.style.opacity='1'" /></div>`
         : "";
       return `
-        <div class="field-group"${opts.full ? ' style="grid-column: 1 / -1;"' : ""}>
+        <div class="field-group${opts.full ? " admin-field-full" : ""}">
           <label for="${id}" class="field-label">${escapeHtml(label)}</label>
           ${control}
-          ${opts.hint ? `<span style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(opts.hint)}</span>` : ""}
+          ${opts.hint ? `<span class="admin-field-hint">${escapeHtml(opts.hint)}</span>` : ""}
           ${preview}
         </div>
       `;
@@ -5854,8 +6410,7 @@
       hero: ["hero", "home"],
       pages: ["programsPage", "programDetail"],
       auth: ["socialPage", "authPage"],
-      chrome: ["nav", "footer", "seo"],
-      payment: ["payment"]
+      chrome: ["nav", "footer", "seo"]
     };
 
     function formatCardNumberDisplay(raw) {
@@ -6550,94 +7105,110 @@
             </div>
           </div>
 
-          <div class="layout-controls-grid">
-            <div class="field-group">
-              <label for="le-count-${scope}" class="field-label">تعداد کل صندلی‌ها</label>
-              <input id="le-count-${scope}" type="number" min="1" max="${MAX_HALL_CELLS}" class="field-input ltr" value="${countInputVal}" data-layout-count="${scope}" />
-              <label class="layout-lock-toggle ${meta.lockTotal ? "is-locked" : ""}">
-                <input type="checkbox" data-layout-lock="${scope}" ${meta.lockTotal ? "checked" : ""} />
-                <span>ثابت نگه داشتن مجموع (${toPersianDigits(meta.targetSeatCount)})</span>
-              </label>
+          <div class="layout-subpanel">
+            <div class="layout-subpanel-title">
+              <span>۱. ابعاد، ظرفیت کل و چیدمان‌های پیشنهادی</span>
             </div>
-            <div class="field-group">
-              <label for="le-rows-${scope}" class="field-label">تعداد ردیف‌ها</label>
-              <input id="le-rows-${scope}" type="number" min="1" max="${MAX_HALL_ROWS}" class="field-input ltr" value="${rowCount}" data-layout-rows="${scope}" />
+            <div class="layout-controls-grid">
+              <div class="field-group">
+                <label for="le-count-${scope}" class="field-label">تعداد کل صندلی‌ها</label>
+                <input id="le-count-${scope}" type="number" min="1" max="${MAX_HALL_CELLS}" class="field-input ltr" value="${countInputVal}" data-layout-count="${scope}" />
+                <label class="layout-lock-toggle ${meta.lockTotal ? "is-locked" : ""}">
+                  <input type="checkbox" data-layout-lock="${scope}" ${meta.lockTotal ? "checked" : ""} />
+                  <span>ثابت نگه داشتن مجموع (${toPersianDigits(meta.targetSeatCount)})</span>
+                </label>
+              </div>
+              <div class="field-group">
+                <label for="le-rows-${scope}" class="field-label">تعداد ردیف‌ها</label>
+                <input id="le-rows-${scope}" type="number" min="1" max="${MAX_HALL_ROWS}" class="field-input ltr" value="${rowCount}" data-layout-rows="${scope}" />
+              </div>
+              <div class="field-group">
+                <label for="le-cols-${scope}" class="field-label">ستون (صندلی در هر ردیف)</label>
+                <input id="le-cols-${scope}" type="number" min="1" max="${MAX_HALL_COLS}" class="field-input ltr" value="${cols}" data-layout-cols="${scope}" />
+              </div>
+              <div class="field-group">
+                <label for="le-screen-${scope}" class="field-label">برچسب پرده نمایش</label>
+                <input id="le-screen-${scope}" type="text" class="field-input" value="${escapeHtml(layout.screenLabel || DEFAULT_SCREEN_LABEL)}" data-layout-screen="${scope}" />
+              </div>
             </div>
-            <div class="field-group">
-              <label for="le-cols-${scope}" class="field-label">ستون (صندلی در هر ردیف)</label>
-              <input id="le-cols-${scope}" type="number" min="1" max="${MAX_HALL_COLS}" class="field-input ltr" value="${cols}" data-layout-cols="${scope}" />
-            </div>
-            <div class="field-group">
-              <label for="le-screen-${scope}" class="field-label">برچسب پرده نمایش</label>
-              <input id="le-screen-${scope}" type="text" class="field-input" value="${escapeHtml(layout.screenLabel || DEFAULT_SCREEN_LABEL)}" data-layout-screen="${scope}" />
-            </div>
+
+            ${combos.length > 0 ? `
+              <div class="layout-combos-bar" role="group" aria-label="ترکیب‌های پیشنهادی چیدمان">
+                <span class="layout-presets-label">ترکیب‌های ${toPersianDigits(comboTargetCount)} صندلی:</span>
+                ${combos.map(c => `<button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-combo-rows="${c.rows}" data-layout-combo-cols="${c.cols}" data-layout-combo-count="${comboTargetCount}" aria-pressed="${c.isActive}" title="${escapeHtml(c.title)}"><span class="ltr">${escapeHtml(c.label)}</span></button>`).join("")}
+              </div>
+            ` : ""}
           </div>
 
-          ${combos.length > 0 ? `
-            <div class="layout-combos-bar" role="group" aria-label="ترکیب‌های پیشنهادی چیدمان">
-              <span class="layout-presets-label">ترکیب‌های ${toPersianDigits(comboTargetCount)} صندلی:</span>
-              ${combos.map(c => `<button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-combo-rows="${c.rows}" data-layout-combo-cols="${c.cols}" data-layout-combo-count="${comboTargetCount}" aria-pressed="${c.isActive}" title="${escapeHtml(c.title)}"><span class="ltr">${escapeHtml(c.label)}</span></button>`).join("")}
+          <div class="layout-subpanel">
+            <div class="layout-subpanel-title">
+              <span>۲. الگوهای آماده و تنظیم دستی ردیف‌ها</span>
             </div>
-          ` : ""}
+            <div class="layout-presets-bar">
+              <span class="layout-presets-label">الگوهای آماده:</span>
+              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="standard" aria-pressed="${isStandard}">استاندارد ۵×۸ (۴۰)</button>
+              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="cafe" aria-pressed="${isCafe}">کافه ۴×۶ (۲۴)</button>
+              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="medium" aria-pressed="${isMedium}">متوسط ۵×۱۰ (۵۰)</button>
+              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="theater" aria-pressed="${isTheater}">دو راهرو ۶×۱۰ (۶۰)</button>
+              <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="no_aisle" aria-pressed="${layout.aisles.length === 0}">بدون راهرو</button>
+            </div>
 
-          <details class="layout-rows-panel" data-layout-rows-panel="${scope}" ${meta.rowsPanelOpen ? "open" : ""}>
-            <summary>
-              <span>تنظیم دستی تعداد صندلی هر ردیف (چیدمان دلخواه / نامنظم)</span>
-              <span class="layout-rows-summary-meta">
-                <span>${toPersianDigits(rowCount)} ردیف</span>
-                <span aria-hidden="true">•</span>
-                <span class="ltr">${escapeHtml(shapeLabel)}</span>
-              </span>
-            </summary>
-            <div class="layout-rows-panel-body">
-              <div class="layout-rows-actions">
-                <div class="layout-tools-group">
-                  <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-action="add-row" ${rowCount >= MAX_HALL_ROWS ? "disabled" : ""}>+ افزودن ردیف</button>
-                  <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-action="remove-row" ${rowCount <= 1 ? "disabled" : ""}>− حذف ردیف آخر</button>
-                  <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-action="equalize-rows">یکسان‌سازی ردیف‌ها</button>
+            <details class="layout-rows-panel" data-layout-rows-panel="${scope}" ${meta.rowsPanelOpen ? "open" : ""}>
+              <summary>
+                <span>تنظیم دستی تعداد صندلی هر ردیف (چیدمان دلخواه / نامنظم)</span>
+                <span class="layout-rows-summary-meta">
+                  <span>${toPersianDigits(rowCount)} ردیف</span>
+                  <span aria-hidden="true">•</span>
+                  <span class="ltr">${escapeHtml(shapeLabel)}</span>
+                </span>
+              </summary>
+              <div class="layout-rows-panel-body">
+                <div class="layout-rows-actions">
+                  <div class="layout-tools-group">
+                    <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-action="add-row" ${rowCount >= MAX_HALL_ROWS ? "disabled" : ""}>+ افزودن ردیف</button>
+                    <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-action="remove-row" ${rowCount <= 1 ? "disabled" : ""}>− حذف ردیف آخر</button>
+                    <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-action="equalize-rows">یکسان‌سازی ردیف‌ها</button>
+                  </div>
+                  <span style="font-size:0.75rem; color:var(--text-muted);">مثال: برای ۲۰ صندلی می‌توانید ردیف A=8، ردیف B=8 و ردیف C=4 قرار دهید.</span>
                 </div>
-                <span style="font-size:0.75rem; color:var(--text-muted);">مثال: برای ۲۰ صندلی می‌توانید ردیف A=8، ردیف B=8 و ردیف C=4 قرار دهید.</span>
+                <div class="layout-rows-grid">${rowCardsHtml}</div>
               </div>
-              <div class="layout-rows-grid">${rowCardsHtml}</div>
-            </div>
-          </details>
-
-          <div class="layout-presets-bar">
-            <span class="layout-presets-label">الگوهای آماده:</span>
-            <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="standard" aria-pressed="${isStandard}">استاندارد ۵×۸ (۴۰)</button>
-            <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="cafe" aria-pressed="${isCafe}">کافه ۴×۶ (۲۴)</button>
-            <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="medium" aria-pressed="${isMedium}">متوسط ۵×۱۰ (۵۰)</button>
-            <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="theater" aria-pressed="${isTheater}">دو راهرو ۶×۱۰ (۶۰)</button>
-            <button type="button" class="layout-chip-btn" data-layout-scope="${scope}" data-layout-preset="no_aisle" aria-pressed="${layout.aisles.length === 0}">بدون راهرو</button>
+            </details>
           </div>
 
-          ${mismatchNotice}
-
-          <div class="layout-toolbar">
-            <div class="layout-tools-group" role="group" aria-label="ابزار چیدمان صندلی">
-              <span style="font-size:0.78rem; color:var(--text-muted); margin-left:4px;">حالت کلیک:</span>
-              <button type="button" class="layout-tool-btn" data-layout-tool="available" data-layout-scope="${scope}" aria-pressed="${tool === "available"}"><span class="legend-swatch swatch-available" style="width:14px;height:14px;"></span>صندلی فعال</button>
-              <button type="button" class="layout-tool-btn" data-layout-tool="unavailable" data-layout-scope="${scope}" aria-pressed="${tool === "unavailable"}"><span class="legend-swatch swatch-unavailable" style="width:14px;height:14px;font-size:0.55rem;">✕</span>غیرقابل رزرو</button>
-              <button type="button" class="layout-tool-btn" data-layout-tool="empty" data-layout-scope="${scope}" aria-pressed="${tool === "empty"}"><span style="width:14px;height:14px;border-radius:4px;border:1px dashed rgba(246,243,233,0.28);display:inline-block;"></span>فضای خالی / راهرو</button>
+          <div class="layout-subpanel">
+            <div class="layout-subpanel-title">
+              <span>۳. پیش‌نمایش و ویرایش تعاملی نقشه سالن</span>
             </div>
-            <div class="layout-tools-group">
-              <button type="button" class="layout-chip-btn" data-layout-action="enable-all" data-layout-scope="${scope}">فعال کردن همه</button>
-            </div>
-          </div>
 
-          ${error ? `<div class="feedback-box feedback-error" role="alert" style="padding:10px 12px;">${escapeHtml(error)}</div>` : ""}
+            ${mismatchNotice}
 
-          <div class="layout-grid-viewport">
-            <div class="layout-grid-stage">
-              <div class="cinema-screen-wrap" style="width:72%; margin-bottom:var(--sp-4);" aria-hidden="true">
-                <svg class="cinema-screen-arc" viewBox="0 0 420 22" fill="none" preserveAspectRatio="none"><path d="M12 18 Q210 2 408 18" stroke="#F6F3E9" stroke-width="3.5" stroke-linecap="round" /></svg>
-                <div class="cinema-screen-label">${escapeHtml(layout.screenLabel || getDefaultScreenLabel())}</div>
+            <div class="layout-toolbar">
+              <div class="layout-tools-group" role="group" aria-label="ابزار چیدمان صندلی">
+                <span style="font-size:0.78rem; color:var(--text-muted); margin-left:4px;">حالت کلیک:</span>
+                <button type="button" class="layout-tool-btn" data-layout-tool="available" data-layout-scope="${scope}" aria-pressed="${tool === "available"}"><span class="legend-swatch swatch-available" style="width:14px;height:14px;"></span>صندلی فعال</button>
+                <button type="button" class="layout-tool-btn" data-layout-tool="unavailable" data-layout-scope="${scope}" aria-pressed="${tool === "unavailable"}"><span class="legend-swatch swatch-unavailable" style="width:14px;height:14px;font-size:0.55rem;">✕</span>غیرقابل رزرو</button>
+                <button type="button" class="layout-tool-btn" data-layout-tool="empty" data-layout-scope="${scope}" aria-pressed="${tool === "empty"}"><span style="width:14px;height:14px;border-radius:4px;border:1px dashed rgba(246,243,233,0.28);display:inline-block;"></span>فضای خالی / راهرو</button>
               </div>
-              <div class="layout-aisle-row"><span class="row-label"></span>${headerCells.join("")}<span class="row-label"></span></div>
-              ${rowsHtml}
+              <div class="layout-tools-group">
+                <button type="button" class="layout-chip-btn" data-layout-action="enable-all" data-layout-scope="${scope}">فعال کردن همه</button>
+              </div>
             </div>
+
+            ${error ? `<div class="feedback-box feedback-error" role="alert" style="padding:10px 12px;">${escapeHtml(error)}</div>` : ""}
+
+            <div class="layout-grid-viewport">
+              <div class="layout-grid-stage">
+                <div class="cinema-screen-wrap" style="width:72%; margin-bottom:var(--sp-4);" aria-hidden="true">
+                  <svg class="cinema-screen-arc" viewBox="0 0 420 22" fill="none" preserveAspectRatio="none"><path d="M12 18 Q210 2 408 18" stroke="#F6F3E9" stroke-width="3.5" stroke-linecap="round" /></svg>
+                  <div class="cinema-screen-label">${escapeHtml(layout.screenLabel || getDefaultScreenLabel())}</div>
+                </div>
+                <div class="layout-aisle-row"><span class="row-label"></span>${headerCells.join("")}<span class="row-label"></span></div>
+                ${rowsHtml}
+              </div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">راهنما: با کلیک روی دکمه‌های «|» یا «↔» بالای ستون‌ها می‌توانید راهروی عمودی اضافه یا حذف کنید. جایگاه‌های «رزروشده» برای حفظ بلیط مخاطبان قفل هستند.</div>
           </div>
-          <div style="font-size:0.75rem; color:var(--text-muted);">راهنما: با کلیک روی دکمه‌های «|» یا «↔» بالای ستون‌ها می‌توانید راهروی عمودی اضافه یا حذف کنید. جایگاه‌های «رزروشده» برای حفظ بلیط مخاطبان قفل هستند.</div>
         </div>
       `;
     }
@@ -7726,29 +8297,94 @@
         state.adminTab = tabs[0].id;
       }
       const tab = state.adminTab;
+      const groups = getGroupedAdminTabs(state.user);
+      const pendingResCount = (state.adminReservations || []).filter(r => r.status === "pending_approval").length;
+      const activeDiscountsCount = (state.adminDiscounts || []).filter(d => d.status === "active").length;
+      const contentDirty = isSiteContentEditorialDirty() || isSocialsDirty();
+      const settingsDirty = (hasPermission(state.user, "content_manage") && isPaymentSettingsDirty())
+        || (hasPermission(state.user, "users_permissions") && isTelegramDraftDirty());
+      const canSeeRes = tabs.some(t => t.id === "reservations");
+      const canSeeProg = tabs.some(t => t.id === "programs");
+      const canSeeDisc = tabs.some(t => t.id === "discounts");
+      const canSeeUsers = tabs.some(t => t.id === "permissions");
+
       const scopeSummary = state.user.role === "admin"
         ? "دسترسی کامل به تمامی بخش‌های مدیریتی، محتوا، رویدادها، فروش و سطح دسترسی کاربران."
         : `دسترسی انتخابی شما: ${(state.user.permissions || []).map(getPermissionLabel).join("، ")}`;
+
+      const getTabBadgeHtml = (tabId) => {
+        if (tabId === "reservations" && pendingResCount > 0) {
+          return `<span class="admin-tab-badge is-pending" title="${toPersianDigits(pendingResCount)} رزرو در انتظار تأیید">${toPersianDigits(pendingResCount)}</span>`;
+        }
+        if (tabId === "content" && contentDirty) {
+          return `<span class="admin-tab-badge is-dirty" title="تغییرات ذخیره‌نشده"></span>`;
+        }
+        if (tabId === "settings" && settingsDirty) {
+          return `<span class="admin-tab-badge is-dirty" title="تغییرات ذخیره‌نشده"></span>`;
+        }
+        if (tabId === "programs" && state.programs.length > 0) {
+          return `<span class="admin-tab-badge">${toPersianDigits(state.programs.length)}</span>`;
+        }
+        return "";
+      };
+
+      const overviewChips = [];
+      if (canSeeRes && pendingResCount > 0) {
+        overviewChips.push(`<button type="button" class="admin-overview-chip is-alert" data-admin-jump-tab="reservations"><span class="admin-overview-chip-num">${toPersianDigits(pendingResCount)}</span><span>در انتظار تأیید پرداخت</span></button>`);
+      }
+      if (canSeeProg) {
+        overviewChips.push(`<button type="button" class="admin-overview-chip" data-admin-jump-tab="programs"><span class="admin-overview-chip-num">${toPersianDigits(state.programs.length)}</span><span>رویداد</span></button>`);
+      }
+      if (canSeeDisc) {
+        overviewChips.push(`<button type="button" class="admin-overview-chip" data-admin-jump-tab="discounts"><span class="admin-overview-chip-num">${toPersianDigits(activeDiscountsCount)}</span><span>تخفیف فعال</span></button>`);
+      }
+      if (canSeeUsers && state.adminUsers.length > 0) {
+        overviewChips.push(`<button type="button" class="admin-overview-chip" data-admin-jump-tab="permissions"><span class="admin-overview-chip-num">${toPersianDigits(state.adminUsers.length)}</span><span>کاربر</span></button>`);
+      }
+
       return `
         <section class="admin-workspace-shell" id="admin-workspace" aria-label="پنل مدیریت نگاتیو">
           <div class="admin-workspace-header">
-            <div class="admin-workspace-title-row">
-              <strong class="admin-workspace-title">پنل مدیریت نگاتیو</strong>
-              ${getRoleBadgeHtml(state.user.role)}
+            <div class="admin-workspace-meta">
+              <div class="admin-workspace-title-row">
+                <strong class="admin-workspace-title">پنل مدیریت نگاتیو</strong>
+                ${getRoleBadgeHtml(state.user.role)}
+              </div>
+              <span class="admin-workspace-scope">${escapeHtml(scopeSummary)}</span>
             </div>
-            <span class="admin-workspace-scope">${escapeHtml(scopeSummary)}</span>
-          </div>
-          <div class="admin-tabs" role="tablist" aria-label="بخش‌های پنل مدیریت">
-            ${tabs.map(t => `<button type="button" role="tab" class="admin-tab-btn" data-admin-tab="${t.id}" aria-selected="${tab === t.id}">${escapeHtml(t.label)}</button>`).join("")}
+            ${overviewChips.length ? `<div class="admin-overview-chips" aria-label="خلاصه وضعیت پنل">${overviewChips.join("")}</div>` : ""}
           </div>
           ${state.adminLoading && !state.adminLoaded ? `<div class="feedback-box feedback-info" role="status" style="margin-bottom: var(--sp-4);">در حال دریافت اطلاعات پنل مدیریت از سرور...</div>` : ""}
           ${state.adminError ? `<div class="feedback-box feedback-error" role="alert" style="margin-bottom: var(--sp-4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--sp-3);"><span><strong>خطا در بارگذاری داده‌های مدیریت:</strong> ${escapeHtml(state.adminError)}</span><button type="button" class="btn btn-secondary btn-sm" id="retry-admin-overview-btn">تلاش مجدد</button></div>` : ""}
-          ${tab === "programs" ? renderAdminProgramsTab() : ""}
-          ${tab === "content" ? renderAdminContentTab() : ""}
-          ${tab === "discounts" ? renderAdminDiscountsTab() : ""}
-          ${tab === "groups" ? renderAdminGroupsTab() : ""}
-          ${tab === "reservations" ? renderAdminReservationsTab() : ""}
-          ${tab === "permissions" ? renderAdminPermissionsTab() : ""}
+          <div class="admin-layout-shell">
+            <nav class="admin-nav-rail" role="tablist" aria-label="بخش‌های پنل مدیریت">
+              ${groups.map(g => `
+                <div class="admin-nav-group">
+                  <div class="admin-nav-group-label">${escapeHtml(g.label)}</div>
+                  <div class="admin-nav-group-items">
+                    ${g.items.map(t => `
+                      <button type="button" role="tab" class="admin-tab-btn" data-admin-tab="${t.id}" aria-selected="${tab === t.id}">
+                        <span class="admin-tab-btn-label">
+                          <span class="admin-tab-btn-icon">${ADMIN_TAB_ICONS[t.id] || ""}</span>
+                          <span>${escapeHtml(t.label)}</span>
+                        </span>
+                        ${getTabBadgeHtml(t.id)}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </nav>
+            <div class="admin-content-pane">
+              ${tab === "programs" ? renderAdminProgramsTab() : ""}
+              ${tab === "reservations" ? renderAdminReservationsTab() : ""}
+              ${tab === "discounts" ? renderAdminDiscountsTab() : ""}
+              ${tab === "groups" ? renderAdminGroupsTab() : ""}
+              ${tab === "permissions" ? renderAdminPermissionsTab() : ""}
+              ${tab === "content" ? renderAdminContentTab() : ""}
+              ${tab === "settings" ? renderAdminSettingsTab() : ""}
+            </div>
+          </div>
         </section>
       `;
     }
@@ -7772,51 +8408,96 @@
         </div>
         ${state.adminShowProgramForm && canManage ? `
           <form id="create-program-form" class="admin-panel-card" novalidate>
-            <h3 style="font-size: var(--text-h3); font-weight:800; margin-bottom: var(--sp-4);">افزودن رویداد جدید</h3>
-            ${state.adminProgramError ? `<div class="feedback-box feedback-error" role="alert" style="margin-bottom: var(--sp-4);">${escapeHtml(state.adminProgramError)}</div>` : ""}
-            <div class="admin-form-grid">
-              <div class="field-group"><label for="pf-titleFa" class="field-label">عنوان فارسی فیلم *</label><input id="pf-titleFa" class="field-input" required value="${escapeHtml(draft.titleFa)}" /></div>
-              <div class="field-group"><label for="pf-titleEn" class="field-label">عنوان انگلیسی</label><input id="pf-titleEn" class="field-input ltr" value="${escapeHtml(draft.titleEn)}" /></div>
-              <div class="field-group"><label for="pf-director" class="field-label">کارگردان</label><input id="pf-director" class="field-input" value="${escapeHtml(draft.director)}" /></div>
-              <div class="field-group"><label for="pf-issue" class="field-label">شماره رویداد</label><input id="pf-issue" class="field-input" value="${escapeHtml(draft.issueNumber)}" /></div>
-              <div class="field-group">
-                <label for="pf-eventType" class="field-label">برچسب رویداد *</label>
-                <select id="pf-eventType" class="field-input" required>
-                  <option value="discussion" ${draft.eventType === "discussion" ? "selected" : ""}>گفت‌و‌گو</option>
-                  <option value="screening" ${draft.eventType === "screening" ? "selected" : ""}>تماشا</option>
-                </select>
+            <div class="admin-block-head" style="margin-bottom: var(--sp-4);">
+              <div>
+                <h3 class="admin-block-title">افزودن رویداد جدید</h3>
+                <p class="admin-block-desc">فیلدهای ستاره‌دار الزامی هستند. جزئیات تکمیلی فیلم، مهمانان و چیدمان سالن در بخش‌های جداگانه مرتب شده‌اند.</p>
               </div>
-              <div class="field-group"><label for="pf-dateFa" class="field-label">تاریخ برگزاری</label><input id="pf-dateFa" class="field-input" placeholder="پنج‌شنبه ۲۵ دی ۱۴۰۵" value="${escapeHtml(draft.dateFa)}" /></div>
-              <div class="field-group"><label for="pf-timeFa" class="field-label">ساعت برگزاری</label><input id="pf-timeFa" class="field-input" placeholder="۱۸:۳۰ تا ۲۱:۳۰" value="${escapeHtml(draft.timeFa)}" /></div>
-              <div class="field-group"><label for="pf-venueName" class="field-label">نام سالن / مکان</label><input id="pf-venueName" class="field-input" placeholder="سالن نمایش مستقل نگاتیو" value="${escapeHtml(draft.venueName)}" /></div>
-              <div class="field-group"><label for="pf-price" class="field-label">بهای هر صندلی (تومان)</label><input id="pf-price" type="number" min="0" class="field-input ltr" value="${escapeHtml(draft.seatPrice)}" /></div>
-              <div class="field-group"><label for="pf-maxSeats" class="field-label">سقف صندلی هر کاربر</label><input id="pf-maxSeats" type="number" min="1" max="${maxCapForDraft}" class="field-input ltr" value="${escapeHtml(draft.maxSeatsPerUser)}" /></div>
-              <div class="field-group"><label for="pf-theme" class="field-label">محور گفتگو</label><input id="pf-theme" class="field-input" value="${escapeHtml(draft.theme)}" /></div>
-              <div class="field-group"><label for="pf-address" class="field-label">نشانی سالن</label><input id="pf-address" class="field-input" value="${escapeHtml(draft.address)}" /></div>
             </div>
-            <details class="progressive-section" style="margin-top: var(--sp-4);">
-              <summary>جزئیات تکمیلی فیلم، پوستر، قوانین و مهمانان (اختیاری) <span>▾</span></summary>
-              <div class="admin-form-grid" style="margin-bottom: var(--sp-4);">
-                <div class="field-group"><label for="pf-year" class="field-label">سال تولید</label><input id="pf-year" type="number" min="1880" max="2100" class="field-input ltr" value="${escapeHtml(draft.year)}" /></div>
-                <div class="field-group"><label for="pf-cast" class="field-label">بازیگران (با ویرگول جدا کنید)</label><input id="pf-cast" class="field-input" value="${escapeHtml(draft.cast)}" placeholder="بازیگر اول، بازیگر دوم" /></div>
-                <div class="field-group"><label for="pf-ratingValue" class="field-label">امتیاز فیلم</label><input id="pf-ratingValue" class="field-input ltr" value="${escapeHtml(draft.ratingValue)}" placeholder="8.1 / 10" /></div>
-                <div class="field-group"><label for="pf-ratingSource" class="field-label">منبع امتیاز</label><input id="pf-ratingSource" class="field-input ltr" value="${escapeHtml(draft.ratingSource)}" placeholder="IMDb" /></div>
+            ${state.adminProgramError ? `<div class="feedback-box feedback-error" role="alert" style="margin-bottom: var(--sp-4);">${escapeHtml(state.adminProgramError)}</div>` : ""}
+
+            <div class="admin-form-section">
+              <div class="admin-form-section-head">
+                <div class="admin-form-section-title">۱. اطلاعات فیلم</div>
+                <span class="admin-form-section-desc">عنوان، کارگردان، شماره رویداد و نوع برنامه</span>
+              </div>
+              <div class="admin-form-grid">
+                <div class="field-group"><label for="pf-titleFa" class="field-label">عنوان فارسی فیلم *</label><input id="pf-titleFa" class="field-input" required value="${escapeHtml(draft.titleFa)}" /></div>
+                <div class="field-group"><label for="pf-titleEn" class="field-label">عنوان انگلیسی</label><input id="pf-titleEn" class="field-input ltr" value="${escapeHtml(draft.titleEn)}" /></div>
+                <div class="field-group"><label for="pf-director" class="field-label">کارگردان</label><input id="pf-director" class="field-input" value="${escapeHtml(draft.director)}" /></div>
+                <div class="field-group"><label for="pf-issue" class="field-label">شماره رویداد</label><input id="pf-issue" class="field-input" value="${escapeHtml(draft.issueNumber)}" placeholder="۰۱۶" /></div>
+                <div class="field-group">
+                  <label for="pf-eventType" class="field-label">برچسب رویداد *</label>
+                  <select id="pf-eventType" class="field-input" required>
+                    <option value="discussion" ${draft.eventType === "discussion" ? "selected" : ""}>گفت‌و‌گو</option>
+                    <option value="screening" ${draft.eventType === "screening" ? "selected" : ""}>تماشا</option>
+                  </select>
+                </div>
+              </div>
+              <details class="progressive-section">
+                <summary>اطلاعات تکمیلی فیلم، پوستر و خلاصه داستان (اختیاری) <span>▾</span></summary>
+                <div class="admin-form-grid">
+                  <div class="field-group"><label for="pf-year" class="field-label">سال تولید</label><input id="pf-year" type="number" min="1880" max="2100" class="field-input ltr" value="${escapeHtml(draft.year)}" /></div>
+                  <div class="field-group"><label for="pf-cast" class="field-label">بازیگران (با ویرگول جدا کنید)</label><input id="pf-cast" class="field-input" value="${escapeHtml(draft.cast)}" placeholder="بازیگر اول، بازیگر دوم" /></div>
+                  <div class="field-group"><label for="pf-ratingValue" class="field-label">امتیاز فیلم</label><input id="pf-ratingValue" class="field-input ltr" value="${escapeHtml(draft.ratingValue)}" placeholder="8.1 / 10" /></div>
+                  <div class="field-group"><label for="pf-ratingSource" class="field-label">منبع امتیاز</label><input id="pf-ratingSource" class="field-input ltr" value="${escapeHtml(draft.ratingSource)}" placeholder="IMDb" /></div>
+                  <div class="field-group admin-field-full">
+                    <label for="pf-poster" class="field-label">نشانی پوستر فیلم</label>
+                    <input id="pf-poster" class="field-input ltr" value="${escapeHtml(draft.poster)}" placeholder="./assets/poster_perfect_days.webp" />
+                    <div class="cms-image-preview is-poster" id="pf-poster-preview"><img src="${escapeHtml(isSafeUrl(draft.poster) && draft.poster ? draft.poster : "./assets/poster_perfect_days.webp")}" alt="پیش‌نمایش پوستر" onerror="this.style.opacity='0.25'" onload="this.style.opacity='1'" /></div>
+                  </div>
+                  <div class="field-group admin-field-full"><label for="pf-synopsis" class="field-label">خلاصه داستان</label><textarea id="pf-synopsis" class="field-input field-textarea">${escapeHtml(draft.synopsis)}</textarea></div>
+                </div>
+              </details>
+            </div>
+
+            <div class="admin-form-section">
+              <div class="admin-form-section-head">
+                <div class="admin-form-section-title">۲. زمان، مکان و نمایش در سایت</div>
+                <span class="admin-form-section-desc">تاریخ، ساعت، سالن برگزاری و وضعیت انتشار</span>
+              </div>
+              <div class="admin-form-grid">
+                <div class="field-group"><label for="pf-dateFa" class="field-label">تاریخ برگزاری</label><input id="pf-dateFa" class="field-input" placeholder="پنج‌شنبه ۲۵ دی ۱۴۰۵" value="${escapeHtml(draft.dateFa)}" /></div>
+                <div class="field-group"><label for="pf-timeFa" class="field-label">ساعت برگزاری</label><input id="pf-timeFa" class="field-input" placeholder="۱۸:۳۰ تا ۲۱:۳۰" value="${escapeHtml(draft.timeFa)}" /></div>
+                <div class="field-group"><label for="pf-venueName" class="field-label">نام سالن / مکان</label><input id="pf-venueName" class="field-input" placeholder="سالن نمایش مستقل نگاتیو" value="${escapeHtml(draft.venueName)}" /></div>
+                <div class="field-group"><label for="pf-address" class="field-label">نشانی سالن</label><input id="pf-address" class="field-input" value="${escapeHtml(draft.address)}" /></div>
                 <div class="field-group"><label for="pf-phase" class="field-label">دسته زمانی</label><select id="pf-phase" class="field-input"><option value="upcoming" ${draft.phase !== "past" ? "selected" : ""}>رویداد پیش‌رو</option><option value="past" ${draft.phase === "past" ? "selected" : ""}>آرشیو / گذشته</option></select></div>
                 <div class="field-group"><label for="pf-status" class="field-label">وضعیت اولیه</label><select id="pf-status" class="field-input">${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${draft.status === k ? "selected" : ""}>${v.label}</option>`).join("")}</select></div>
-                <div class="field-group" style="grid-column: 1 / -1;">
-                  <label for="pf-poster" class="field-label">نشانی پوستر فیلم</label>
-                  <input id="pf-poster" class="field-input ltr" value="${escapeHtml(draft.poster)}" placeholder="./assets/poster_perfect_days.webp" />
-                  <div class="cms-image-preview is-poster" id="pf-poster-preview"><img src="${escapeHtml(isSafeUrl(draft.poster) && draft.poster ? draft.poster : "./assets/poster_perfect_days.webp")}" alt="پیش‌نمایش پوستر" onerror="this.style.opacity='0.25'" onload="this.style.opacity='1'" /></div>
-                </div>
-                <div class="field-group" style="grid-column: 1 / -1;"><label for="pf-synopsis" class="field-label">خلاصه داستان</label><textarea id="pf-synopsis" class="field-input field-textarea">${escapeHtml(draft.synopsis)}</textarea></div>
-                <div class="field-group" style="grid-column: 1 / -1;"><label for="pf-policyNote" class="field-label">توضیح قوانین رزرو</label><input id="pf-policyNote" class="field-input" value="${escapeHtml(draft.policyNote)}" placeholder="اختیاری — در صورت خالی بودن به‌صورت خودکار بر اساس سقف صندلی ساخته می‌شود" /></div>
-                <div class="field-group" style="grid-column: 1 / -1;">
+                <div class="field-group admin-field-full">
                   <label class="checkbox-pill"><input type="checkbox" id="pf-featured" ${draft.featured ? "checked" : ""} /><span>نمایش به‌عنوان رویداد ویژه در صفحه خانه</span></label>
                 </div>
               </div>
+            </div>
+
+            <div class="admin-form-section">
+              <div class="admin-form-section-head">
+                <div class="admin-form-section-title">۳. قیمت‌گذاری و قوانین رزرو</div>
+                <span class="admin-form-section-desc">مبلغ بلیط و سقف مجاز انتخاب صندلی برای هر کاربر</span>
+              </div>
+              <div class="admin-form-grid">
+                <div class="field-group"><label for="pf-price" class="field-label">بهای هر صندلی (تومان)</label><input id="pf-price" type="number" min="0" class="field-input ltr" value="${escapeHtml(draft.seatPrice)}" /><span class="admin-field-hint">برای رویداد رایگان عدد ۰ وارد کنید.</span></div>
+                <div class="field-group"><label for="pf-maxSeats" class="field-label">سقف صندلی هر کاربر</label><input id="pf-maxSeats" type="number" min="1" max="${maxCapForDraft}" class="field-input ltr" value="${escapeHtml(draft.maxSeatsPerUser)}" /><span class="admin-field-hint">حداکثر برابر ظرفیت فعال سالن (${toPersianDigits(maxCapForDraft)} صندلی).</span></div>
+                <div class="field-group admin-field-full"><label for="pf-policyNote" class="field-label">توضیح قوانین رزرو (اختیاری)</label><input id="pf-policyNote" class="field-input" value="${escapeHtml(draft.policyNote)}" placeholder="در صورت خالی بودن به‌صورت خودکار بر اساس سقف صندلی ساخته می‌شود" /></div>
+              </div>
+            </div>
+
+            <div class="admin-form-section">
+              <div class="admin-form-section-head">
+                <div class="admin-form-section-title">۴. محور گفت‌و‌گو و مهمانان</div>
+                <span class="admin-form-section-desc">موضوع نشست و معرفی مهمانان یا سخنرانان (اختیاری)</span>
+              </div>
+              <div class="field-group"><label for="pf-theme" class="field-label">محور گفت‌و‌گو</label><textarea id="pf-theme" class="field-input field-textarea">${escapeHtml(draft.theme)}</textarea></div>
               ${renderGuestsRepeater(draft.guests || [], "create")}
-            </details>
-            ${renderSeatLayoutEditor(draft.seatLayout, "create")}
+            </div>
+
+            <div class="admin-form-section">
+              <div class="admin-form-section-head">
+                <div class="admin-form-section-title">۵. تعداد و چیدمان صندلی‌های سالن</div>
+                <span class="admin-form-section-desc">تعیین ظرفیت، ابعاد سالن و نقشه تعاملی جایگاه‌ها</span>
+              </div>
+              ${renderSeatLayoutEditor(draft.seatLayout, "create")}
+            </div>
+
             <div class="admin-form-actions">
               <button type="submit" class="btn btn-primary btn-sm" ${state.busy ? "disabled" : ""}>${state.busy ? "در حال ایجاد..." : "ایجاد رویداد"}</button>
               <button type="button" class="btn btn-secondary btn-sm" id="cancel-program-form-btn" ${state.busy ? "disabled" : ""}>انصراف</button>
@@ -9390,6 +10071,7 @@
         state.adminTelegramSettings = { botTokenConfigured: false, telegramAdminChatIds: "", authorizedChatCount: 0, linkedAdmins: [] };
         state.adminTelegramDraft = "";
         state.adminTelegramFeedback = null;
+        state.adminPaymentFeedback = null;
         state.adminEditProgramModal = null;
         state.adminPermissionModal = null;
         state.adminLayoutModal = null;
@@ -9397,6 +10079,7 @@
         state.adminBulkSelectedUsers = [];
         state.adminUserSearch = "";
         state.adminUserRoleFilter = "all";
+        state.adminGroupUserSearch = "";
         state.adminResSearch = "";
         state.adminResFilter = "all";
         state.adminTab = "programs";
