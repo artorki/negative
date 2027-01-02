@@ -503,11 +503,21 @@
 
     .mobile-drawer {
       display: none;
+      position: fixed;
+      top: var(--header-h);
+      right: 0;
+      left: 0;
+      z-index: 119;
+      max-height: calc(100vh - var(--header-h));
+      max-height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
       background-color: var(--bg-surface-1);
       border-bottom: 1px solid var(--edge-subtle);
+      box-shadow: var(--shadow-ambient);
       padding: var(--sp-4) var(--gutter) var(--sp-6);
     }
     .mobile-drawer.is-open { display: block; }
+    @media (min-width: 768px) { .mobile-drawer.is-open { display: none; } }
 
     .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: var(--sp-1); }
     .mobile-nav-link {
@@ -15210,6 +15220,12 @@
           const isOpen = drawer.classList.toggle("is-open");
           menuBtn.setAttribute("aria-expanded", String(isOpen));
         });
+        document.addEventListener("click", (e) => {
+          if (!drawer.classList.contains("is-open")) return;
+          if (!drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+            closeMobileMenu();
+          }
+        });
       }
       window.addEventListener("hashchange", onRouteChange);
       window.addEventListener("resize", () => syncSeatViewportScroll(false));
@@ -15218,6 +15234,9 @@
           if (state.adminDeleteModal && !state.adminDeleteModal.deleting) {
             state.adminDeleteModal = null;
             updateAdminModalRoot();
+          } else if (drawer && drawer.classList.contains("is-open")) {
+            closeMobileMenu();
+            if (menuBtn) menuBtn.focus();
           }
         }
       });
